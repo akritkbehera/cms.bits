@@ -38,7 +38,8 @@ mkdir -p "$INSTALLROOT/tools/selected" "$INSTALLROOT/tools/available"
 #                  (This is set via $REQUIRES by bits)
 # skipreqtools   - Do not add these tools in selected directory
 
-for tool in $FULL_REQUIRES; do
+# Only publish tools whose packages are restored with the runtime stack.
+for tool in $FULL_RUNTIME_REQUIRES; do
   echo ">> Copying tool files from: $tool"
   uctool=$(echo $tool | tr '[a-z-]' '[A-Z_]')
   toolbase=$(eval echo \$${uctool}_ROOT)
@@ -211,7 +212,8 @@ tool_content() {
 
 ALL_PY_BIN=""
 ALL_PY_BIN_PKGS=""
-for pkg in $(echo $FULL_REQUIRES | tr ' ' '\n' | grep -E '^py-' || true) ; do
+for pkg in $FULL_RUNTIME_REQUIRES; do
+  [[ "$pkg" == py-* ]] || continue
   while [ $(jobs -r -p | wc -l) -gt ${JOBS:-4} ] ; do sleep 0.01; done
   pytool_content $pkg &
   pk_name=$(echo $pkg | tr '[A-Z]' '[a-z]')

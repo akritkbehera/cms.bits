@@ -21,7 +21,6 @@ build_requires:
   - pip
 prepend_path:
   LD_LIBRARY_PATH: $XROOTD_ROOT/lib64
-  PYTHON3PATH: "%(root_dir)s/${PYTHON3_LIB_SITE_PACKAGES}"
 ---
 tar -xzf "$SOURCEDIR/${SOURCE0}" \
     --strip-components=1 \

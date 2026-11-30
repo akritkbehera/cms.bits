@@ -1,7 +1,7 @@
 package: rdma-core
-version: "57.0"
+version: "66.0"
 sources:
-- https://github.com/linux-rdma/rdma-core/archive/refs/tags/v%(version)s.tar.gz
+- https://github.com/linux-rdma/rdma-core/releases/download/v%(version)s/rdma-core-%(version)s.tar.gz
 patches:
  - rdma-core-VERBS_CONFIG_DIR.patch
 build_requires:
@@ -25,6 +25,7 @@ cmake \
   -B "$BUILDDIR/build" \
   -DCMAKE_BUILD_TYPE=%(cms_build_type)s \
   -DCMAKE_INSTALL_PREFIX=$INSTALLROOT \
+  -DSYSUSERS_DIR="$INSTALLROOT/lib/sysusers.d" \
   -DCMAKE_INSTALL_RUNDIR=/var/run \
   -DENABLE_RESOLVE_NEIGH=FALSE \
   -DENABLE_STATIC=FALSE \

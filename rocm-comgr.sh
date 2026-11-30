@@ -1,5 +1,5 @@
 package: rocm-comgr
-version: "7.14"
+version: "10.1"
 sources:
   - https://github.com/ROCm/llvm-project/archive/refs/tags/therock-%(version)s.tar.gz
 build_requires:

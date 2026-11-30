@@ -1,8 +1,8 @@
 package: gcc
-version: "14.3.1"
-tag: e02b12e7248f8209ebad35d6df214d3421ed8020
+version: "14.4.1"
+tag: 88440cad0d38b07c2aad1bb4aaf9ebab89a17cb5
 variables:
- gccTag: "e02b12e7248f8209ebad35d6df214d3421ed8020"
+ gccTag: "88440cad0d38b07c2aad1bb4aaf9ebab89a17cb5"
  gccBranch: "releases/gcc-14"
 sources:
  - https://github.com/gcc-mirror/gcc/archive/%(gccTag)s.tar.gz
@@ -93,7 +93,11 @@ export PATH="${INSTALLROOT}/tmp/sw/bin:${PATH}"
 CONF_GCC_WITH_LTO="--enable-ld=default --enable-lto --enable-gold=yes"
 
 # Architecture-specific configure options
+#!include <system-microarch.file>
 CONF_GCC_ARCH_SPEC="--enable-frame-pointer"
+if [ -n "$system_microarch_name" ]; then
+  CONF_GCC_ARCH_SPEC+=" --with-arch=$system_microarch_name"
+fi
 # Keep GCC's portable x86 baseline, as in CMSDIST. Consumers can select a
 # newer CPU explicitly with -march.
 if [ "$(uname -m)" = "aarch64" ]; then

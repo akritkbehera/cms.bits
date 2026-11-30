@@ -1,9 +1,22 @@
 def getPackages(virtual_packages, configDir, *args):
+  return getPackagesWithDefaults(virtual_packages, configDir, {})
+
+
+def getPackagesWithDefaults(virtual_packages, configDir, default_vars):
   import os, re, sys
   from os.path import dirname, join
   from datetime import datetime, timezone
+  from shlex import quote
 
   pkg_dir = dirname(__file__)
+  lto_env = ""
+  if "enable_lto" in default_vars:
+    lto_env = "CMS_BITS_ENABLE_LTO=" + quote(str(default_vars["enable_lto"])) + " "
+  vectorization_env = "CMS_BITS_VECTORIZATION='{}' "
+  if default_vars.get('vectorization_enabled'):
+    from runpy import run_path
+    helper = run_path(join(dirname(pkg_dir), "vectorization", "vectorization_config.py"))
+    vectorization_env = helper['command_config'](helper['load_config'](default_vars))
 
   if os.environ.get("IB_DATE_TIME"):
     date_time = os.environ["IB_DATE_TIME"]
@@ -12,17 +25,20 @@ def getPackages(virtual_packages, configDir, *args):
     ib_time = os.environ.get("IB_TIME", "2300")
     date_time = "%s-%s" % (date, ib_time)
 
-  # Extract the OS token from $ARCHITECTURE (format: {os}_{arch}[_{compiler}])
-  arch_env = os.environ.get("ARCHITECTURE", "")
-  os_name = arch_env.split('_')[0] if arch_env else ''
+  pattern = re.compile(r'^(CMSSW_(\d+(?:_\d+)?)(_[A-Za-z][A-Za-z0-9_]*))$', re.IGNORECASE)
 
-  pattern = re.compile(r'^(CMSSW_(\d+_\d+)(_[A-Za-z][A-Za-z0-9_]*))$', re.IGNORECASE)
+  releases = [match for arg in sys.argv if (match := pattern.fullmatch(arg))]
+  if not releases or "cmssw" in sys.argv:
+    configured_release = default_vars.get("cmssw_release")
+    if configured_release:
+      match = pattern.fullmatch(configured_release)
+      if not match:
+        raise ValueError("Invalid cmssw_release: %s" % configured_release)
+      if not any(m.group(1).lower() == configured_release.lower() for m in releases):
+        releases.append(match)
 
   found_queues = []
-  for arg in sys.argv:
-    m = pattern.match(arg)
-    if not m:
-      continue
+  for m in releases:
     ib_name       = m.group(1).upper()
     release_queue = m.group(2)
     suffix        = m.group(3).upper()
@@ -31,21 +47,19 @@ def getPackages(virtual_packages, configDir, *args):
       found_queues.append(release_queue)
     if pkg_key in virtual_packages:
       continue
-    branch       = os.environ.get("CMSSW_BRANCH", "CMSSW_%s_X" % release_queue)
+    branch = os.environ.get("CMSSW_BRANCH")
+    if not branch and ib_name == default_vars.get("cmssw_release", "").upper():
+      branch = default_vars.get("cmssw_branch")
+    branch = branch or "CMSSW_%s_X" % release_queue
     full_version = "%s_%s" % (ib_name, date_time)
-
-    # Extract flavor from suffix
-    flavor = _extract_flavor(suffix)
 
     virtual_packages[pkg_key] = {
       "version": full_version,
       "pkgdir":  configDir,
       "url":     ib_name + ".sh",
-      "command": 'PYTHONPATH=%s %s/package.py "cmssw" "%s" "%s" "%s" "%s" "%s" "%s" "%s"' % (
+      "command": lto_env + vectorization_env + 'PYTHONPATH=%s %s/package.py "cmssw" "%s" "%s" "%s" "%s" "%s"' % (
         dirname(sys.argv[0]), pkg_dir,
         ib_name, release_queue, suffix, date_time, branch,
-        os_name,
-        flavor or '',
       ),
     }
 
@@ -60,9 +74,8 @@ def getPackages(virtual_packages, configDir, *args):
       "version": version,
       "pkgdir":  configDir,
       "url":     "cmssw-tools.sh",
-      "command": 'PYTHONPATH=%s %s/package.py "cmssw-tools" "%s" "%s"' % (
+      "command": vectorization_env + 'PYTHONPATH=%s %s/package.py "cmssw-tools" "%s"' % (
         dirname(sys.argv[0]), pkg_dir, release_queue,
-        os_name,
       ),
     }
 
@@ -77,69 +90,7 @@ def getPackages(virtual_packages, configDir, *args):
         "version": version,
         "pkgdir": configDir,
         "url": pkg_name + ".yaml",
-        "command": 'PYTHONPATH=%s %s/package.py "%s"' % (
+        "command": lto_env + 'PYTHONPATH=%s %s/package.py "%s"' % (
           dirname(sys.argv[0]), pkg_dir, pkg_name,
         ),
       }
-
-
-def _extract_flavor(suffix):
-  """
-  Extract build flavor from IB suffix.
-
-  Examples:
-      '_X' -> None (standard)
-      '_DEBUG_X' -> 'debug'
-      '_ASAN_X' -> 'asan'
-      '_UBSAN_X' -> 'ubsan'
-      '_CLANG_X' -> 'clang'
-
-  Args:
-      suffix: IB suffix (e.g., '_DEBUG_X', '_X')
-
-  Returns:
-      Flavor string (lowercase) or None for standard builds
-  """
-  if not suffix:
-    return None
-
-  # Normalize to uppercase
-  suffix = suffix.upper()
-
-  # Remove leading underscore
-  if suffix.startswith('_'):
-    suffix = suffix[1:]
-
-  # Standard build suffixes (no flavor)
-  if suffix in ('X', 'DEVEL', 'PATCH'):
-    return None
-
-  # Remove trailing _X, _DEVEL, _PATCH markers
-  for marker in ('_X', '_DEVEL', '_PATCH'):
-    if suffix.endswith(marker):
-      suffix = suffix[:-len(marker)]
-      break
-
-  # Empty after stripping means standard build
-  if not suffix:
-    return None
-
-  # Common flavors
-  known_flavors = {
-    'DEBUG': 'debug',
-    'ASAN': 'asan',
-    'UBSAN': 'ubsan',
-    'TSAN': 'tsan',
-    'CLANG': 'clang',
-    'CUDA': 'cuda',
-    'ROCM': 'rocm',
-    'PGO': 'pgo',
-  }
-
-  # Check for known flavors in the suffix
-  for known, flavor in known_flavors.items():
-    if known in suffix:
-      return flavor
-
-  # Return the suffix as-is (lowercased) for unknown flavors
-  return suffix.lower() if suffix else None

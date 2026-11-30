@@ -7,8 +7,6 @@ requires:
  - Python
  - setuptools
  - gcc
-prepend_path:
-  PYTHON3PATH: "%(root_dir)s/${PYTHON3_LIB_SITE_PACKAGES}"
 ---
 # BITS uses PIP_ROOT for this package, while pip interprets it as --root.
 unset PIP_ROOT

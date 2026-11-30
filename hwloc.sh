@@ -1,7 +1,7 @@
 package: hwloc
-version: "2.12.2"
+version: "2.16.0"
 sources:
- - https://download.open-mpi.org/release/%(package)s/v2.12/%(package)s-%(version)s.tar.gz
+ - https://download.open-mpi.org/release/%(package)s/v2.16/%(package)s-%(version)s.tar.gz
 build_requires:
  - autotools
 requires:

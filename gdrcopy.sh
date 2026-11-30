@@ -1,5 +1,5 @@
 package: gdrcopy
-version: "2.6"
+version: "2.7"
 sources:
   - https://github.com/NVIDIA/gdrcopy/archive/v%(version)s.tar.gz
 build_requires:

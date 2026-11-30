@@ -1,12 +1,11 @@
 package: migraphx
-version: "7.14"
+version: "10.1"
 sources:
  - https://github.com/ROCm/AMDMIGraphX/archive/refs/tags/rocm-%(version)s.tar.gz
 patches:
  - migraphx-rocm-add-version-resource.patch
  - migraphx-cxx20-accumulate.patch
  - migraphx-without-hipblaslt.patch
- - migraphx-without-mlir.patch
  - migraphx-tf-proto-names.patch
 build_requires:
  - CMake

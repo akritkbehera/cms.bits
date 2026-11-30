@@ -10,7 +10,7 @@ requires:
  - pacparser
  - zlib
 prepend_path:
-  PYTHON3PATH: "%(root_dir)s/python/lib"
+  PYTHONPATH: "%(root_dir)s/python/lib"
 ---
 tar -xzf "$SOURCEDIR/${SOURCE0}" \
     --strip-components=1 \

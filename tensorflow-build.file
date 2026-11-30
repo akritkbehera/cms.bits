@@ -224,23 +224,33 @@ find . \( -name BUILD -o -name BUILD.bazel -o -name '*.bzl' -o -name '*.BUILD' \
 grep -q '"//conditions:default": \["-ldl"\],' tensorflow/core/lib/gif/BUILD
 sed -i -e 's|"//conditions:default": \["-ldl"\],|"//conditions:default": ["-ldl", "-Lexternal/gif/lib", "-lgif"],|' tensorflow/core/lib/gif/BUILD
 
+make_bazel_tree_removable() {
+  if [ -d "$bazel_user_root" ]; then
+    # Bazel can extract external repositories with read-only directories.
+    # Only directory permissions matter for deletion. Do not follow links.
+    find "$bazel_user_root" -type d ! -perm -u+w -exec chmod u+w {} +
+  fi
+}
+
 if [ -d "$bazel_user_root" ]; then
-  chmod -R u+w "$bazel_user_root"
+  make_bazel_tree_removable
   rm -rf "$bazel_user_root"
 fi
 
-export PYTHONPATH=$PYTHON3PATH
 export TF_PYTHON_VERSION=$PYTHON_MAJOR_MINOR_VERSION
 ./configure
 
 rm -rf "$BUILDDIR/cms-pytool"
 mkdir -p "$BUILDDIR/cms-pytool"
 echo '#!/bin/bash'                            >  "$BUILDDIR/cms-pytool/python3"
-echo "export PYTHON3PATH=\"${PYTHON3PATH}\"" >> "$BUILDDIR/cms-pytool/python3"
 echo "$(which python3) \"\$@\""              >> "$BUILDDIR/cms-pytool/python3"
 chmod +x "$BUILDDIR/cms-pytool/python3"
 ln -s python3 "$BUILDDIR/cms-pytool/python"
 export PATH="$BUILDDIR/cms-pytool:$PATH"
+
+# Scope the trap to this Bazel phase so it also runs when a Bazel command fails.
+(
+trap 'make_bazel_tree_removable || echo "WARNING: Could not make Bazel directories writable: $bazel_user_root" >&2' EXIT
 
 if [ "$fetch_externals" = yes ]; then
   # Fetch repositories without compiling TensorFlow. INSTALLROOT becomes a normal
@@ -277,3 +287,4 @@ else
     cp "${libraries[0]}" "$INSTALLROOT/lib-xla-runtime/"
   done
 fi
+)

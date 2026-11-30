@@ -28,7 +28,18 @@ relative_init=$(realpath -ms --relative-to="$WORK_DIR/$PKGPATH/etc/profile.d" "$
 
 # Keep the provider data in the archive so relocation can run independently.
 mkdir -p "$INSTALLROOT/etc/deps"
-cp "$target_root/etc/deps/provides.json" "$INSTALLROOT/etc/deps/wrapper-provides.json"
+wrapper_provides="$INSTALLROOT/etc/deps/wrapper-provides.json"
+if [ -f "$target_root/etc/deps/provides.json" ]; then
+  cp "$target_root/etc/deps/provides.json" "$wrapper_provides"
+else
+  # Restored variants may predate the dependency metadata hook.
+  (
+    set -o pipefail
+    find "$target_root" -type f |
+      /usr/lib/rpm/rpmdeps --provides --define="_use_internal_dependency_generator 1" --define '__elf_flags %%{nil}' |
+      jq -Rs 'split("\n") | map(select(length > 0)) | unique'
+  ) > "$wrapper_provides"
+fi
 
 cat > "$profile/post-relocate.sh" <<'BITS_WRAPPER_RELOCATE'
 set -e

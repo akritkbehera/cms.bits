@@ -1,5 +1,5 @@
 package: fmt
-version: "10.2.1"
+version: "12.2.0"
 sources:
   - https://github.com/fmtlib/fmt/archive/%(version)s.tar.gz
 build_requires:

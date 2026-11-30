@@ -3,8 +3,8 @@
 Virtual package generator for CMSSW, cmssw-tools, coral, and coral-tools.
 
 Command-line usage:
-  cmssw:       package.py cmssw <ib_name> <release_queue> <suffix> <date_time> <branch> [os] [flavor]
-  cmssw-tools: package.py cmssw-tools <release_queue> [os]
+  cmssw:       package.py cmssw <ib_name> <release_queue> <suffix> <date_time> <branch>
+  cmssw-tools: package.py cmssw-tools <release_queue>
   coral:       package.py coral
   coral-tools: package.py coral-tools
 
@@ -62,7 +62,7 @@ def apply_override(spec, body, override_file, variables):
 
 
 def build_spec(yaml_file, body_file, override_file, package, version,
-               extra_vars=None, body_prefix='', config=None):
+               extra_vars=None, body_prefix='', config=None, base_variables=None):
     """
     Build the complete package specification.
 
@@ -75,6 +75,7 @@ def build_spec(yaml_file, body_file, override_file, package, version,
         extra_vars: Additional variables to merge
         body_prefix: Prefix to prepend to body
         config: Configuration from ConfigLoader
+        base_variables: Defaults applied before variables from the recipe
 
     Returns:
         Tuple of (spec_dict, body_string)
@@ -85,7 +86,9 @@ def build_spec(yaml_file, body_file, override_file, package, version,
     spec['version'] = version
 
     # Start with variables from spec, then layer config, then extra_vars
-    variables = spec.pop('variables', {})
+    recipe_variables = spec.pop('variables', {})
+    variables = type(recipe_variables)(base_variables or {})
+    variables.update(recipe_variables)
     variables.update((config or {}).get('variables', {}))
 
     if extra_vars:
@@ -107,20 +110,10 @@ pkg_dir = dirname(__file__)
 loader = ConfigLoader(pkg_dir)
 
 if pkg_type == 'cmssw':
-    # argv: package.py cmssw <ib_name> <release_queue> <suffix> <date_time> <branch> [os] [flavor]
+    # argv: package.py cmssw <ib_name> <release_queue> <suffix> <date_time> <branch>
     ib_name, release_queue, suffix, date_time, branch = sys.argv[2:7]
 
-    # Optional context from packages.py
-    os_name = sys.argv[7] if len(sys.argv) > 7 and sys.argv[7] else None
-    flavor = sys.argv[8] if len(sys.argv) > 8 and sys.argv[8] else None
-
-    # Load layered configuration
-    config = loader.load_config(
-        pkg_type='cmssw',
-        os=os_name,
-        flavor=flavor,
-        queue=release_queue,
-    )
+    config = loader.load_config(queue=release_queue)
 
     spec, body = build_spec(
         yaml_file=join(pkg_dir, 'cmssw.yaml'),
@@ -139,19 +132,10 @@ if pkg_type == 'cmssw':
         spec, body = apply_override(spec, body, queue_override, spec.get('variables', {}))
 
 elif pkg_type == 'cmssw-tools':
-    # argv: package.py cmssw-tools <release_queue> [os]
+    # argv: package.py cmssw-tools <release_queue>
     release_queue = sys.argv[2]
 
-    # Optional context from packages.py
-    os_name = sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] else None
-
-    # Load layered configuration
-    config = loader.load_config(
-        pkg_type='cmssw-tools',
-        os=os_name,
-        flavor=None,
-        queue=release_queue,
-    )
+    config = loader.load_config(queue=release_queue)
 
     spec, body = build_spec(
         yaml_file=join(pkg_dir, pkg_type + '.yaml'),
@@ -172,6 +156,7 @@ elif pkg_type in ('coral', 'coral-tools'):
         override_file=None,
         package=pkg_type,
         version=version,
+        base_variables=loader.base_build_variables() if pkg_type == 'coral' else None,
     )
 
 else:
@@ -180,14 +165,14 @@ else:
 # Feed the same targets into SCRAM and the generated external packages.
 if pkg_type in ('cmssw', 'cmssw-tools'):
     sys.path.insert(0, join(dirname(pkg_dir), 'vectorization'))
-    from vectorization_config import load_config
-    vectorization = load_config(dirname(pkg_dir))
+    from vectorization_config import read_command_config
+    vectorization = read_command_config()
     variables = spec.setdefault('variables', {})
-    variables.setdefault('package_vectorization', ' '.join(vectorization['build_targets']))
-    variables.setdefault('scram_target_default', 'auto')
+    variables.setdefault('package_vectorization', ' '.join(vectorization.get('build_targets', [])))
+    variables.setdefault('scram_target_default', 'auto' if vectorization else '')
     if pkg_type == 'cmssw-tools':
         tools = []
-        for name in vectorization['enabled_packages']:
+        for name in vectorization.get('enabled_packages', []):
             recipe = join(dirname(pkg_dir), name.lower() + '.sh')
             with open(recipe) as f:
                 tool_spec = yamlLoad(f.read().split('---', 1)[0])
@@ -200,6 +185,11 @@ if pkg_type in ('cmssw', 'cmssw-tools'):
                     dependency = '%s_%s' % (tool.lower(), target)
                     if dependency not in spec['requires']:
                         spec['requires'].append(dependency)
+
+if pkg_type in ('cmssw', 'coral'):
+    from os import environ
+    if 'CMS_BITS_ENABLE_LTO' in environ:
+        spec['variables']['enable_lto'] = environ['CMS_BITS_ENABLE_LTO']
 
 # Output the recipe
 print(yamlDump(spec).strip())

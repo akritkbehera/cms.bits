@@ -1,5 +1,5 @@
 package: origami
-version: "7.14"
+version: "10.1"
 # Lives under rocm-libraries/shared/, not projects/ (port of cmsdist rocm/origami.spec).
 # Previously built implicitly inside hipblaslt/hipsparselt; now a package of its own.
 build_requires:

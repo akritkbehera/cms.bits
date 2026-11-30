@@ -87,6 +87,7 @@ requires:
   - hwloc
   - rdma-core
   - ucx
+  - liburing
   - libfabric
   - openmpi
   - mpich

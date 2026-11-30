@@ -14,8 +14,6 @@ requires:
  - py-parsimonious
  - py-pysqlite3
  - py-Pygments
-prepend_path:
-  PYTHON3PATH: "%(root_dir)s/${PYTHON3_LIB_SITE_PACKAGES}"
 ---
 tar -xzf "$SOURCEDIR/${SOURCE0}" \
     --strip-components=1 \

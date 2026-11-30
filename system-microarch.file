@@ -1,0 +1,9 @@
+system_microarch_name=""
+system_microarch=""
+if [ "$(uname -m)" = x86_64 ]; then
+  system_microarch_name=x86-64-v2
+  if [[ "$ARCHITECTURE" =~ ^(el|slc)([0-9]+)_ ]] && [ "${BASH_REMATCH[2]}" -ge 10 ]; then
+    system_microarch_name=x86-64-v3
+  fi
+  system_microarch="-march=$system_microarch_name"
+fi

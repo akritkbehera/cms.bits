@@ -1,9 +1,9 @@
 package: cms-git-tools
-version: "260930"
+version: "261120"
 sources:
   - https://github.com/cms-sw/cms-git-tools/archive/%(tag)s.tar.gz
 variables:
-  tag: da9235f1f257197714729c6fb55e0902bf6c16c7
+  tag: f186ca3356049697b6e8f43018d96dc0221a5354
 build_requires:
  - gmake
 architecture: share

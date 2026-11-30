@@ -34,6 +34,7 @@ jq -r '
     end;
   [
     (.dependencies.direct.runtime[]? | dependency_row),
+    (.dependencies.recursive.runtime[]? | dependency_row),
     (((.tracked_requires // []) + (.untracked_requires // []))[] | dependency_row)
   ]
   | group_by(.[0] | ascii_downcase)[]
@@ -59,7 +60,10 @@ while IFS="$(printf '\t')" read -r name version revision; do
     esac
     printf '%s\n' "$dep_path/etc/deps/provides.json"
   elif [ -n "$version" ]; then
-    echo "\$WORK_DIR/$ARCHITECTURE/*/$name/$version${revision:+-$revision}/etc/deps/provides.json"
+    for provider in "$WORK_DIR/$ARCHITECTURE"/*/"$name/$version${revision:+-$revision}/etc/deps/provides.json"; do
+      [ -f "$provider" ] || continue
+      printf '%s\n' "\$WORK_DIR${provider#"$WORK_DIR"}"
+    done
   fi
 done >> "$OUTDIR/dependencies.json"
 

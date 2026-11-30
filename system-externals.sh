@@ -6,6 +6,7 @@ hook: disable
 ---
 provides_arr=(
     "/bin/bash"
+    "/bin/python"
     "/usr/bin/bash"
     "/bin/env"
     "/bin/tcsh"

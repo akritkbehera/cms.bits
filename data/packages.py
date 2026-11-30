@@ -1,8 +1,21 @@
 def getPackages(virtual_packages, configDir, *args):
-  from os.path import dirname,join, exists
+  from functools import partial
+  from importlib.util import module_from_spec, spec_from_file_location
+  from os.path import dirname, join
   from sys import exit, argv
   pkg_dir = dirname(__file__)
-  data_file = join(pkg_dir ,'packages.txt')
+  data_file = join(pkg_dir, 'packages.txt')
+  generate_recipe = None
+
+  def generate(package, version, package_type):
+    nonlocal generate_recipe
+    if generate_recipe is None:
+      spec = spec_from_file_location("data_recipe_generator", join(pkg_dir, "package.py"))
+      generator = module_from_spec(spec)
+      spec.loader.exec_module(generator)
+      generate_recipe = generator.generateRecipe
+    return generate_recipe(package, version, package_type)
+
   ptype=""
   local_data_pkgs = []
   for line in [ l.strip().replace(' ','') for l in open(data_file).readlines()]:
@@ -25,6 +38,7 @@ def getPackages(virtual_packages, configDir, *args):
         "version": ver,
         "pkgdir" : configDir,
         "url" : data_pkg + ".sh",
+        "generate": partial(generate, data_pkg, ver, ptype),
         "command": 'PYTHONPATH=%s %s/package.py "%s" "%s" "%s"' % (dirname(argv[0]), pkg_dir, data_pkg, ver, ptype)
       }
   return

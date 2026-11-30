@@ -88,8 +88,8 @@ fi
 # Setup Python paths
 echo '<tool name="python-paths" version="1.0" revision="1">' > "$INSTALLROOT/tools/selected/python-paths.xml"
 
-if [ "${PYTHON3PATH}" != "" ] ; then
-  py3List=$(echo ${PYTHON3PATH} | tr ':' '\n')
+if [ "${PYTHONPATH:-}" != "" ] ; then
+  py3List=$(printf '%%s\n' "$PYTHONPATH" | tr ':' '\n')
   mkdir -p "$INSTALLROOT/${PYTHON3_LIB_SITE_PACKAGES}"
   touch "$INSTALLROOT/${PYTHON3_LIB_SITE_PACKAGES}/tool-deps.pth"
   for pkg in ${py3List} ; do

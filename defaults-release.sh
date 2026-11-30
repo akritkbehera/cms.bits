@@ -6,9 +6,8 @@ variables:
   override_microarch_name: "x86-64-v2"
   default_microarch_name: "x86-64-v3"
   min_microarch_name: "x86-64-v2"
-  package_vectorization: ""
   vectorized_packages: ""
-  scram_target_default: ""
+  lto_build_flags: ""
 env:
   CXXSTD: '20'
   DCMAKE_BUILD_TYPE: 'Release'

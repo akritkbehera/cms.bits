@@ -1,5 +1,5 @@
 package: hipify
-version: "7.14"
+version: "10.1"
 sources:
   - git+https://github.com/ROCm/HIPIFY.git?obj=amd-develop/therock-%(version)s&export=hipify&submodules=1&output=/hipify.tar.gz
 build_requires:

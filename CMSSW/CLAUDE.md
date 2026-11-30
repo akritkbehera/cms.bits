@@ -16,17 +16,13 @@ Commands below assume the current directory is `CMSSW/`. `PYTHONPATH` must point
 
 ### Test recipe generation without building
 ```bash
-# CMSSW IB — args: cmssw <ib_name> <release_queue> <suffix> <date_time> <branch> [os] [flavor]
+# CMSSW IB — args: cmssw <ib_name> <release_queue> <suffix> <date_time> <branch>
 PYTHONPATH=/home/akbehera/Desktop/bitsorg/bits \
-  python3 package.py cmssw CMSSW_14_2_X 14_2 _X 2026-06-19-2300 CMSSW_14_2_X el9
+  python3 package.py cmssw CMSSW_14_2_X 14_2 _X 2026-06-19-2300 CMSSW_14_2_X
 
-# Debug flavor variant (pulls in flavor/debug/vars.yaml)
+# cmssw-tools — args: cmssw-tools <release_queue>
 PYTHONPATH=/home/akbehera/Desktop/bitsorg/bits \
-  python3 package.py cmssw CMSSW_14_2_DEBUG_X 14_2 _DEBUG_X 2026-06-19-2300 CMSSW_14_2_X el9 debug
-
-# cmssw-tools — args: cmssw-tools <release_queue> [os]
-PYTHONPATH=/home/akbehera/Desktop/bitsorg/bits \
-  python3 package.py cmssw-tools 14_2 el9
+  python3 package.py cmssw-tools 14_2
 ```
 The generator prints the final YAML header, a `---` separator, then the bash body to stdout. Inspect the merged `variables:` block to confirm the layered config resolved as expected.
 
@@ -52,13 +48,12 @@ bits build CMSSW_14_2_X
 packages.py:getPackages()
   - Scans sys.argv for ^CMSSW_(\d+_\d+)(_[A-Za-z]...)$  (case-insensitive)
   - Reads the OS token from $ARCHITECTURE (leading {os} of {os}_{arch}[_{compiler}])
-  - Extracts build flavor from the IB suffix via _extract_flavor (_DEBUG_X → debug, etc.)
-  - Registers cmssw_<queue>_<suffix>, embedding os/flavor into its `command`
+  - Registers cmssw_<queue>_<suffix>
   - Always registers cmssw-tools (not argv-driven — must resolve as a dependency)
     ↓
 package.py (generator, one invocation per package)
   - Builds a ConfigLoader(pkg_dir)
-  - loader.load_config(pkg_type, os, flavor, queue) → merged+resolved variables
+  - loader.load_config(queue) → merged+resolved variables
   - Loads cmssw.yaml / cmssw-tools.yaml static spec
   - Reads build body (scram-project-build.file or tool-conf-src.file from parent dir)
   - Applies cmssw.file and <release_queue>.file overrides to CMSSW IBs
@@ -72,12 +67,12 @@ bits parses recipe, builds: cmssw-tools → CMSSW_14_2_X
 Variables are assembled by merging YAML layers in this order (**later wins**):
 
 ```
-base/ → os/{os}/ → flavor/{flavor}/ → queue/{queue}/ → CMSSW IB overrides
+defaults-cmssw.sh → queue/{queue}/ → CMSSW IB overrides
 ```
 
-Each layer is `CMSSW/<layer_type>/<value>/vars.yaml` (except `base/vars.yaml`). A layer's file is optional — if absent, that layer contributes nothing. Existing layers: `base/` and `flavor/debug/`. Add a new one by creating the directory + `vars.yaml`.
+The generators read the base variables from `defaults-cmssw.sh`. Optional queue layers live at `CMSSW/queue/{queue}/vars.yaml`. CORAL reads the same base and applies its overrides from `coral.yaml`.
 
-> **Vectorization:** `package.py` loads selected `build_targets` from `../vectorization/config.yaml` through the shared config loader. CMSSW enables those SCRAM targets with `scram_target_default: auto`; cmssw-tools adds per-target external dependencies and generates vectorized tool XML and compiler flags. Layers can set `package_vectorization: ""` to disable this setup. The baseline `default_microarch_name` comes from defaults-release.sh.
+> **Vectorization:** `--defaults release::vectorization` enables vectorized packages and SCRAM targets. Both generators use the resolved settings from `defaults-vectorization.sh`. CMSSW enables those SCRAM targets with `scram_target_default: auto`; cmssw-tools adds per-target external dependencies and generates vectorized tool XML and compiler flags. Layers can set `package_vectorization: ""` to disable this setup. The baseline `default_microarch_name` comes from defaults-release.sh.
 
 **Merge semantics (`_deep_merge`), important and non-obvious:**
 - Dicts merge recursively; **lists are replaced, not concatenated**
@@ -91,14 +86,12 @@ A layer file with bare key-value pairs (no `variables:`, `requires:`, `sources:`
 
 | File | Purpose |
 |------|---------|
-| `packages.py` | Registration — discovers IBs from argv; parses os/flavor context |
+| `packages.py` | Registration — discovers IBs from argv |
 | `package.py` | Generator — assembles and prints the recipe to stdout |
 | `config_loader.py` | `ConfigLoader`: layered YAML merge + variable resolution |
 | `cmssw.yaml` | Static spec (requires/sources/build_requires) for CMSSW IBs |
 | `cmssw-tools.yaml` | Static spec for cmssw-tools (~130 deps + tools-repo source/tag) |
-| `base/vars.yaml` | Core default variables |
-| `os/{os}/vars.yaml` | OS-specific flags (e.g. el9 Eigen/LTO flags) |
-| `flavor/{flavor}/vars.yaml` | Build-flavor overrides (e.g. debug: `-O0 -g3`) |
+| `../defaults-cmssw.sh` | Shared SCRAM defaults |
 | `../scram-project-build.file` | Build body template for CMSSW IBs (parent dir) |
 | `../tool-conf-src.file` | Build body template for cmssw-tools (parent dir) |
 
@@ -120,7 +113,7 @@ Override `variables:` **merge** with (not replace) the layered variables; other 
 ## Conventions
 
 **DO:**
-- Put build-wide defaults in `base/vars.yaml`; scope specifics to the right `os/`, `flavor/`, or `queue/` layer
+- Put shared SCRAM defaults in `defaults-cmssw.sh`. Put release queue overrides in the corresponding `queue/` layer.
 - Edit `cmssw.yaml` / `cmssw-tools.yaml` for requires/sources changes
 - Create `CMSSW/<release_queue>.file` for queue-specific overrides
 - Edit `../scram-project-build.file` / `../tool-conf-src.file` for build-script changes

@@ -5,8 +5,6 @@ sources:
 requires:
  - Python
  - gcc
-prepend_path:
-  PYTHON3PATH: "%(root_dir)s/${PYTHON3_LIB_SITE_PACKAGES}"
 ---
 tar -xzf  ${SOURCEDIR}/${SOURCE0}
 cd setuptools-${PKGVERSION}

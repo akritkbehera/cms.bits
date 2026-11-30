@@ -1,3 +1,0 @@
-# Debug build flavor settings
-subpackageDebug: "yes"
-usercxxflags: "-O0 -g3"

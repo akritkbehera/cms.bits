@@ -1,5 +1,5 @@
 package: aqlprofile
-version: "7.14"
+version: "10.1"
 build_requires:
   - CMake
   - gmake

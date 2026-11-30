@@ -10,7 +10,7 @@ requires:
   - zlib
   - ROOT
 prepend_path:
-  PYTHON3PATH: "%(root_dir)s/python"
+  PYTHONPATH: "%(root_dir)s/python"
 ---
 tar -xzf "$SOURCEDIR/${SOURCE0}" \
     --strip-components=1 \

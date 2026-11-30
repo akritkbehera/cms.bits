@@ -1,13 +1,18 @@
 package: ucx
-version: "1.21.0"
+version: "1.23.0"
 sources:
-  # submodules=1 is required: ucx 1.21 pulls the DOCA gpunetio headers
+  # submodules=1 is required: UCX pulls the DOCA gpunetio headers
   # (external/gpunetio -> NVIDIA-DOCA/gpunetio) needed by the mlx5 gda component.
-  - git+https://github.com/openucx/ucx.git?obj=master/v%(version)s&export=ucx-%(version)s&submodules=1&output=/ucx.tar.gz
+  - git+https://github.com/openucx/ucx.git?obj=v1.23.x/v%(version)s&export=ucx-%(version)s&submodules=1&output=/ucx.tar.gz
+patches:
+ - ucx-device-impl-cuda-rocm.patch
+ - ucx-nvcc-verbs-include.patch
 build_requires:
  - autotools
+ - libiberty
 requires:
  - gcc
+ - zlib
  - numactl
  - rdma-core
  - xpmem
@@ -21,6 +26,8 @@ requires:
 
 tar -xzf "$SOURCEDIR/${SOURCE0}" --strip-components=1 -C "$BUILDDIR"
 
+patch -p1 < "$SOURCEDIR/$PATCH0"
+patch -p1 < "$SOURCEDIR/$PATCH1"
 ./autogen.sh
 
 CONFIGURE_OPTS="\
@@ -73,12 +80,13 @@ CONFIGURE_OPTS+=" \
   --with-ib-hw-tm \
   --with-dm \
   --with-rdmacm=$RDMA_CORE_ROOT \
+  --with-bfd=$GCC_ROOT \
   --without-knem \
   --with-xpmem=$XPMEM_ROOT \
   --without-ugni"
 
 export CPPFLAGS="-I$NUMACTL_ROOT/include"
-export LDFLAGS="-L$NUMACTL_ROOT/lib"
+export LDFLAGS="-Wl,--exclude-libs,libbfd.a:libiberty.a:libsframe.a -L$LIBIBERTY_ROOT/lib -L$ZLIB_ROOT/lib -L$NUMACTL_ROOT/lib"
 export CFLAGS="$selected_microarch"
 export CXXFLAGS="$selected_microarch"
 if [ -z "$without_rocm" ]; then

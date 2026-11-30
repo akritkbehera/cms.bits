@@ -1,10 +1,9 @@
 package: miopen
-version: "7.14"
+version: "10.1"
 sources:
   - https://raw.githubusercontent.com/suruoxi/half/7cd91f2a3b5feba92a0eb44ed314e0ddb9962d89/include/half.hpp
 patches:
   - miopen-boost-optional-fix.patch
-  - miopen-ciso646.patch
   - miopen-disable-clang-tidy.patch
 build_requires:
   - CMake
@@ -39,9 +38,8 @@ requires:
 # cmsdist miopen.spec + rocm-libraries-build).
 export ROCM_PRE_BUILD_HOOK='
 cp "$SOURCEDIR/$SOURCE0" "$BUILDDIR"
-patch -p2 -d "$BUILDDIR/rocm-libraries/projects/miopen" < "$SOURCEDIR/miopen-boost-optional-fix.patch"
-patch -p1 -d "$BUILDDIR/rocm-libraries/projects/miopen" < "$SOURCEDIR/miopen-ciso646.patch"
-patch -p1 -d "$BUILDDIR/rocm-libraries/projects/miopen" < "$SOURCEDIR/miopen-disable-clang-tidy.patch"
+patch -p3 -d "$BUILDDIR/rocm-libraries/projects/miopen" < "$SOURCEDIR/miopen-boost-optional-fix.patch"
+patch -p3 -d "$BUILDDIR/rocm-libraries/projects/miopen" < "$SOURCEDIR/miopen-disable-clang-tidy.patch"
 mkdir -p "$BUILDDIR/half-include/half"
 cp "$SOURCEDIR/$SOURCE0" "$BUILDDIR/half-include/half/"
 '

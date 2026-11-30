@@ -1,5 +1,5 @@
 package: openmpi
-version: "5.0.10"
+version: "5.0.11"
 variables:
  branch: v5.0.x
  tag: v%(version)s

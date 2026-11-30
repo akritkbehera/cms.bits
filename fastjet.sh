@@ -13,8 +13,6 @@ build_requires:
 requires:
   - gcc
   - Python
-prepend_path:
-  PYTHON3PATH: "%(root_dir)s/${PYTHON3_LIB_SITE_PACKAGES}"
 ---
 #!include <compilation-flags.file>
 #!include <microarch-flags.file>

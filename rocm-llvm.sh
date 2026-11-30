@@ -1,5 +1,5 @@
 package: rocm-llvm
-version: "7.14"
+version: "10.1"
 sources:
   - git+https://github.com/ROCm/llvm-project?obj=release/therock-%(version)s/HEAD&export=rocm-llvm-%(version)s&output=/source.tar.gz
 build_requires:

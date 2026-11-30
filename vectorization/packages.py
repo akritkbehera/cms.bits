@@ -1,26 +1,25 @@
 def getPackages(virtual_packages, configDir, *args):
+  return getPackagesWithDefaults(virtual_packages, configDir, {})
+
+
+def getPackagesWithDefaults(virtual_packages, configDir, default_vars):
   import re
   import sys
   import shlex
   from os.path import dirname, join, exists
-  from bits_helpers.utilities import yamlLoad
-  from vectorization_config import load_config
+  from runpy import run_path
 
-  pkg_dir = dirname(__file__)
-  config_file = join(pkg_dir, 'config.yaml')
-  if not exists(config_file):
+  if not default_vars.get('vectorization_enabled'):
     return
-  with open(config_file) as f:
-    config = yamlLoad(f.read())
-  config = load_config(configDir)
-
-  valid_targets = {name: '-march=' + name for name in config.get('supported_targets', [])}
-  default_target = config.get('default_target', [])
-  default_target = default_target[0] if isinstance(default_target, list) else default_target
-  if default_target not in valid_targets:
-    raise ValueError('vectorization default_target must be a supported target')
+  pkg_dir = dirname(__file__)
+  helper = run_path(join(pkg_dir, 'vectorization_config.py'))
+  config = helper['load_config'](default_vars)
+  if not config:
+    return
+  valid_targets = {name: '-march=' + name for name in config['supported_targets']}
+  default_target = config['default_target'][0]
   def command(script, *arguments):
-    return 'PYTHONPATH=%s %s %s %s' % (
+    return helper['command_config'](config) + 'PYTHONPATH=%s %s %s %s' % (
       shlex.quote(dirname(sys.argv[0])), shlex.quote(sys.executable),
       shlex.quote(join(pkg_dir, script)),
       ' '.join(shlex.quote(str(arg)) for arg in arguments))

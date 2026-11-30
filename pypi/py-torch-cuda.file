@@ -5,6 +5,7 @@ sources:
  - https://raw.githubusercontent.com/cms-sw/cmsdist/fa77cb2b2d69be33e49dd6b2fdcc121a2260589c/FindEigen3.cmake.file
 patches:
  - pytorch-system-fmt.patch
+ - pytorch-jiterator-stringview.patch
  # cmsdist Patch1 for the selected torch release.
  - pytorch-hipblaslt-include.patch
 build_requires:

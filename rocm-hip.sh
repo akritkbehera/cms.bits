@@ -1,5 +1,5 @@
 package: rocm-hip
-version: "7.14"
+version: "10.1"
 patches:
   - rocm-systems-issue10529.patch
 build_requires:

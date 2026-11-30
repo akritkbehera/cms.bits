@@ -7,7 +7,6 @@ def _recipeLines(package, version, recipe_dir):
   build_requires = ["setuptools", "pip"]
   if not package in ["py-wheel", "py-flit-core"]:
     build_requires.append("py-flit-core")
-  prepend_path = {"PYTHON3PATH": ["%(root_dir)s/${PYTHON3_LIB_SITE_PACKAGES}"]}
   pypi_name=package[3:]
   variables = {
     "pypi_source_name": pypi_name.replace("-","_"),
@@ -41,17 +40,6 @@ def _recipeLines(package, version, recipe_dir):
       spec["requires"].extend(["gcc", "Python"])
   else:
       spec["requires"] = ["gcc", "Python"]
-  prepath = spec.get("prepend_path", {})
-  if prepath:
-    for k, v in prepath.items():
-      if k in prepend_path:
-        if isinstance(v,str):
-          prepend_path[k].append(v)
-        else:
-          prepend_path[k].extend(v)
-      else:
-        prepend_path[k] = v
-  spec["prepend_path"] = prepend_path
   yield yamlDump(spec).strip()
   yield "---"
   yield 'export Pypi_name="%s"' % variables["pypi_name"]

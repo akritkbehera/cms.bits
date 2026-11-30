@@ -1,8 +1,8 @@
 package: xpmem
-version: "v2.6.3-20220308"
-tag: 61c39efdea943ac863037d7e35b236145904e64d
+version: "v2.6.3-20260218"
+tag: 8ef21a81de33397352c9d8973b0d3102c84c139a
 sources: 
- - https://github.com/hpc/xpmem/archive/%(tag_basename)s.tar.gz
+ - https://github.com/hjelmn/xpmem/archive/%(tag_basename)s.tar.gz
 build_requires:
  - autotools
 requires:

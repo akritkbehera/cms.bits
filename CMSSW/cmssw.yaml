@@ -1,12 +1,9 @@
 # SCRAM configures the external dependency environment.
-build_environment: direct
 build_requires:
  - SCRAMV1
  - dwz
+requires:
  - cmssw-tool-conf
-# Temporarily bypass dependency checking for CMSSW; keep module generation.
-hook:
-  POST_INSTALL: generate_module
 sources:
  - git+https://github.com/cms-sw/cmssw-config.git?obj=master/%(configtag)s&export=config&output=/cmssw-config-%(configtag)s.tgz
  - https://github.com/cms-sw/cmssw/archive/refs/tags/%(version)s.tar.gz

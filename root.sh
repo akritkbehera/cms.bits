@@ -7,7 +7,7 @@ sources:
 env:
  ROOTSYS: $ROOT_ROOT
 prepend_path:
- PYTHON3PATH: $ROOT_ROOT/lib
+ PYTHONPATH: $ROOT_ROOT/lib
 build_requires:
 - CMake
 - ninja

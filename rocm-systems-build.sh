@@ -11,6 +11,7 @@
 # The monorepo tarball comes from the `rocm-sources` package, which clones it once for
 # the whole stack; declare `rocm-sources` in build_requires.
 : "${ROCM_PROJECT:=$PKGNAME}"
+: "${ROCM_SYSTEMS_DIR:=projects}"
 
 tar -xzf "$ROCM_SOURCES_ROOT/rocm_systems.tar.gz" -C "$BUILDDIR"
 
@@ -19,10 +20,12 @@ if [ -n "${ROCM_PRE_BUILD_HOOK:-}" ]; then
 fi
 
 CMAKE_ARGS=(
-  -S "$BUILDDIR/rocm-systems/projects/$ROCM_PROJECT"
+  -S "$BUILDDIR/rocm-systems/$ROCM_SYSTEMS_DIR/$ROCM_PROJECT"
   -B "$BUILDDIR/build"
   -DCMAKE_INSTALL_PREFIX="$INSTALLROOT"
   -DCMAKE_BUILD_TYPE=Release
+  -DCMAKE_CXX_STANDARD="${CXXSTD:-20}"
+  -DCMAKE_VERBOSE_MAKEFILE=TRUE
   -DCMAKE_PREFIX_PATH="$ROCM_CORE_ROOT;$ROCR_RUNTIME_ROOT;$ROCM_LLVM_ROOT;$ROCM_HIP_ROOT;$ROCM_COMGR_ROOT"
 )
 if [ -n "${ROCM_CMAKE_EXTRA_ARGS:-}" ]; then

@@ -17,9 +17,9 @@ env:
   USE_VECGEOM: "1"
 ---
 #!include <compilation-flags.file>
-#!include <compilation-flags-lto.file>
+#!include <system-microarch.file>
 
-export BUILD_FLAGS="-fPIC $arch_build_flags $lto_build_flags $pgo_build_flags"
+export BUILD_FLAGS="-fPIC $arch_build_flags %(lto_build_flags)s $pgo_build_flags"
 
 tar -xzf "$SOURCEDIR/$SOURCE0" \
     --strip-components=1 \
@@ -35,7 +35,7 @@ sed -i -e "s|set(VecGeom_VERSION *.*|set(VecGeom_VERSION ${vecgeom_version})|" "
 
 if [ "$(uname -m)" = "x86_64" ]; then
   if [[ "%(vecgeom_backend)s" == "Vc" ]]; then
-    SEL_ARCH="$(echo "%(min_microarch_name)s" | sed 's|^-m||')"
+    SEL_ARCH="${system_microarch#-m}"
     VECGEOM_VECTOR_INST="$(grep ' set(VECGEOM_ISAS ' "$BUILDDIR/CMakeLists.txt" | tr ' ' '\n' | grep -E "^${SEL_ARCH}$")"
   fi
 fi

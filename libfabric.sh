@@ -1,5 +1,5 @@
 package: libfabric
-version: "2.1.0"
+version: "2.7.0"
 variables:
   tag: v%(version)s
   github_user: ofiwg
@@ -10,6 +10,7 @@ requires:
   - curl
   - numactl
   - rdma-core
+  - liburing
   - xpmem
   - cuda
   - gdrcopy
@@ -99,6 +100,7 @@ configure_args+=(
     "--with-dlopen"
     "--with-gnu-ld"
     "--with-curl=${CURL_ROOT}"
+    "--with-uring=${LIBURING_ROOT}"
     "--with-numa=${NUMACTL_ROOT}"
 )
 

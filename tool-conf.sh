@@ -28,6 +28,7 @@ requires:
   - libpciaccess
   - libxml2
   - hwloc
+  - liburing
   - libfabric
   - ucx
   - pacparser

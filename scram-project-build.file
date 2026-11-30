@@ -2,7 +2,6 @@
 # scram-project-build.sh
 # Template script — do not execute directly.
 # Variables substituted by resolve_meta.py before execution.
-#!include <compilation-flags-lto.file>
 
 # ===========================================================================
 # Logging library — colored, Jenkins-friendly (requires AnsiColor plugin)
@@ -84,9 +83,14 @@ archive_scram_logs() {
 run_scram_build() {
   local phase="$1"
   shift
-  local -a status
-  log_cmd "$SCRAMCMD build $*"
-  if $SCRAMCMD build "$@" </dev/null 2>&1 | tee -a "$LOG_WEB_DIR/logs/$phase.log"; then
+  local -a status cmd=("$SCRAMV1_ROOT/bin/scram" -v --arch "$ARCHITECTURE")
+  if [[ "$phase" == build && "$UCPROJTYPE" == CMSSW && "$BUILDTARGET" == release-build ]]; then
+    # SCRAM reconstructs the release's build environment from its configured tools.
+    cmd=(/usr/bin/env -i "PATH=$SCRAMV1_ROOT/bin:/usr/bin:/bin:$WORK_DIR/common"
+         "SCRAM_ROOT=$SCRAMV1_ROOT" "SCRAM_ARCH=$ARCHITECTURE" "${cmd[@]}")
+  fi
+  log_cmd "${cmd[*]} build $*"
+  if "${cmd[@]}" build "$@" </dev/null 2>&1 | tee -a "$LOG_WEB_DIR/logs/$phase.log"; then
     status=("${PIPESTATUS[@]}")
   else
     status=("${PIPESTATUS[@]}")
@@ -208,7 +212,7 @@ run "$BUILDDIR/config/updateConfig.py" \
   -t "$TOOLCONF_PATH" \
   --keys SCRAM_COMPILER="$SCRAM_COMPILER" \
   --keys PROJECT_GIT_HASH="${GITCOMMIT:-$PKGVERSION}" \
-  --keys ENABLE_LTO="$([ -n "$lto_build_flags" ] && echo 1 || echo 0)" \
+  --keys ENABLE_LTO="%(enable_lto)s" \
   --keys ENABLE_PGO=0
 
 sed -i -e 's| SCRAM_TARGETS=.*"| SCRAM_TARGETS=""|' "$BUILDDIR/config/Self.xml"

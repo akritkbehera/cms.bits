@@ -3,14 +3,11 @@
 Layered configuration loader for CMSSW virtual packages.
 
 Layer order (later wins):
-  base -> os -> flavor -> queue -> overrides
+  base -> queue -> overrides
 
 Usage:
     loader = ConfigLoader('/path/to/CMSSW')
     config = loader.load_config(
-        pkg_type='cmssw',
-        os='el9',
-        flavor='debug',
         queue='14_2'
     )
 """
@@ -47,17 +44,8 @@ class ConfigLoader:
     """
     Loads and merges configuration from a layered directory structure.
 
-    Directory structure:
-        CMSSW/
-        ├── base/vars.yaml         # Core defaults
-        ├── os/{os}/vars.yaml      # OS-specific
-        ├── flavor/{flavor}/vars.yaml  # Build flavor (debug, etc.)
-        └── queue/{queue}/vars.yaml    # Release queue specific
-
-    The base layer supplies the shared defaults.
+    The base layer comes from defaults-cmssw.sh at the repository root.
     """
-
-    LAYER_ORDER = ['base', 'os', 'flavor', 'queue']
 
     def __init__(self, pkg_dir):
         """
@@ -69,7 +57,7 @@ class ConfigLoader:
         self.pkg_dir = pkg_dir
         self._cache = {}
 
-    def _load_yaml_file(self, path):
+    def _load_yaml_file(self, path, recipe_header=False):
         """Load a YAML file, returning empty dict if not found."""
         if path in self._cache:
             return deepcopy(self._cache[path])
@@ -79,27 +67,15 @@ class ConfigLoader:
 
         try:
             with open(path) as f:
-                data = _yaml_load(f.read())
+                content = f.read()
+            if recipe_header:
+                content = content.split('\n---', 1)[0]
+            data = _yaml_load(content)
             self._cache[path] = data or {}
             return deepcopy(self._cache[path])
         except Exception as e:
             warnings.warn(f"Failed to load {path}: {e}")
             return {}
-
-    def _get_layer_path(self, layer_type, layer_value):
-        """
-        Get the path to a layer's vars.yaml file.
-
-        Args:
-            layer_type: One of 'base', 'os', 'flavor', 'queue'
-            layer_value: The specific value (e.g., 'el9' for os)
-
-        Returns:
-            Path to the vars.yaml file for this layer
-        """
-        if layer_type == 'base':
-            return join(self.pkg_dir, 'base', 'vars.yaml')
-        return join(self.pkg_dir, layer_type, layer_value, 'vars.yaml')
 
     def _deep_merge(self, base, override):
         """
@@ -214,57 +190,22 @@ class ConfigLoader:
 
         return result
 
-    def load_config(self, pkg_type, os=None, flavor=None, queue=None):
-        """
-        Load configuration by merging all applicable layers.
+    def base_build_variables(self):
+        path = join(self.pkg_dir, '..', 'defaults-cmssw.sh')
+        return self._load_yaml_file(path, recipe_header=True).get('variables', {})
 
-        Layer order: base -> os -> flavor -> queue
+    def load_config(self, queue=None):
+        """Load shared defaults and apply the optional release queue layer."""
+        base = {'variables': self.base_build_variables()}
+        if not queue:
+            return self.resolve_variables(base)
 
-        Args:
-            pkg_type: Package type ('cmssw' or 'cmssw-tools')
-            os: Operating system (e.g., 'el9', 'slc7')
-            flavor: Build flavor (e.g., 'debug', 'asan')
-            queue: Release queue (e.g., '14_2')
-
-        Returns:
-            Merged and resolved configuration dictionary
-        """
-        layers = []
-        layer_values = {
-            'base': None,  # base doesn't need a value
-            'os': os,
-            'flavor': flavor,
-            'queue': queue,
-        }
-
-        # Load each layer in order
-        for layer_type in self.LAYER_ORDER:
-            layer_value = layer_values.get(layer_type)
-
-            if layer_type == 'base':
-                path = self._get_layer_path('base', None)
-            elif layer_value:
-                path = self._get_layer_path(layer_type, layer_value)
-            else:
-                continue
-
-            layer_data = self._load_yaml_file(path)
-            if layer_data:
-                # If the layer file contains bare key-value pairs (no 'variables' key),
-                # wrap them as variables for consistency
-                if 'variables' not in layer_data and not any(
-                    k in layer_data for k in ('requires', 'sources', 'build_requires', 'env')
-                ):
-                    layer_data = {'variables': layer_data}
-                layers.append(layer_data)
-
-        # Merge all layers
-        config = self.merge_layers(*layers)
-
-        # Resolve variable references
-        config = self.resolve_variables(config)
-
-        return config
+        layer = self._load_yaml_file(join(self.pkg_dir, 'queue', queue, 'vars.yaml'))
+        if layer and not any(
+            key in layer for key in ('variables', 'requires', 'sources', 'build_requires', 'env')
+        ):
+            layer = {'variables': layer}
+        return self.resolve_variables(self.merge_layers(base, layer))
 
     def load_spec(self, pkg_type, spec_file=None):
         """
@@ -297,86 +238,3 @@ class ConfigLoader:
 
         with open(body_file) as f:
             return f.read().strip()
-
-
-def parse_os(arch_string):
-    """
-    Extract the OS token from the $ARCHITECTURE environment variable.
-
-    Format: {os}_{arch}[_{compiler}] — only the leading {os} is used.
-    Examples:
-        'el9_x86_64'      -> 'el9'
-        'el9_amd64_gcc14' -> 'el9'
-        'slc9_aarch64'    -> 'slc9'
-
-    Args:
-        arch_string: Architecture string
-
-    Returns:
-        The OS token, or None if the string is empty.
-    """
-    if not arch_string:
-        return None
-    return arch_string.split('_')[0]
-
-
-def extract_flavor(suffix):
-    """
-    Extract build flavor from IB suffix.
-
-    Examples:
-        '_X' -> None (standard)
-        '_DEBUG_X' -> 'debug'
-        '_ASAN_X' -> 'asan'
-        '_UBSAN_X' -> 'ubsan'
-        '_CLANG_X' -> 'clang'
-
-    Args:
-        suffix: IB suffix (e.g., '_DEBUG_X', '_X')
-
-    Returns:
-        Flavor string (lowercase) or None for standard builds
-    """
-    if not suffix:
-        return None
-
-    # Normalize to uppercase
-    suffix = suffix.upper()
-
-    # Remove leading underscore
-    if suffix.startswith('_'):
-        suffix = suffix[1:]
-
-    # Standard build suffixes (no flavor)
-    if suffix in ('X', 'DEVEL', 'PATCH'):
-        return None
-
-    # Remove trailing _X, _DEVEL, _PATCH markers
-    for marker in ('_X', '_DEVEL', '_PATCH'):
-        if suffix.endswith(marker):
-            suffix = suffix[:-len(marker)]
-            break
-
-    # Empty after stripping means standard build
-    if not suffix:
-        return None
-
-    # Common flavors
-    known_flavors = {
-        'DEBUG': 'debug',
-        'ASAN': 'asan',
-        'UBSAN': 'ubsan',
-        'TSAN': 'tsan',
-        'CLANG': 'clang',
-        'CUDA': 'cuda',
-        'ROCM': 'rocm',
-        'PGO': 'pgo',
-    }
-
-    # Check for known flavors in the suffix
-    for known, flavor in known_flavors.items():
-        if known in suffix:
-            return flavor
-
-    # Return the suffix as-is (lowercased) for unknown flavors
-    return suffix.lower() if suffix else None

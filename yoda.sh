@@ -15,8 +15,6 @@ build_requires:
  - autotools
 sources:
   - https://gitlab.com/hepcedar/yoda/-/archive/%(tag)s/yoda-%(tag)s.tar.gz
-prepend_path:
-  PYTHON3PATH: "%(root_dir)s/${PYTHON3_LIB_SITE_PACKAGES}"
 ---
 tar -xzf "$SOURCEDIR/${SOURCE0}" \
     --strip-components=1 \

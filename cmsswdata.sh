@@ -60,6 +60,7 @@ requires:
   - data-L1TriggerConfig-L1TConfigProducers
   - data-CondTools-SiStrip
   - data-RecoParticleFlow-PFProducer
+  - data-PhysicsTools-ONNXRuntimeAlpakaTest
   - data-CondTools-SiPhase2Tracker
   - data-CalibCalorimetry-CaloMiscalibTools
   - data-FastSimulation-MaterialEffects

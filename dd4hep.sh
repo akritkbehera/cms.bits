@@ -20,9 +20,8 @@ requires:
  - json
 ---
 #!include <compilation-flags.file>
-#!include <compilation-flags-lto.file>
 
-export build_flags="-fPIC $arch_build_flags $lto_build_flags $pgo_build_flags"
+export build_flags="-fPIC $arch_build_flags %(lto_build_flags)s $pgo_build_flags"
 
 tar -xzf "$SOURCEDIR/${SOURCE0}" \
     --strip-components=1 \

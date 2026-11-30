@@ -3,6 +3,7 @@ sources:
  - https://raw.githubusercontent.com/cms-sw/cmsdist/fa77cb2b2d69be33e49dd6b2fdcc121a2260589c/FindEigen3.cmake.file
 patches:
  - pytorch-system-fmt.patch
+ - pytorch-jiterator-stringview.patch
  - pytorch-hipblaslt-include.patch
  # cmsdist Patch99: use the aotriton we built instead of downloading a prebuilt one.
  - pytorch-aotriton-install.patch

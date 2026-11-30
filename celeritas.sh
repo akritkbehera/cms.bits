@@ -26,9 +26,8 @@ tar -xzf "$SOURCEDIR/${SOURCE0}" \
     -C "$BUILDDIR"
 
 #!include <compilation-flags.file>
-#!include <compilation-flags-lto.file>
 
-build_flags="-Wall -Wextra -pedantic -fPIC $arch_build_flags $lto_build_flags"
+build_flags="-Wall -Wextra -pedantic -fPIC $arch_build_flags %(lto_build_flags)s"
 
 use_vecgeom=OFF
 [ -n "$VECGEOM_REVISION" ] && use_vecgeom=ON

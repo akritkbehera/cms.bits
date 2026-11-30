@@ -2,9 +2,8 @@
 # argv: package.py <base_recipe> <vpkg_name> <target_name> <march_flag>
 import sys
 import re
-from os.path import dirname
 from bits_helpers.utilities import yamlLoad, yamlDump
-from vectorization_config import load_config
+from vectorization_config import read_command_config
 
 base_recipe = sys.argv[1]   # e.g. /path/to/cms.bits/fastjet.sh
 vpkg_name   = sys.argv[2]   # e.g. fastjet-x86-64-v2
@@ -23,7 +22,7 @@ variables = spec.get('variables', {})
 variables['override_microarch_name'] = target_name
 spec['variables'] = variables
 
-supported = {name.lower() for name in load_config(dirname(base_recipe))['enabled_packages']}
+supported = {name.lower() for name in read_command_config().get('enabled_packages', [])}
 aliases = []
 for key in ('requires', 'build_requires', 'untracked_requires'):
   for index, dependency in enumerate(spec.get(key, [])):

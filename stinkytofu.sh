@@ -1,5 +1,5 @@
 package: stinkytofu
-version: "7.14"
+version: "10.1"
 # Lives under rocm-libraries/shared/, not projects/ (port of cmsdist rocm/stinkytofu.spec).
 # Previously built implicitly inside hipblaslt; now a package of its own, which is also
 # where the gcc14 <limits.h> fix lives (it used to be patched tree-wide via
@@ -20,7 +20,7 @@ requires:
   - rocm-comgr
   - Python
 prepend_path:
-  PYTHON3PATH: "%(root_dir)s/lib/python${PYTHON_MAJOR_MINOR_VERSION}/dist-packages"
+  PYTHONPATH: "%(root_dir)s/lib/python${PYTHON_MAJOR_MINOR_VERSION}/dist-packages"
 ---
 export ROCM_LIBRARIES_DIR="shared"
 export ROCM_PRE_BUILD_HOOK='patch -p1 -d "$BUILDDIR/rocm-libraries/shared/stinkytofu" < "$SOURCEDIR/rocm-stinkytofu-gcc14.patch"'

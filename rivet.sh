@@ -20,11 +20,8 @@ sources:
 patches:
  - rivet-duplicate-libs.patch
  - rivet-postrelease.patch
-prepend_path:
-  PYTHON3PATH: "%(root_dir)s/${PYTHON3_LIB_SITE_PACKAGES}"
 ---
 #!include <compilation-flags.file>
-#!include <compilation-flags-lto.file>
 #!include <microarch-flags.file>
 
 tar -xzf "$SOURCEDIR/${SOURCE0}" \
@@ -44,7 +41,7 @@ if [[ -z $arch_build_flags ]]; then
 fi
 export ORACLE_ENV_ROOT=""
 export CUDA_FLAGS="$nvcc_cuda_flags"
-export LTO_FLAGS="$lto_build_flags"
+export LTO_FLAGS="%(lto_build_flags)s"
 export PGO_FLAGS="$pgo_build_flags" 
 
 if [[ " $REQUIRES " == *" Python "* ]]; then

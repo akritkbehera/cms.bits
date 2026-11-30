@@ -1,5 +1,5 @@
 package: rocm-rocprofiler-sdk
-version: "7.14"
+version: "10.1"
 patches:
   - rocm-rocprofiler-sdk.patch
 build_requires:
@@ -8,6 +8,7 @@ build_requires:
   - rocm-cmake
   - rocm-sources
 requires:
+  - rocprof-trace-decoder
   - gcc
   - rocm-core
   - rocm-llvm

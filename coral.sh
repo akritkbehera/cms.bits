@@ -1,6 +1,7 @@
 package: coral
 version: "CORAL_2_3_21"
 variables:
+  enable_lto: "1"
   tag: "4fc6c24175682aff2d4299765b47b603a7b218d2"
   branch: "cms/CORAL_2_3_21py3"
   github_user: "cms-externals"
@@ -11,9 +12,7 @@ variables:
   enable_biglib: "1"
   srctree: "src"
   bootstrapfile: "config/bootsrc.xml"
-  package_vectorization: ""
   usercxxflags: "-Wno-error=format-overflow"
-  scram_target_default: ""
   release_usercxxflags: ""
   release_userldflags: ""
   extra_tools: "Python"

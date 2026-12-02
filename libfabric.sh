@@ -14,7 +14,7 @@ requires:
   - xpmem
   - cuda
   - gdrcopy
-  - rocr-runtime
+  - "rocr-runtime:.*_(amd64|x86_64)_"
 build_requires:
   - autotools
   - gmake

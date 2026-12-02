@@ -14,7 +14,7 @@ requires:
  - hwloc
  - xpmem
  - cuda
- - rocm-hip
+ - "rocm-hip:.*_(amd64|x86_64)_"
 ---
 #!include <rocm-flags.file>
 

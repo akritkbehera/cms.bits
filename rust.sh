@@ -1,8 +1,14 @@
 package: rust
 version: "%(tag_basename)s"
 tag: 1.98.0
+variables:
+  x86_64_src: x86_64
+  aarch64_src: aarch64
+  ppc64le_src: powerpc64le
+  riscv64_src: riscv64gc
+  selected_src: "%%(%(platform_machine)s_src)s"
 sources: 
-- https://static.rust-lang.org/dist/rust-%(tag_basename)s-x86_64-unknown-linux-gnu.tar.gz
+- https://static.rust-lang.org/dist/rust-%(tag_basename)s-%(selected_src)s-unknown-linux-gnu.tar.gz
 requires:
 - zlib
 - gcc

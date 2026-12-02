@@ -73,6 +73,7 @@ mkdir ../build
 cd ../build
 
 cmake ../$PKGNAME/$PKGNAME-$PKGVERSION/src/c++ \
+  -DPython_EXECUTABLE="$PYTHON_ROOT/bin/python3" \
   -DCMAKE_INSTALL_PREFIX=$INSTALLROOT \
   -DCMAKE_BUILD_TYPE=%(cms_build_type)s \
   -DCMAKE_INSTALL_LIBDIR=lib \
@@ -95,6 +96,7 @@ make ${JOBS:+-j$JOBS} VERBOSE=1
 cd $BUILDDIR
 rm -rf ../buildpy ; mkdir ../buildpy ; cd ../buildpy
 cmake ../$PKGNAME/$PKGNAME-$PKGVERSION/src/python \
+  -DPython_EXECUTABLE="$PYTHON_ROOT/bin/python3" \
   -DCMAKE_INSTALL_PREFIX=$INSTALLROOT \
   -DCMAKE_BUILD_TYPE=%(cms_build_type)s \
   -DCMAKE_INSTALL_LIBDIR=lib \

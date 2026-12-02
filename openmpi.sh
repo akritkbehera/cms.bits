@@ -17,7 +17,7 @@ requires:
  - xpmem
  - ucx
  - cuda
- - rocm-hip
+ - "rocm-hip:.*_(amd64|x86_64)_"
  - zlib
 sources:
  - git://github.com/open-mpi/ompi.git?obj=%(branch)s/%(tag)s&export=%(package)s-%(version)s&submodules=1&output=/%(package)s-%(version)s.tgz

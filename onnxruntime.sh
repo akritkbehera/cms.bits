@@ -28,14 +28,14 @@ requires:
  - re2
  - eigen
  - json
- - migraphx
- - rocm-hip
- - rocr-runtime
- - rocm-comgr
- - rocm-core
- - rocm-llvm
- - miopen
- - rocblas
+ - "migraphx:.*_(amd64|x86_64)_"
+ - "rocm-hip:.*_(amd64|x86_64)_"
+ - "rocr-runtime:.*_(amd64|x86_64)_"
+ - "rocm-comgr:.*_(amd64|x86_64)_"
+ - "rocm-core:.*_(amd64|x86_64)_"
+ - "rocm-llvm:.*_(amd64|x86_64)_"
+ - "miopen:.*_(amd64|x86_64)_"
+ - "rocblas:.*_(amd64|x86_64)_"
  - cuda
  - cudnn
 ---
@@ -78,7 +78,7 @@ if [ -z "${without_cuda:-}" ] && [ "${cuda_gcc_support:-true}" = true ]; then
   )
 fi
 python_build_args=()
-if [ -z "${without_rocm:-}" ]; then
+if [ -z "%(without_rocm)s" ]; then
   cmake_args+=(-Donnxruntime_USE_MIGRAPHX=ON -Donnxruntime_MIGRAPHX_HOME="$MIGRAPHX_ROOT")
   python_build_args+=(--use_migraphx)
 fi

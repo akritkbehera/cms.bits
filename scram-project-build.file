@@ -199,6 +199,9 @@ if [ "$PKGNAME" = "coral" ]; then
     pushd $BUILDDIR
     run patch -p1 <$SOURCEDIR/$PATCH0
     run patch -p1 <$SOURCEDIR/$PATCH1
+    case "$ARCHITECTURE" in
+      *_aarch64_*|*_arm64_*) rm -rf -- "$BUILDDIR/$SRCTREE/OracleAccess" ;;
+    esac
     popd
 fi
 

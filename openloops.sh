@@ -14,6 +14,9 @@ requires:
 ---
 rsync -a --chmod=ug=rwX --delete --exclude '**/.git' --delete-excluded "$OPENLOOPS_SOURCES_ROOT/openloops_source/"/ "$BUILDDIR"/
 
+export TMPDIR="$BUILDDIR/tmp"
+mkdir -p "$TMPDIR"
+
 patch -p1 -i "$SOURCEDIR/$PATCH0"
 
 if [ "$(uname -m)" = "aarch64" ]; then

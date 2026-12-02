@@ -37,7 +37,7 @@ requires:
   - zstd
   # GPU support (NVIDIA and AMD)
   - cuda
-  - rocm
+  - "rocm:.*_(amd64|x86_64)_"
   # High-performance networking and communication
   - xpmem
   - gdrcopy
@@ -57,5 +57,5 @@ requires:
   # CMS-specific dependencies
   - frontier_client
   - boost
-  - oracle
+  - "oracle:.*_(amd64|x86_64)_"
 hook: disable

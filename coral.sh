@@ -48,7 +48,7 @@ requires:
  - zlib
  - bz2lib
  - xerces-c
- - oracle
+ - "oracle:.*_(amd64|x86_64)_"
 force_revision: ""
 ---
 source $WORK_DIR/cmsset_default.sh

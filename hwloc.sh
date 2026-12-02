@@ -6,7 +6,7 @@ build_requires:
  - autotools
 requires:
  - gcc
- - rocm-smi-lib
+ - "rocm-smi-lib:.*_(amd64|x86_64)_"
  - cuda
  - libpciaccess
  - libxml2

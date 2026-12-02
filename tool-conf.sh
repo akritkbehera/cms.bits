@@ -21,7 +21,7 @@ requires:
   - fmt
   - zstd
   - cuda
-  - rocm
+  - "rocm:.*_(amd64|x86_64)_"
   - xpmem
   - gdrcopy
   - rdma-core
@@ -38,7 +38,7 @@ requires:
   - pcre
   - frontier_client
   - boost
-  - oracle
+  - "oracle:.*_(amd64|x86_64)_"
 ---
 tar -xzf "$SOURCEDIR/${SOURCE0}" \
     --strip-components=1 \

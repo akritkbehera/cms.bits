@@ -8,6 +8,7 @@ variables:
   min_microarch_name: "x86-64-v2"
   vectorized_packages: ""
   lto_build_flags: ""
+  without_rocm: ""
 env:
   CXXSTD: '20'
   DCMAKE_BUILD_TYPE: 'Release'

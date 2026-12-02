@@ -27,13 +27,13 @@ requires:
   - py-pybind11
   - ROOT
   - cuda
-  - rocm
+  - "rocm:.*_(amd64|x86_64)_"
   - hepmc3
   - TBB
   - bz2lib
   - zstd
   - xz
-  - rocm-hip
+  - "rocm-hip:.*_(amd64|x86_64)_"
 prepend_path:
   PYTHONPATH: "%(root_dir)s/python"
 ---

@@ -17,8 +17,8 @@ requires:
  - rdma-core
  - xpmem
  - cuda
- - rocm-hip
- - rocr-runtime
+ - "rocm-hip:.*_(amd64|x86_64)_"
+ - "rocr-runtime:.*_(amd64|x86_64)_"
  - gdrcopy
 ---
 #!include <microarch-flags.file>
@@ -65,7 +65,7 @@ else
 fi
 
 # Conditionally enable ROCM (rocm split into rocm-hip / rocr-runtime upstream)
-if [ -z "$without_rocm" ]; then
+if [ -z "%(without_rocm)s" ]; then
   CONFIGURE_OPTS+=" --with-rocm=$ROCM_HIP_ROOT"
 else
   CONFIGURE_OPTS+=" --without-rocm"
@@ -89,7 +89,7 @@ export CPPFLAGS="-I$NUMACTL_ROOT/include"
 export LDFLAGS="-Wl,--exclude-libs,libbfd.a:libiberty.a:libsframe.a -L$LIBIBERTY_ROOT/lib -L$ZLIB_ROOT/lib -L$NUMACTL_ROOT/lib"
 export CFLAGS="$selected_microarch"
 export CXXFLAGS="$selected_microarch"
-if [ -z "$without_rocm" ]; then
+if [ -z "%(without_rocm)s" ]; then
   export CPPFLAGS="$CPPFLAGS -I$ROCR_RUNTIME_ROOT/include/hsa"
   export LDFLAGS="$LDFLAGS -L$ROCR_RUNTIME_ROOT/lib64"
 fi
@@ -102,7 +102,7 @@ fi
 make ${JOBS:+-j$JOBS}
 make install
 
-if [ -z "$without_rocm" ]; then
+if [ -z "%(without_rocm)s" ]; then
   test -f "$INSTALLROOT/lib/ucx/libuct_rocm.so"
   test -f "$INSTALLROOT/lib/ucx/libucm_rocm.so"
 fi

@@ -92,7 +92,7 @@ requires:
   - libuuid
   - xerces-c
   - dcap
-  - dip
+  - "dip:.*_(amd64|x86_64)_"
   - frontier_client
   - isal
   - XRootD
@@ -174,18 +174,18 @@ requires:
   - heaptrack
   - openloops
   - mozsearch
-  - tkonlinesw
-  - oracle
-  - icx
+  - "tkonlinesw:.*_(amd64|x86_64)_"
+  - "oracle:.*_(amd64|x86_64)_"
+  - "icx:.*_(amd64|x86_64)_"
   - demo
-  - intel-vtune
-  - ruff
-  - rocm
-  - hipcc-parallel
-  - cmsmon-tools
+  - "intel-vtune:.*_(amd64|x86_64)_"
+  - "ruff:.*_(amd64|x86_64)_"
+  - "rocm:.*_(amd64|x86_64)_"
+  - "hipcc-parallel:.*_(amd64|x86_64)_"
+  - "cmsmon-tools:.*_(amd64|x86_64)_"
   - log4cplus
-  - tkonlinesw-fake
-  - oracle-fake
+  - "tkonlinesw-fake:.*_(aarch64|arm64)_"
+  - "oracle-fake:.*_(aarch64|arm64)_"
   - xtensor
   - xtl
   - xgboost

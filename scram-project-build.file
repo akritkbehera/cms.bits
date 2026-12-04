@@ -539,18 +539,25 @@ fi
 
 log_section "Block 9: Symlink relocation + stored runtime values"
 
-# Parallel symlink rewrite: exported function + xargs -P
+# Rewrite links in batches to avoid launching a shell for each link.
 _relocate_symlink() {
-  L="$1"
-  lnk=$(readlink -n "$L" 2>&1 || true)
-  case "$lnk" in
-    "$WORK_DIR"/*)
-      rl=$(echo "$L" | sed -e 's|[^/]*/|../|g' | xargs dirname)
-      al=$(echo "$lnk" | sed -e "s|^$WORK_DIR/|../../../../$rl/|")
-      rm -f "$L"
-      ln -sf "$al" "$L"
-      ;;
-  esac
+  local link target parents prefix
+  for link in "$@"; do
+    target=$(readlink -n -- "$link") || return 1
+    case "$target" in
+      "$WORK_DIR"/*)
+        # The installed package lives four directories below WORK_DIR.
+        prefix="../../../../"
+        parents="${link%%/*}"
+        while [[ "$parents" == */* ]]; do
+          prefix+="../"
+          parents="${parents%%/*}"
+        done
+        prefix+="../"
+        ln -sfnT -- "$prefix${target#"$WORK_DIR"/}" "$link" || return 1
+        ;;
+    esac
+  done
 }
 export -f _relocate_symlink
 export WORK_DIR
@@ -558,7 +565,7 @@ export WORK_DIR
 _NLINKS=$(find "external/$ARCHITECTURE" -type l 2>/dev/null | wc -l)
 log_info "Relocating $_NLINKS symlinks (parallel, $NPROC jobs)"
 find "external/$ARCHITECTURE" -type l -print0 2>/dev/null | \
-  xargs -0 -r -P "$NPROC" -n 1 bash -c '_relocate_symlink "$0"'
+  xargs -0 -r -P "$NPROC" -n 64 bash -c '_relocate_symlink "$@"' bash
 
 find "external/$ARCHITECTURE" -type l 2>/dev/null | xargs ls -l || true
 

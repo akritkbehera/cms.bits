@@ -1,5 +1,5 @@
 sources:
-  -  https://github.com/akritkbehera/scram-tools.file/archive/54af179782458754442d058a615e2136c6269ab5.tar.gz
+  -  https://github.com/akritkbehera/scram-tools.file/archive/%(scram_tools_tag)s.tar.gz
 hook:
   POST_INSTALL: generate_module
 requires:

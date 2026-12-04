@@ -1,10 +1,9 @@
 package: defaults-cmssw
 version: vCMS
 valid_defaults_exempt: true
-build_aliases:
-  cmssw: "%(cmssw_release)s"
 variables:
   cmssw_release: "CMSSW_20_1_X"
+  scram_tools_tag: "6266dfe2f8a88ff5f1f836dac167a8ab16d20659"
   srctree:       src
   bootstrapfile: config/bootsrc.xml
   scram_compiler:   gcc

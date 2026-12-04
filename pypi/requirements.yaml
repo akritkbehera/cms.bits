@@ -341,7 +341,6 @@ requires:
   - py-stevedore
   - py-subprocess32
   - py-sympy
-  - py-tables
   - py-tabulate
   - py-tenacity
   - py-tensorflow

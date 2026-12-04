@@ -1,7 +1,7 @@
 package: cuda
-version: "13.4.2"
+version: "13.5.0"
 variables:
-  driversversion: 615.71.09
+  driversversion: 620.70.06
   aarch64_src: "linux_sbsa"
   x86_64_src: "linux"
   selected_src: "%%(%(platform_machine)s_src)s"
@@ -18,13 +18,18 @@ env:
   USE_CUDA: "1"
 ---
 CUDADRIVER_VERSION="%(driversversion)s"
-rm -rf "$BUILDDIR"/build "$BUILDDIR"/tmp
+rm -rf "$BUILDDIR"/build "$BUILDDIR"/tmp "$BUILDDIR"/installer
 mkdir "$BUILDDIR"/build "$BUILDDIR"/tmp
 
 # extract and repackage the CUDA runtime
 cd "$BUILDDIR"/
-# A pseudo-terminal prevents the runfile wrapper from trying to launch rxvt.
-script -qec "/bin/sh '$SOURCEDIR/$SOURCE0' --silent --override --tmpdir='$BUILDDIR/tmp' --installpath='$BUILDDIR/build' --toolkit --keep" /dev/null
+/bin/sh "$SOURCEDIR/$SOURCE0" --noexec --target "$BUILDDIR/installer"
+# Nsight desktop entries target the build user's home, which may be unwritable.
+sed -i -e '/<desktopFile /d' "$BUILDDIR"/installer/manifests/*.xml
+cd "$BUILDDIR/installer"
+TMPDIR="$BUILDDIR/tmp" ./cuda-installer --silent --override \
+  --installpath="$BUILDDIR/build" --toolkit
+cd "$BUILDDIR"
 
 # create target directory structure
 mkdir -p ${INSTALLROOT}/include

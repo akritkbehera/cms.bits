@@ -42,7 +42,6 @@ requires:
   - py-torch-sparse-cuda
   - py-pyg-lib-cuda
   - "py-torch-rocm:.*_(amd64|x86_64)_"
-  - py-tables
   - py-tabulate
   - py-numexpr
   - py-histogrammar

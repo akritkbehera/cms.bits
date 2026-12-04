@@ -2,10 +2,12 @@
 # pyg-lib). Port of cmsdist pip/files/torch-extension-build.file.
 # Sourced/included by the extension packages; the consumer must carry the deps in its
 # frontmatter (build_requires: CMake, ninja / requires: zlib, abseil-cpp) since bits has no ## INCLUDE
-# dependency-merge. cmsdist provides cpp-standard, compilation_flags and microarch_flags;
-# in bits those give $CXXSTD, $arch_build_flags and $default_microarch.
+# dependency-merge. cmsdist provides cpp-standard, compilation_flags and system_microarch;
+# in bits those give $CXXSTD, $arch_build_flags and $system_microarch.
 
-build_flags="-O2 ${arch_build_flags} ${default_microarch}"
+source "${BITS_CONFIG_DIR}/compilation-flags.file"
+source "${BITS_CONFIG_DIR}/system-microarch.file"
+build_flags="-O2 ${arch_build_flags} ${system_microarch}"
 
 PipPreBuild=$(cat <<'EOF'
 export CPATH="${PY_PYBIND11_ROOT}/include"

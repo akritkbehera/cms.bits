@@ -1,5 +1,5 @@
 package: cudnn
-version: "9.23.0.39"
+version: "9.28.1.4"
 requires:
 - cuda
 - gcc

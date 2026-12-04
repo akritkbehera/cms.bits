@@ -1,7 +1,7 @@
 package: fastjet-contrib
-version: "1.101"
+version: "1.105"
 variables:
-  tag: 079bab22b9d4852c6a2f868b86a559f3f871f648
+  tag: 1ba8a97ad2d64aaf9768f3b0a2dbb4168f11bd40
   branch: cms/v%%(version)s
   github_user: cms-externals
 sources:

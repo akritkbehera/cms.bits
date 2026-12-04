@@ -1,5 +1,5 @@
 package: CLUEstering
-version: 2.14.2
+version: 2.14.3
 sources:
   - https://gitlab.cern.ch/kalos/%(package)s/-/archive/%(version)s/%(package)s-%(version)s.tar.gz
 requires:

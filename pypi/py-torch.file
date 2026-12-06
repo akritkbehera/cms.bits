@@ -1,5 +1,5 @@
 package: py-torch
-version: 2.14.1
+version: 2.15.0
 sources:
  - https://github.com/pytorch/pytorch/releases/download/v%(version)s/pytorch-v%(version)s.tar.gz
  - https://raw.githubusercontent.com/cms-sw/cmsdist/refs/heads/IB/CMSSW_20_1_X/master/FindEigen3.cmake.file

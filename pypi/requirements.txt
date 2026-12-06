@@ -341,8 +341,8 @@ pydantic==2.14.1
 pydantic-core==2.50.1
 pydot==4.0.1
 pyflakes==4.0.3
-pyg-lib==0.7.0
-pyg-lib-cuda==0.7.0
+pyg-lib==0.9.0
+pyg-lib-cuda==0.9.0
 pygithub==2.10.0
 Pygments==2.21.0
 PyJWT==2.15.1
@@ -446,12 +446,12 @@ tomli==2.5.0
 tomli-w==1.2.0
 tomlkit==0.15.2
 toolz==1.2.0
-torch==2.14.1
+torch==2.15.0
 torch-cluster==1.6.3
 torch-cluster-cuda==1.6.3
 torch-cluster-rocm==1.6.3.post7
-torch-cuda==2.14.1
-torch-rocm==2.14.1
+torch-cuda==2.15.0
+torch-rocm==2.15.0
 torch-scatter==2.1.2
 torch-scatter-cuda==2.1.2
 torch-scatter-rocm==2.1.2.post7

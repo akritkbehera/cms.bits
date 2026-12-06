@@ -1,5 +1,5 @@
 package: py-torch-cuda
-version: 2.14.1
+version: 2.15.0
 sources:
  - https://github.com/pytorch/pytorch/releases/download/v%(version)s/pytorch-v%(version)s.tar.gz
  - https://raw.githubusercontent.com/cms-sw/cmsdist/fa77cb2b2d69be33e49dd6b2fdcc121a2260589c/FindEigen3.cmake.file

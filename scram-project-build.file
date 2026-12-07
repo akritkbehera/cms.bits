@@ -218,6 +218,14 @@ run "$BUILDDIR/config/updateConfig.py" \
   --keys ENABLE_LTO="%(enable_lto)s" \
   --keys ENABLE_PGO=0
 
+gpu_types="%(gpu_types)s"
+if [ -z "$gpu_types" ] && [ -f "$TOOLCONF_PATH/gpu-vendors.txt" ]; then
+  gpu_types=$(cat "$TOOLCONF_PATH/gpu-vendors.txt")
+fi
+if [ -n "$gpu_types" ]; then
+  sed -i -e "s| SCRAM_GPU_VENDORS=.*\"| SCRAM_GPU_VENDORS=\"$gpu_types cpu\"|" \
+    "$BUILDDIR/config/Self.xml"
+fi
 sed -i -e 's| SCRAM_TARGETS=.*"| SCRAM_TARGETS=""|' "$BUILDDIR/config/Self.xml"
 
 if [ "$PKGNAME" != "coral" ]; then

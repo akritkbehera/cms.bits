@@ -225,7 +225,7 @@ if [ -z "$configured_gpu_types" ] && [ -f "$TOOLCONF_PATH/gpu-vendors.txt" ]; th
 fi
 gpu_types=()
 for gpu in $configured_gpu_types; do
-  revision_var=$(printf '%s_REVISION' "$gpu" | tr '[:lower:]' '[:upper:]')
+  revision_var=$(printf '%%s_REVISION' "$gpu" | tr '[:lower:]' '[:upper:]')
   if [ -n "${!revision_var-}" ]; then
     gpu_types+=("$gpu")
   fi

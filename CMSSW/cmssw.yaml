@@ -4,6 +4,10 @@ build_requires:
  - dwz
 requires:
  - cmssw-tool-conf
+untracked_requires:
+ - sccache
+env:
+  CMSSW_USE_SCCACHE: "1"
 sources:
  - git+https://github.com/cms-sw/cmssw-config.git?obj=master/%(configtag)s&export=config&output=/cmssw-config-%(configtag)s.tgz
  - https://github.com/cms-sw/cmssw/archive/refs/tags/%(version)s.tar.gz

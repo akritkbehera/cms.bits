@@ -89,7 +89,8 @@ run_scram_build() {
     cmd=(/usr/bin/env -i "PATH=$SCRAMV1_ROOT/bin:/usr/bin:/bin:$WORK_DIR/common"
          "SCRAM_ROOT=$SCRAMV1_ROOT" "SCRAM_ARCH=$ARCHITECTURE" "${cmd[@]}")
   fi
-  log_cmd "${cmd[*]} build $*"
+  # Do not print the clean environment's credential values to build logs.
+  log_cmd "$SCRAMV1_ROOT/bin/scram -v --arch $ARCHITECTURE build $*"
   if "${cmd[@]}" build "$@" </dev/null 2>&1 | tee -a "$LOG_WEB_DIR/logs/$phase.log"; then
     status=("${PIPESTATUS[@]}")
   else
@@ -389,12 +390,32 @@ grep -q 'name="SCRAM_TARGET"' "$INSTALLROOT/config/Self.xml" && \
 SCRAM_B_EXTRA=()
 [ -n "$EXTRA_CXXFLAGS" ] && SCRAM_B_EXTRA=("USER_CXXFLAGS=$EXTRA_CXXFLAGS")
 
+# The recipe's env: section also exports this for consumers. Set the same
+# default for this build invocation; Jenkins can explicitly set it to 0.
+CMSSW_USE_SCCACHE=${CMSSW_USE_SCCACHE:-1}
+sccache_path=$(type -P sccache || true)
+
 # Set CMSSW_USE_RECC=1 in the build environment to enable the compiler cache.
 case "$PKGNAME:${CMSSW_USE_RECC:-0}" in
   CMSSW_*:1)
+    if [ "$CMSSW_USE_SCCACHE" = 1 ] && [ -n "$sccache_path" ]; then
+      log_err "CMSSW_USE_RECC and CMSSW_USE_SCCACHE cannot both be enabled"
+      exit 1
+    fi
     recc_path=$(type -P recc) || { log_err "CMSSW_USE_RECC=1 requires recc on PATH"; exit 1; }
     export RECC_CACHE_ONLY=true
     SCRAM_B_EXTRA+=("SCRAM_PREFIX_COMPILER_COMMAND=$recc_path")
+    ;;
+esac
+
+# Set CMSSW_USE_SCCACHE=1 to cache SCRAM compiler calls with sccache.
+case "$PKGNAME:${CMSSW_USE_SCCACHE:-0}" in
+  CMSSW_*:1)
+    if [ -n "$sccache_path" ]; then
+      SCRAM_B_EXTRA+=("SCRAM_PREFIX_COMPILER_COMMAND=$sccache_path")
+    else
+      log_info "sccache is unavailable; continuing without compiler caching (it may have been disabled)"
+    fi
     ;;
 esac
 

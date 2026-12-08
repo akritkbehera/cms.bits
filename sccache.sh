@@ -51,14 +51,19 @@ fi
 
 _sccache_log="$WORK_DIR/LOGS/sccache.log"
 mkdir -p -- "$WORK_DIR/LOGS" || return 1
-if _sccache_stats=$("$_sccache_bin" --show-stats 2>/dev/null); then
-  if printf '%s\n' "$_sccache_stats" | grep -q 'Cache location .*s3, name: bitsrep'; then
+# sccache 0.21 returns synthetic stats when no server is listening.
+_sccache_server_connected() {
+  "$_sccache_bin" --show-stats --stats-format=json 2>/dev/null |
+    grep -E '"effective_cache_mode":"[^"]+"' >/dev/null
+}
+if _sccache_server_connected && _sccache_stats=$("$_sccache_bin" --show-stats 2>/dev/null); then
+  if grep -q 'Cache location .*s3, name: bitsrep' <<< "$_sccache_stats"; then
     echo "Reusing the running sccache server configured for bitsrep"
     unset _sccache_stats _sccache_log _sccache_root _sccache_bin
     return 0
   fi
   echo "An sccache server is already running with a different cache backend:" >&2
-  printf '%s\n' "$_sccache_stats" | grep 'Cache location' >&2
+  grep 'Cache location' <<< "$_sccache_stats" >&2
   unset _sccache_stats
   return 1
 fi
@@ -72,7 +77,7 @@ for _sccache_attempt in {1..50}; do
   if ! kill -0 "$SCCACHE_SERVER_PID" 2>/dev/null; then
     break
   fi
-  if "$_sccache_bin" --show-stats 2>/dev/null | grep -q 'Cache location .*s3, name: bitsrep'; then
+  if _sccache_server_connected && "$_sccache_bin" --show-stats 2>/dev/null | grep -q 'Cache location .*s3, name: bitsrep'; then
     _sccache_ready=1
     break
   fi

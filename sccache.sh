@@ -51,10 +51,18 @@ fi
 
 _sccache_log="$WORK_DIR/LOGS/sccache.log"
 mkdir -p -- "$WORK_DIR/LOGS" || return 1
-if "$_sccache_bin" --show-stats >/dev/null 2>&1; then
-  echo "An sccache server is already running; stop it or select a free port before starting this build" >&2
+if _sccache_stats=$("$_sccache_bin" --show-stats 2>/dev/null); then
+  if printf '%s\n' "$_sccache_stats" | grep -q 'Cache location .*s3, name: bitsrep'; then
+    echo "Reusing the running sccache server configured for bitsrep"
+    unset _sccache_stats _sccache_log _sccache_root _sccache_bin
+    return 0
+  fi
+  echo "An sccache server is already running with a different cache backend:" >&2
+  printf '%s\n' "$_sccache_stats" | grep 'Cache location' >&2
+  unset _sccache_stats
   return 1
 fi
+unset _sccache_stats
 TMPDIR=/tmp SCCACHE_START_SERVER=1 SCCACHE_NO_DAEMON=1 \
   SCCACHE_LOG="${SCCACHE_LOG:-info}" "$_sccache_bin" >>"$_sccache_log" 2>&1 </dev/null &
 SCCACHE_SERVER_PID=$!

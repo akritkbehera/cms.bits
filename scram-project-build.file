@@ -80,14 +80,20 @@ archive_scram_logs() {
 
 # Capture both streams, keep live output for bits/Jenkins, and preserve SCRAM's
 # status independently of tee and the caller's errexit/pipefail settings.
+#!include <scram-sccache.file>
+
 run_scram_build() {
   local phase="$1"
   shift
-  local -a status cmd=("$SCRAMV1_ROOT/bin/scram" -v --arch "$ARCHITECTURE")
+  local -a status cmd=("$SCRAMV1_ROOT/bin/scram" -v --arch "$ARCHITECTURE") clean_env=()
   if [[ "$phase" == build && "$UCPROJTYPE" == CMSSW && "$BUILDTARGET" == release-build ]]; then
     # SCRAM reconstructs the release's build environment from its configured tools.
-    cmd=(/usr/bin/env -i "PATH=$SCRAMV1_ROOT/bin:/usr/bin:/bin:$WORK_DIR/common"
-         "SCRAM_ROOT=$SCRAMV1_ROOT" "SCRAM_ARCH=$ARCHITECTURE" "${cmd[@]}")
+    clean_env=("PATH=$SCRAMV1_ROOT/bin:/usr/bin:/bin:$WORK_DIR/common"
+                "SCRAM_ROOT=$SCRAMV1_ROOT" "SCRAM_ARCH=$ARCHITECTURE")
+    if [ -n "${sccache_wrapper:-}" ]; then
+      add_scram_sccache_env
+    fi
+    cmd=(/usr/bin/env -i "${clean_env[@]}" "${cmd[@]}")
   fi
   # Do not print the clean environment's credential values to build logs.
   log_cmd "$SCRAMV1_ROOT/bin/scram -v --arch $ARCHITECTURE build $*"
@@ -419,7 +425,7 @@ esac
 case "$PKGNAME:${CMSSW_USE_SCCACHE:-0}" in
   CMSSW_*:1)
     if [ -n "$sccache_path" ]; then
-      SCRAM_B_EXTRA+=("SCRAM_PREFIX_COMPILER_COMMAND=$sccache_path")
+      setup_scram_sccache
     else
       log_info "sccache is unavailable; continuing without compiler caching (it may have been disabled)"
     fi

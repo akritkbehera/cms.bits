@@ -49,7 +49,35 @@ if [ -z "${AWS_SHARED_CREDENTIALS_FILE:-}" ]; then
 fi
 [ -r "$AWS_SHARED_CREDENTIALS_FILE" ] || { echo "AWS credentials file not readable: $AWS_SHARED_CREDENTIALS_FILE" >&2; return 1; }
 
-"$_sccache_bin" --start-server || return 1
+_sccache_log="$WORK_DIR/LOGS/sccache.log"
+mkdir -p -- "$WORK_DIR/LOGS" || return 1
+if "$_sccache_bin" --show-stats >/dev/null 2>&1; then
+  echo "An sccache server is already running; stop it or select a free port before starting this build" >&2
+  return 1
+fi
+TMPDIR=/tmp SCCACHE_START_SERVER=1 SCCACHE_NO_DAEMON=1 \
+  SCCACHE_LOG="${SCCACHE_LOG:-info}" "$_sccache_bin" >>"$_sccache_log" 2>&1 </dev/null &
+SCCACHE_SERVER_PID=$!
+
+_sccache_ready=0
+for _sccache_attempt in {1..50}; do
+  if ! kill -0 "$SCCACHE_SERVER_PID" 2>/dev/null; then
+    break
+  fi
+  if "$_sccache_bin" --show-stats 2>/dev/null | grep -q 'Cache location .*s3, name: bitsrep'; then
+    _sccache_ready=1
+    break
+  fi
+  sleep 0.2
+done
+if [ "$_sccache_ready" = 0 ] || ! kill -0 "$SCCACHE_SERVER_PID" 2>/dev/null; then
+  kill "$SCCACHE_SERVER_PID" 2>/dev/null || true
+  wait "$SCCACHE_SERVER_PID" 2>/dev/null || true
+  echo "sccache failed to start; see $_sccache_log" >&2
+  return 1
+fi
+trap 'kill "$SCCACHE_SERVER_PID" 2>/dev/null || true; wait "$SCCACHE_SERVER_PID" 2>/dev/null || true' EXIT
+unset _sccache_log _sccache_attempt _sccache_ready
 unset _sccache_root _sccache_bin
 STARTUP_SCCACHE_EOF
 chmod 0755 "$WORK_DIR/startup-sccache"

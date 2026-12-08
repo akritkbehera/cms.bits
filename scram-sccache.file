@@ -1,0 +1,23 @@
+# Shell helpers for SCRAM builds with sccache enabled.
+setup_scram_sccache() {
+  # SCRAM compiles from the release staged under INSTALLROOT.
+  export SCCACHE_BASEDIRS="$INSTALLROOT:$BUILDDIR"
+  export TMPDIR=/tmp
+  # Set TMPDIR at the compiler call, after SCRAM computes its environment.
+  sccache_wrapper="$BUILDDIR/scram-sccache"
+  {
+    echo '#!/bin/bash'
+    printf 'TMPDIR=/tmp exec %%q "$@"\n' "$sccache_path"
+  } > "$sccache_wrapper"
+  chmod +x "$sccache_wrapper"
+  SCRAM_B_EXTRA+=("SCRAM_PREFIX_COMPILER_COMMAND=$sccache_wrapper")
+}
+
+add_scram_sccache_env() {
+  clean_env+=("HOME=$HOME" "TMPDIR=/tmp" "SCCACHE_BASEDIRS=$SCCACHE_BASEDIRS")
+  [ -z "${SCCACHE_CONF:-}" ] || clean_env+=("SCCACHE_CONF=$SCCACHE_CONF")
+  [ -z "${SCCACHE_REGION:-}" ] || clean_env+=("SCCACHE_REGION=$SCCACHE_REGION")
+  [ -z "${AWS_SHARED_CREDENTIALS_FILE:-}" ] || \
+    clean_env+=("AWS_SHARED_CREDENTIALS_FILE=$AWS_SHARED_CREDENTIALS_FILE")
+  return 0
+}

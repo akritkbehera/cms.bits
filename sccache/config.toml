@@ -1,5 +1,6 @@
 [cache.s3]
 bucket = "bitsrep"
+region = "us-east-1"
 endpoint = "s3.cern.ch"
 use_ssl = true
 key_prefix = "compiler-cache/"

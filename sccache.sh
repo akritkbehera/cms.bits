@@ -9,6 +9,7 @@ sources:
   - file://sccache/config.toml
 requires:
   - rust
+force_rebuild: true
 ---
 set -eu
 
@@ -22,24 +23,33 @@ install -D -m 0644 "$SOURCEDIR/${SOURCE1}" \
   "$INSTALLROOT/etc/sccache/config.toml"
 
 cat > "$WORK_DIR/startup-sccache" <<'STARTUP_SCCACHE_EOF'
-# Source this after Jenkins has created the AWS credentials file.
-: "${WORK_DIR:?WORK_DIR must point to the bits work directory}"
-: "${ARCHITECTURE:?ARCHITECTURE must be set}"
+# Source this before the build so its environment is available to SCRAM.
+if [ "${BASH_SOURCE[0]}" = "$0" ]; then
+  echo "Source this file instead: source $0" >&2
+  exit 2
+fi
+[ -n "${WORK_DIR:-}" ] || { echo "WORK_DIR must point to the bits work directory" >&2; return 1; }
+[ -n "${ARCHITECTURE:-}" ] || { echo "ARCHITECTURE must be set" >&2; return 1; }
 
-_sccache_bin=
-for _candidate in "$WORK_DIR/$ARCHITECTURE"/external/sccache/*/bin/sccache; do
-  [ -x "$_candidate" ] || continue
-  _sccache_bin=$_candidate
-  break
-done
-[ -n "$_sccache_bin" ] || { echo "sccache executable not found under $WORK_DIR/$ARCHITECTURE/external/sccache" >&2; return 1; }
+_sccache_root="$WORK_DIR/$ARCHITECTURE/external/sccache/latest"
+_sccache_bin="$_sccache_root/bin/sccache"
+[ -x "$_sccache_bin" ] || { echo "sccache executable not found under $_sccache_root" >&2; return 1; }
 
-export SCCACHE_CONF="$(dirname "$(dirname "$_sccache_bin")")/etc/sccache/config.toml"
+export SCCACHE_CONF="$_sccache_root/etc/sccache/config.toml"
 export SCCACHE_REGION="${SCCACHE_REGION:-us-east-1}"
-export AWS_SHARED_CREDENTIALS_FILE="${AWS_SHARED_CREDENTIALS_FILE:-${WORKSPACE:-$WORK_DIR}/.aws-credentials}"
+if [ -z "${AWS_SHARED_CREDENTIALS_FILE:-}" ]; then
+  if [ -r "${WORKSPACE:-$WORK_DIR}/.aws-credentials" ]; then
+    export AWS_SHARED_CREDENTIALS_FILE="${WORKSPACE:-$WORK_DIR}/.aws-credentials"
+  elif [ -r "$HOME/.aws/credentials" ]; then
+    export AWS_SHARED_CREDENTIALS_FILE="$HOME/.aws/credentials"
+  else
+    echo "AWS credentials not found; set AWS_SHARED_CREDENTIALS_FILE or create $HOME/.aws/credentials" >&2
+    return 1
+  fi
+fi
 [ -r "$AWS_SHARED_CREDENTIALS_FILE" ] || { echo "AWS credentials file not readable: $AWS_SHARED_CREDENTIALS_FILE" >&2; return 1; }
 
-"$_sccache_bin" --start-server
-unset _candidate _sccache_bin
+"$_sccache_bin" --start-server || return 1
+unset _sccache_root _sccache_bin
 STARTUP_SCCACHE_EOF
 chmod 0755 "$WORK_DIR/startup-sccache"

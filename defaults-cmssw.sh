@@ -14,7 +14,7 @@ variables:
   nolibchecks:      ""
   release_usercxxflags: ""
   release_userldflags:  ""
-  gpu_types:                     ""
+  gpu_types:                     "cuda rocm"
   ignore_compile_errors:  ""
   prebuildtarget:         ""
   additionalBuildTarget0: ""

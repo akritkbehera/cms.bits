@@ -219,14 +219,21 @@ run "$BUILDDIR/config/updateConfig.py" \
   --keys ENABLE_LTO="%(enable_lto)s" \
   --keys ENABLE_PGO=0
 
-gpu_types="%(gpu_types)s"
-if [ -z "$gpu_types" ] && [ -f "$TOOLCONF_PATH/gpu-vendors.txt" ]; then
-  gpu_types=$(cat "$TOOLCONF_PATH/gpu-vendors.txt")
+configured_gpu_types="%(gpu_types)s"
+if [ -z "$configured_gpu_types" ] && [ -f "$TOOLCONF_PATH/gpu-vendors.txt" ]; then
+  configured_gpu_types=$(cat "$TOOLCONF_PATH/gpu-vendors.txt")
 fi
-if [ -n "$gpu_types" ]; then
-  sed -i -e "s| SCRAM_GPU_VENDORS=.*\"| SCRAM_GPU_VENDORS=\"$gpu_types cpu\"|" \
-    "$BUILDDIR/config/Self.xml"
-fi
+gpu_types=()
+for gpu in $configured_gpu_types; do
+  revision_var=$(printf '%s_REVISION' "$gpu" | tr '[:lower:]' '[:upper:]')
+  if [ -n "${!revision_var-}" ]; then
+    gpu_types+=("$gpu")
+  fi
+done
+gpu_types_text="${gpu_types[*]}"
+log_info "SCRAM GPU vendors: ${gpu_types_text:-none}"
+sed -i -e "s| SCRAM_GPU_VENDORS=.*\"| SCRAM_GPU_VENDORS=\"${gpu_types_text:+$gpu_types_text }cpu\"|" \
+  "$BUILDDIR/config/Self.xml"
 sed -i -e 's| SCRAM_TARGETS=.*"| SCRAM_TARGETS=""|' "$BUILDDIR/config/Self.xml"
 
 if [ "$PKGNAME" != "coral" ]; then

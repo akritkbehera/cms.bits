@@ -1,0 +1,8 @@
+build_requires:
+- py-hatchling
+- py-hatch-fancy-pypi-readme
+- py-hatch-vcs
+- py-packageurl-python
+- py-installer
+- py-zipremove
+---

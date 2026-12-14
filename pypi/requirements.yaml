@@ -388,3 +388,7 @@ requires:
   - py-yarl
   - py-zipp
   - py-iminuit
+  - py-nanobind
+  - py-packageurl-python
+  - py-python-sbom
+  - py-zipremove

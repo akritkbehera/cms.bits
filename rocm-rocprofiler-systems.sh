@@ -1,5 +1,5 @@
 package: rocm-rocprofiler-systems
-version: "10.1"
+version: "10.2"
 patches:
   - rocprofiler-systems-elfutils.patch
   - rocprofiler-systems-dyninst-tbb-boost-conflict.patch

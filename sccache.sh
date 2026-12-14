@@ -37,6 +37,7 @@ _sccache_bin="$_sccache_root/bin/sccache"
 
 export SCCACHE_CONF="$_sccache_root/etc/sccache/config.toml"
 export SCCACHE_REGION="${SCCACHE_REGION:-us-east-1}"
+export SCCACHE_IDLE_TIMEOUT=0
 if [ -z "${AWS_SHARED_CREDENTIALS_FILE:-}" ]; then
   if [ -r "${WORKSPACE:-$WORK_DIR}/.aws-credentials" ]; then
     export AWS_SHARED_CREDENTIALS_FILE="${WORKSPACE:-$WORK_DIR}/.aws-credentials"
@@ -68,7 +69,7 @@ if _sccache_server_connected && _sccache_stats=$("$_sccache_bin" --show-stats 2>
   return 1
 fi
 unset _sccache_stats
-TMPDIR=/tmp SCCACHE_START_SERVER=1 SCCACHE_NO_DAEMON=1 \
+TMPDIR=/tmp SCCACHE_IDLE_TIMEOUT=0 SCCACHE_START_SERVER=1 SCCACHE_NO_DAEMON=1 \
   SCCACHE_LOG="${SCCACHE_LOG:-info}" "$_sccache_bin" >>"$_sccache_log" 2>&1 </dev/null &
 SCCACHE_SERVER_PID=$!
 

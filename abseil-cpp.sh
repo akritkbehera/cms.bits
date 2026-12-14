@@ -1,5 +1,5 @@
 package: abseil-cpp
-version: "20250814.1"
+version: "20260526.0"
 sources:
 - https://github.com/abseil/abseil-cpp/archive/%(version)s.tar.gz
 build_requires:
@@ -9,12 +9,14 @@ requires:
 - gcc
 patches:
 - abseil-cpp-ubsan.patch
+- abseil-cpp-bmi2-include.patch
 ---
 tar -xzf "$SOURCEDIR/${SOURCE0}" \
     --strip-components=1 \
     -C "$BUILDDIR"
 
 patch -p1 -d "$BUILDDIR" < "$SOURCEDIR/$PATCH0"
+patch -p1 -d "$BUILDDIR" < "$SOURCEDIR/$PATCH1"
 
 CMAKE_ARGS=(
     -DCMAKE_INSTALL_PREFIX="$INSTALLROOT"

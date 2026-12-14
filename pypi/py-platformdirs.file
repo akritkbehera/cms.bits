@@ -1,4 +1,6 @@
 build_requires:
+- py-python-sbom
+- py-hatch-fancy-pypi-readme
 - py-hatchling
 - py-hatch-vcs
 ---

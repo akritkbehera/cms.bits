@@ -1,6 +1,7 @@
 sources:
 - https://github.com/triton-lang/triton/releases/download/v%(version)s/triton-%(version)s.tar.gz
 build_requires:
+- py-nanobind
 - py-pybind11
 - ninja
 requires:

@@ -1,4 +1,9 @@
 requires:
 - py-six
+- py-tzdata
+build_requires:
+- py-hatchling
+- py-hatch-fancy-pypi-readme
+- py-hatch-vcs
 - py-setuptools-scm
 ---

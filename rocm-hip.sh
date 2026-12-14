@@ -1,8 +1,9 @@
 package: rocm-hip
-version: "10.1"
+version: "10.2"
 patches:
   - rocm-systems-issue10529.patch
 build_requires:
+  - hrr
   - CMake
   - gmake
   - py-CppHeaderParser
@@ -28,6 +29,8 @@ SRC="$BUILDDIR/rocm-systems"
 
 export HIP_CLANG_PATH=${ROCM_LLVM_ROOT}/lib/llvm/bin
 
+sed -i 's|${CMAKE_CURRENT_SOURCE_DIR}/../../../../hrr/include|${HRR_ROOT}/include|' "$SRC/projects/clr/hipamd/src/hrr/CMakeLists.txt"
+
 HIPRTC_CMAKE="$SRC/projects/clr/hipamd/src/hiprtc/CMakeLists.txt"
 grep -qF -- '-nogpulib --hip-version=' "$HIPRTC_CMAKE"
 sed -i 's|-nogpulib --hip-version=|-nogpulib -nogpuinc --hip-version=|' "$HIPRTC_CMAKE"
@@ -38,6 +41,7 @@ patch -p3 -d "$SRC/projects/clr" < "$SOURCEDIR/rocm-systems-issue10529.patch"
 cmake \
   -S "$SRC/projects/clr" \
   -B "$BUILDDIR/build-hip" \
+  -DHRR_ROOT="$HRR_ROOT" \
   -DHIP_COMMON_DIR="$SRC/projects/hip" \
   -DHIP_PLATFORM=amd \
   -DCLR_BUILD_HIP=ON \

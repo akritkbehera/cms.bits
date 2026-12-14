@@ -1,5 +1,5 @@
 package: migraphx
-version: "10.1"
+version: "10.2"
 sources:
  - https://github.com/ROCm/AMDMIGraphX/archive/refs/tags/rocm-%(version)s.tar.gz
 patches:

@@ -1,5 +1,5 @@
 package: rocr-runtime
-version: "10.1"
+version: "10.2"
 build_requires:
   - CMake
   - gmake

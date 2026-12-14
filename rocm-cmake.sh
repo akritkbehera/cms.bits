@@ -1,5 +1,5 @@
 package: rocm-cmake
-version: "10.1"
+version: "10.2"
 sources:
   - https://github.com/ROCm/rocm-cmake/archive/refs/tags/therock-%(version)s.tar.gz
 build_requires:

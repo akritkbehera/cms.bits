@@ -1,5 +1,5 @@
 package: rocm-comgr
-version: "10.1"
+version: "10.2"
 sources:
   - https://github.com/ROCm/llvm-project/archive/refs/tags/therock-%(version)s.tar.gz
 build_requires:
@@ -15,11 +15,6 @@ requires:
 ---
 tar -xzf "$SOURCEDIR/${SOURCE0}" --strip-components=1 -C "$BUILDDIR"
 
-grep -q 'if(NOT CLANG_LINK_CLANG_DYLIB)' "$BUILDDIR/amd/comgr/CMakeLists.txt"
-sed -i "s/if(NOT CLANG_LINK_CLANG_DYLIB)/if(TRUE)/" "$BUILDDIR/amd/comgr/CMakeLists.txt"
-grep -q '^\s*TargetParser\s*$' "$BUILDDIR/amd/comgr/CMakeLists.txt"
-sed -i -e 's|^\s*TargetParser\s*$| TargetParser Coverage FrontendDriver FrontendHLSL LTO Option Symbolize WindowsDriver|' "$BUILDDIR/amd/comgr/CMakeLists.txt"
-
 cmake -G "Unix Makefiles" \
   -S "$BUILDDIR/amd/comgr" \
   -B "$BUILDDIR/build-comgr" \
@@ -32,12 +27,6 @@ cmake -G "Unix Makefiles" \
   -DCOMGR_STATIC_LLVM=ON \
   -DBUILD_TESTING=OFF \
   -DCMAKE_PREFIX_PATH="$ROCM_LLVM_ROOT;$ZLIB_ROOT;$ZSTD_ROOT;$LIBXML2_ROOT"
-
-LLVMLIBS="-L$ROCM_LLVM_ROOT/lib/llvm/lib $($ROCM_LLVM_ROOT/lib/llvm/bin/llvm-config --link-static --libs)"
-grep -q -E ' [^ ]*libLLVM\.so(\.[0-9]+)+git( |$)' "$BUILDDIR/build-comgr/CMakeFiles/amd_comgr.dir/link.txt"
-sed -E -i \
-  -e "s@[^ ]*libLLVM\.so(\.[0-9]+)+git@$LLVMLIBS@" \
-  "$BUILDDIR/build-comgr/CMakeFiles/amd_comgr.dir/link.txt"
 
 make -C "$BUILDDIR/build-comgr" ${JOBS:+-j$JOBS} VERBOSE=1
 make -C "$BUILDDIR/build-comgr" install VERBOSE=1

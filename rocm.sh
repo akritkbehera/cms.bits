@@ -1,5 +1,5 @@
 package: rocm
-version: "10.1"
+version: "10.2"
 # Meta-package: upstream split monolithic ROCm into these components (port of rocm.spec).
 requires:
   - rocm-llvm

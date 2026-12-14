@@ -66,6 +66,10 @@ PYTHON=python3 ./configure --prefix=$INSTALLROOT \
 make ${JOBS:+-j$JOBS} all V=1
 make ${JOBS:+-j$JOBS} install LHAPDF_DATA_PATH=$LHAPDF_ROOT/share/LHAPDF
 
+if [ -e "$INSTALLROOT/lib/Herwig/Herwig.so" ] && [ ! -e "$INSTALLROOT/lib/Herwig/libHerwig.so" ]; then
+  ln -s Herwig.so "$INSTALLROOT/lib/Herwig/libHerwig.so"
+fi
+
 mv $INSTALLROOT/bin/Herwig  $INSTALLROOT/bin/Herwig-cms
 cat << 'HERWIG_WRAPPER' > "$INSTALLROOT/bin/Herwig"
 #!/bin/bash

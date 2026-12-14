@@ -1,5 +1,7 @@
 package: hipblaslt
-version: "10.1"
+version: "10.2"
+patches:
+  - hipsparselt-use-installed-stinkytofu.patch
 build_requires:
   - CMake
   - gmake
@@ -24,6 +26,7 @@ requires:
   - amdsmi
   - Python
 ---
+export ROCM_PRE_BUILD_HOOK='patch -p3 -d "$BUILDDIR/rocm-libraries/projects/hipblaslt" < "$SOURCEDIR/hipsparselt-use-installed-stinkytofu.patch"'
 # The spec says $PYTHON3_ROOT, but this tree's package is `Python`, so the variable is
 # $PYTHON_ROOT -- $PYTHON3_ROOT expands to nothing and the setting is silently lost.
 # CMake then falls back to the activated venv (3.9, no headers) and Development.Module

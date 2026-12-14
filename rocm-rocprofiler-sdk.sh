@@ -1,8 +1,10 @@
 package: rocm-rocprofiler-sdk
-version: "10.1"
+version: "10.2"
 patches:
   - rocm-rocprofiler-sdk.patch
+  - rocprofiler-sdk-use-installed-sha256.patch
 build_requires:
+  - rocm-sha256
   - CMake
   - gmake
   - rocm-cmake
@@ -26,6 +28,7 @@ requires:
 export PKG_CONFIG_PATH="/usr/lib64/pkgconfig:${PKG_CONFIG_PATH:-}"
 export ROCM_PROJECT="rocprofiler-sdk"
 export ROCM_PRE_BUILD_HOOK='
+patch -p1 -d "$BUILDDIR/rocm-systems/projects/rocprofiler-sdk" < "$SOURCEDIR/rocprofiler-sdk-use-installed-sha256.patch"
 patch -p1 -d "$BUILDDIR/rocm-systems/projects/rocprofiler-sdk" < "$SOURCEDIR/rocm-rocprofiler-sdk.patch"
 sed -i "2i\include(CPack)" "$BUILDDIR/rocm-systems/projects/rocprofiler-sdk/CMakeLists.txt"
 export CC=${ROCM_LLVM_ROOT}/bin/amdclang

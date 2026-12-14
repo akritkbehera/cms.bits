@@ -11,4 +11,6 @@ requires:
  - py-namex 
  - py-optree 
  - py-rich
+ - py-numpy
+ - py-packaging
 ---

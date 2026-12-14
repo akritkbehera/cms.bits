@@ -1,5 +1,5 @@
 package: miopen
-version: "10.1"
+version: "10.2"
 sources:
   - https://raw.githubusercontent.com/suruoxi/half/7cd91f2a3b5feba92a0eb44ed314e0ddb9962d89/include/half.hpp
 patches:
@@ -22,6 +22,7 @@ requires:
   - roctracer
   - sqlite
   - hipblaslt
+  - origami
   - hipblas
   - rocblas
   - rocrand
@@ -43,7 +44,7 @@ patch -p3 -d "$BUILDDIR/rocm-libraries/projects/miopen" < "$SOURCEDIR/miopen-dis
 mkdir -p "$BUILDDIR/half-include/half"
 cp "$SOURCEDIR/$SOURCE0" "$BUILDDIR/half-include/half/"
 '
-export ROCM_CMAKE_EXTRA_ARGS='-DCK_USE_ALTERNATIVE_PYTHON="$PYTHON_ROOT/bin/python3" -DMIOPEN_USE_COMPOSABLEKERNEL=OFF -DMIOPEN_USE_MLIR=OFF -DMIOPEN_USE_COMGR=ON -DBoost_USE_STATIC_LIBS=OFF -DMIOPEN_ENABLE_AI_KERNEL_TUNING=OFF -DMIOPEN_ENABLE_AI_IMMED_MODE_FALLBACK=OFF -DMIOPEN_BACKEND=HIP -DMIOPEN_BUILD_DRIVER=OFF -DHALF_INCLUDE_DIR="$BUILDDIR/half-include" -DBUILD_TESTING=OFF'
+export ROCM_CMAKE_EXTRA_ARGS='-DCK_USE_ALTERNATIVE_PYTHON="$PYTHON_ROOT/bin/python3" -DMIOPEN_USE_COMPOSABLEKERNEL=OFF -DMIOPEN_USE_MLIR=OFF -DMIOPEN_USE_COMGR=ON -DBoost_USE_STATIC_LIBS=OFF -DMIOPEN_ENABLE_AI_KERNEL_TUNING=OFF -DMIOPEN_ENABLE_AI_IMMED_MODE_FALLBACK=OFF -DMIOPEN_BACKEND=HIP -DMIOPEN_BUILD_DRIVER=OFF -DHALF_INCLUDE_DIR="$BUILDDIR/half-include" -DBUILD_TESTING=OFF -Dorigami_DIR="$ORIGAMI_ROOT/lib/cmake/origami"'
 # Drop the trailing block of CMakeLists.txt after configuring (as the spec does).
 export ROCM_POST_CMAKE_HOOK='sed -i "/^if(CMAKE_CXX_COMPILER MATCHES/,/^endif()/d" "$BUILDDIR/rocm-libraries/projects/miopen/CMakeLists.txt"'
 

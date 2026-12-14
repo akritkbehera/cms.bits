@@ -1,6 +1,6 @@
 sources:
  - https://github.com/pytorch/pytorch/releases/download/v%(version)s/pytorch-v%(version)s.tar.gz
- - https://raw.githubusercontent.com/cms-sw/cmsdist/fa77cb2b2d69be33e49dd6b2fdcc121a2260589c/FindEigen3.cmake.file
+ - file://pypi/FindEigen3.cmake
 patches:
  - pytorch-system-fmt.patch
  - pytorch-jiterator-stringview.patch
@@ -58,6 +58,9 @@ requires:
  - roctracer
  - rccl
  - rocm-core
+ - origami
+ - rocshmem
+ - libhipcxx
  - abseil-cpp
 variables:
   pypi_name: torch
@@ -84,6 +87,8 @@ PipPreBuildPy=$(cat <<'EOF'
  export PYTHON_EXECUTABLE=$(which python3)
  export NUMPY_EXPERIMENTAL_DTYPE_API=1
  export USE_ROCM=ON
+ export origami_DIR="$ORIGAMI_ROOT/lib/cmake/origami"
+ export CMAKE_ARGS="-Dorigami_DIR=$origami_DIR"
  export CMAKE_CXX_FLAGS="-I$ROCM_CORE_ROOT/include -I$HIPBLASLT_ROOT/include -I$HIPBLAS_COMMON_ROOT/include -I$ROCTRACER_ROOT/include"
  # The .hip sources are compiled through CMAKE_HIP_FLAGS, not CMAKE_CXX_FLAGS, so the -I
  # list above never reaches them -- hipblas.h then cannot find hipblas-common/hipblas-common.h.

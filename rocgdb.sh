@@ -1,5 +1,5 @@
 package: rocgdb
-version: "10.1"
+version: "10.2"
 sources:
   - https://github.com/ROCm/ROCgdb/archive/refs/tags/therock-%(version)s.tar.gz
 build_requires:

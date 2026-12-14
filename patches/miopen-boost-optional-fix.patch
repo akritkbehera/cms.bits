@@ -5,11 +5,11 @@ index 088ca52..abe1cbe 100644
 @@ -99,7 +99,7 @@ std::optional<AnyRamDb::TRecord> AnyRamDb::FindRecordUnsafe(const std::string& p
      if(it == cache.end())
          return {};
- 
+
 -    return it->second;
 +    return std::make_optional(it->second);
  }
- 
+
  void AnyRamDb::UpdateCacheEntryUnsafe(const std::string& key, const TRecord& value)
 diff --git a/projects/miopen/src/db.cpp b/projects/miopen/src/db.cpp
 index 2b106d5..09092b0 100644
@@ -35,26 +35,26 @@ index 9288f50..9217a8c 100644
 -        return {res};
 +        return std::make_optional(res);
  }
- 
+
  } // namespace
 diff --git a/projects/miopen/src/include/miopen/kern_db.hpp b/projects/miopen/src/include/miopen/kern_db.hpp
-index 37d8781..5c2db74 100644
+index bdfba30..b2628b9 100644
 --- a/projects/miopen/src/include/miopen/kern_db.hpp
 +++ b/projects/miopen/src/include/miopen/kern_db.hpp
-@@ -128,7 +128,7 @@ public:
-             auto new_md5 = md5(decompressed_blob);
-             if(new_md5 != md5_hash)
-                 MIOPEN_THROW(miopenStatusInternalError, "Possible database corruption");
--            return decompressed_blob;
-+            return std::make_optional(decompressed_blob);
-         }
-         else if(rc == SQLITE_DONE)
-         {
+@@ -148,7 +148,7 @@ public:
+         auto new_md5 = md5(decompressed_blob);
+         if(new_md5 != md5_hash)
+             MIOPEN_THROW(miopenStatusInternalError, "Possible database corruption");
+-        return decompressed_blob;
++        return std::make_optional(decompressed_blob);
+     }
+
+     template <typename T>
 diff --git a/projects/miopen/src/include/miopen/sqlite_db.hpp b/projects/miopen/src/include/miopen/sqlite_db.hpp
-index def02dd..7f943d0 100644
+index 4f3a03c..2f665eb 100644
 --- a/projects/miopen/src/include/miopen/sqlite_db.hpp
 +++ b/projects/miopen/src/include/miopen/sqlite_db.hpp
-@@ -445,7 +445,7 @@ public:
+@@ -491,7 +491,7 @@ public:
                  ovr_rec.SetValues(vals.at(0), vals.at(1));
              }
              if(success)
@@ -63,14 +63,14 @@ index def02dd..7f943d0 100644
          }
          std::string clause;
          std::vector<std::string> values;
-@@ -480,7 +480,7 @@ public:
+@@ -526,7 +526,7 @@ public:
          if(rec.GetSize() == 0)
              return {};
          else
 -            return {rec};
 +            return std::make_optional(rec);
      }
- 
+
      /// Removes ID with associated VALUES from record with key PROBLEM_CONFIG from db.
 diff --git a/projects/miopen/src/ramdb.cpp b/projects/miopen/src/ramdb.cpp
 index dc20621..ec33761 100644
@@ -79,9 +79,9 @@ index dc20621..ec33761 100644
 @@ -271,7 +271,7 @@ std::optional<miopen::DbRecord> RamDb::FindRecordUnsafe(const std::string& probl
          return {};
      }
- 
+
 -    return record;
 +    return std::make_optional(record);
  }
- 
+
  template <class TFunc>

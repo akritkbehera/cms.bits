@@ -96,8 +96,13 @@ BAZEL_OPTS+=" --config=$build_type \
   --cxxopt=-std=c++$CXXSTD \
   --host_cxxopt=-std=c++$CXXSTD \
   --jobs=${JOBS:-$(nproc)}"
+if [[ "${selected_microarch_name:-}" == x86-64-v2 ]]; then
+  BAZEL_OPTS+=" --per_file_copt=external/XNNPACK/ynnpack/kernels/unary/x86_avx512[.]cc@-mtune=generic"
+  BAZEL_OPTS+=" --host_per_file_copt=external/XNNPACK/ynnpack/kernels/unary/x86_avx512[.]cc@-mtune=generic"
+fi
 
 BAZEL_OPTS+=" --config=nogcp --config=nonccl"
+BAZEL_OPTS+=" --repo_env=ML_WHEEL_TYPE=release"
 # On Linux, XLA always compiles numa_hwloc.cc (//xla/tsl:with_numa_support = match_any
 # linux_any), but the CMS hwloc system BUILD only links -lhwloc under
 # --define=with_numa_support=true. Without it the hwloc symbols are undefined at link.
@@ -114,7 +119,8 @@ BAZEL_OPTS+=" --per_file_copt=external/onednn/.*[.]cpp@-std=c++17"
 BAZEL_OPTS+=" --per_file_copt=external/jpegxl/.*enc_fast_lossless.*@-O1"
 # Match cmsdist: Highway 1.3.0 runtime dispatch fails with clang 23's AVX-512
 # target checks. Compile jpegxl and Highway for the selected -march baseline.
-BAZEL_OPTS+=" --per_file_copt=external/jpegxl/.*,external/com_google_highway/.*@-DHWY_COMPILE_ONLY_STATIC=1"
+BAZEL_OPTS+=" --per_file_copt=external/jpegxl/.*,external/com_google_highway/.*,external/highway/.*,external/xla/xla/packing[.]cc@-DHWY_COMPILE_ONLY_STATIC=1"
+BAZEL_OPTS+=" --host_per_file_copt=external/jpegxl/.*,external/com_google_highway/.*,external/highway/.*,external/xla/xla/packing[.]cc@-DHWY_COMPILE_ONLY_STATIC=1"
 # Build-time tools (protoc_minimal, ...) run under bazel with a cleared env, so they lose
 # LD_LIBRARY_PATH and can't find the gcc libstdc++ nor any other external lib. Forward
 # the full ${LD_LIBRARY_PATH} into the action environment (build-time only, relocatable).

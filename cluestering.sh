@@ -1,7 +1,9 @@
 package: CLUEstering
-version: 2.14.3
+version: 2.14.3-aebfb52
+variables:
+  commit: aebfb526ce00b5dbf678c4df02b3c4ef82f1c0cd
 sources:
-  - https://gitlab.cern.ch/kalos/%(package)s/-/archive/%(version)s/%(package)s-%(version)s.tar.gz
+  - git+https://gitlab.cern.ch/kalos/CLUEstering.git?obj=main/%(commit)s&export=CLUEstering-%(version)s&output=/CLUEstering-%(version)s-%(commit)s.tgz
 requires:
   - alpaka
   - boost

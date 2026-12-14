@@ -2,8 +2,6 @@ package: professor2
 version: 2.4.2
 sources:
   - git+https://gitlab.com/hepcedar/professor.git?obj=main/professor-%(version)s&export=professor-%(version)s&output=/professor-%(version)s.tgz
-patches:
-  - professor2-ppc64-flag-change.patch
 requires:
   - py-matplotlib
   - ROOT
@@ -20,13 +18,10 @@ tar -xzf "$SOURCEDIR/${SOURCE0}" \
     --strip-components=1 \
     -C "$BUILDDIR"
 
-ARCH=$(uname -m)
-
-if [[ "$ARCH" == "ppc64le" ]]; then
-    patch -p1 < "$SOURCEDIR/$PATCH0"
-fi
-
-if [[ "$ARCH" == "riscv64" ]]; then
+#!include <system-microarch.file>
+if [[ $(uname -m) == x86_64 ]]; then
+    sed -i -e "s|-march=native|$system_microarch|" Makefile
+else
     sed -i -e 's|-march=native||' Makefile
 fi
 

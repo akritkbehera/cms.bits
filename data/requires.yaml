@@ -1,4 +1,5 @@
 requires:
+  - data-RecoMuon-L3TrackFinder
   - data-RecoTracker-LSTCore
   - data-L1Trigger-L1TMuon
   - data-RecoMuon-TrackerSeedGenerator

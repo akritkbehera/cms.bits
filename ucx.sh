@@ -80,10 +80,13 @@ CONFIGURE_OPTS+=" \
   --with-ib-hw-tm \
   --with-dm \
   --with-rdmacm=$RDMA_CORE_ROOT \
-  --with-bfd=$GCC_ROOT \
   --without-knem \
   --with-xpmem=$XPMEM_ROOT \
   --without-ugni"
+
+if [[ $(uname -m) != riscv64 ]]; then
+  CONFIGURE_OPTS+=" --with-bfd=$GCC_ROOT"
+fi
 
 export CPPFLAGS="-I$NUMACTL_ROOT/include"
 export LDFLAGS="-Wl,--exclude-libs,libbfd.a:libiberty.a:libsframe.a -L$LIBIBERTY_ROOT/lib -L$ZLIB_ROOT/lib -L$NUMACTL_ROOT/lib"

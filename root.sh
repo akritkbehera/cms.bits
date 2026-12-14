@@ -1,7 +1,7 @@
 package: ROOT
 version: 6.40.05
 variables:
-  tag: 0b6b5609aeee79964ddff1583b78d1c1ef458a16
+  tag: 4296812d4d6ac0f5672649da0f634fbe3777dcc2
 sources:
   - https://github.com/cms-sw/root/archive/%(tag)s.tar.gz
 env:

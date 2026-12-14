@@ -1,5 +1,5 @@
 package: stinkytofu
-version: "10.1"
+version: "10.2"
 # Lives under rocm-libraries/shared/, not projects/ (port of cmsdist rocm/stinkytofu.spec).
 # Previously built implicitly inside hipblaslt; now a package of its own, which is also
 # where the gcc14 <limits.h> fix lives (it used to be patched tree-wide via

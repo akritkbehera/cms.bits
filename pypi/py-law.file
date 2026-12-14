@@ -2,4 +2,6 @@ requires:
 - py-six
 - py-luigi
 - py-scinum
+build_requires:
+- py-hatchling
 ---

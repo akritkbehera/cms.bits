@@ -8,4 +8,5 @@ requires:
 - py-hatch-vcs
 - py-setuptools-scm
 - py-wheel
+- py-scikit-build-core
 ---

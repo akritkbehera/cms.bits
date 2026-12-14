@@ -1,7 +1,7 @@
 package: tensorflow-sources
-version: "2.21.0"
+version: "2.22.0"
 variables:
-  tag: bc673ee0b966ac36ea73b9ab86d40967396a66a0
+  tag: 48ab97d832213bb0cb697b3a61768f2f56eaa2b5
   branch: cms/v%(version)s
   github_user: cms-externals
   build_type: "opt"
@@ -39,6 +39,15 @@ requires:
  - py-termcolor
  - py-absl-py
  - py-flatbuffers
+ - py-astunparse
+ - py-google-pasta
+ - py-opt-einsum
+ - py-packaging
+ - py-requests
+ - py-keras
+ - py-h5py
+ - py-ml_dtypes
+ - py-grpcio
  - llvm
  - hwloc
  - py-psutil

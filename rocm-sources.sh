@@ -1,5 +1,5 @@
 package: rocm-sources
-version: "10.1"
+version: "10.2"
 # Single source of truth for the two ROCm monorepos (port of cmsdist's rocm/rocm-sources.spec).
 #
 # This package does nothing but clone the two repos and park the tarballs in its install

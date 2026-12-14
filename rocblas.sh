@@ -1,6 +1,7 @@
 package: rocblas
-version: "10.1"
+version: "10.2"
 build_requires:
+  - origami
   - CMake
   - gmake
   - rocm-cmake
@@ -32,7 +33,7 @@ unset PIP_ROOT
 
 export PYTHONPATH=$SETUPTOOLS_ROOT/${PYTHON3_LIB_SITE_PACKAGES}:$PIP_PKG_ROOT/${PYTHON3_LIB_SITE_PACKAGES}${PYTHONPATH:+:$PYTHONPATH}
 
-export ROCM_CMAKE_EXTRA_ARGS='-DCMAKE_PREFIX_PATH="$ROCM_HIP_ROOT;$ROCM_CORE_ROOT;$ROCM_LLVM_ROOT;$ROCR_RUNTIME_ROOT;$ROCM_COMGR_ROOT;$ROCM_CMAKE_ROOT;$SETUPTOOLS_ROOT;$PIP_PKG_ROOT" -DCMAKE_CXX_FLAGS="$ROCM_DEVICE_LIB_FLAG -I$BOOST_ROOT/include" -DROCTX_PATH=$ROCTRACER_ROOT/lib64 -DPython3_ROOT_DIR="$PYTHON_ROOT" -DPython3_EXECUTABLE="$PYTHON_ROOT/bin/python3"'
+export ROCM_CMAKE_EXTRA_ARGS='-DCMAKE_PREFIX_PATH="$ROCM_HIP_ROOT;$ROCM_CORE_ROOT;$ROCM_LLVM_ROOT;$ROCR_RUNTIME_ROOT;$ROCM_COMGR_ROOT;$ROCM_CMAKE_ROOT;$SETUPTOOLS_ROOT;$PIP_PKG_ROOT" -DCMAKE_CXX_FLAGS="$ROCM_DEVICE_LIB_FLAG -I$BOOST_ROOT/include" -DROCTX_PATH=$ROCTRACER_ROOT/lib64 -Dorigami_DIR="$ORIGAMI_ROOT/lib/cmake/origami" -DPython3_ROOT_DIR="$PYTHON_ROOT" -DPython3_EXECUTABLE="$PYTHON_ROOT/bin/python3"'
 
 # rocblas pip-installs Tensile into a nested virtualenv. Tensile is a legacy setup.py
 # project with no pyproject.toml, so pip builds it in an isolated environment that has to

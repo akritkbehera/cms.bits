@@ -1,5 +1,14 @@
 # Shell helpers for SCRAM builds with sccache enabled.
 setup_scram_sccache() {
+  if [ ! -r "${SCCACHE_CONF:-}" ] ||
+     ! "$sccache_path" --show-stats --stats-format=json |
+       grep -E '"effective_cache_mode":"[^"]+"' >/dev/null ||
+     ! "$sccache_path" --show-stats |
+       grep -E 'Cache location[[:space:]]+s3, name: bitsrep, prefix: /compiler-cache/[[:space:]]*$' >/dev/null; then
+    log_err "sccache requires a running bitsrep server at /compiler-cache/. Source startup-sccache before building."
+    return 1
+  fi
+
   # SCRAM compiles from the release staged under INSTALLROOT.
   export SCCACHE_BASEDIRS="$INSTALLROOT:$BUILDDIR"
   export TMPDIR=/tmp
@@ -17,6 +26,8 @@ add_scram_sccache_env() {
   clean_env+=("HOME=$HOME" "TMPDIR=/tmp" "SCCACHE_BASEDIRS=$SCCACHE_BASEDIRS")
   [ -z "${SCCACHE_CONF:-}" ] || clean_env+=("SCCACHE_CONF=$SCCACHE_CONF")
   [ -z "${SCCACHE_REGION:-}" ] || clean_env+=("SCCACHE_REGION=$SCCACHE_REGION")
+  [ -z "${SCCACHE_SERVER_PORT:-}" ] || clean_env+=("SCCACHE_SERVER_PORT=$SCCACHE_SERVER_PORT")
+  [ -z "${SCCACHE_SERVER_UDS:-}" ] || clean_env+=("SCCACHE_SERVER_UDS=$SCCACHE_SERVER_UDS")
   [ -z "${AWS_SHARED_CREDENTIALS_FILE:-}" ] || \
     clean_env+=("AWS_SHARED_CREDENTIALS_FILE=$AWS_SHARED_CREDENTIALS_FILE")
   return 0

@@ -1,5 +1,5 @@
 package: setuptools
-version: "83.0.0"
+version: "84.2.1"
 sources:
  - https://github.com/pypa/setuptools/archive/v%(version)s.tar.gz
 requires:

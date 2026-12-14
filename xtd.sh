@@ -1,5 +1,5 @@
 package: xtd
-version: fdcc02011bbb1941f6b2c1226a9983a77d5a056e
+version: 1c7b7f98eb9975dbdf06de4f0cf36142fbcbc501
 variables:
   git_commit: "%(version)s"
 sources:

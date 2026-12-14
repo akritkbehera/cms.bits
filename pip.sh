@@ -1,6 +1,6 @@
 package: pip
 version: "%(tag_basename)s"
-tag: 26.3
+tag: "26.3"
 sources:
 - https://raw.githubusercontent.com/pypa/get-pip/refs/tags/%(version)s/public/get-pip.py
 requires:

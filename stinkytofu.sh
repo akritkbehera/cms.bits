@@ -24,5 +24,5 @@ prepend_path:
 ---
 export ROCM_LIBRARIES_DIR="shared"
 export ROCM_PRE_BUILD_HOOK='patch -p1 -d "$BUILDDIR/rocm-libraries/shared/stinkytofu" < "$SOURCEDIR/rocm-stinkytofu-gcc14.patch"'
-export ROCM_CMAKE_EXTRA_ARGS='-DSTINKYTOFU_BUILD_TESTS=OFF -DSTINKYTOFU_CODE_COVERAGE=OFF'
+export ROCM_CMAKE_EXTRA_ARGS='-DSTINKYTOFU_BUILD_TESTS=OFF -DSTINKYTOFU_CODE_COVERAGE=OFF -DPython_FIND_VIRTUALENV=STANDARD -DPython_ROOT_DIR="$PYTHON_ROOT" -DPython_EXECUTABLE="$PYTHON_ROOT/bin/python3" -DPython_INCLUDE_DIR="$PYTHON_ROOT/include/python${PYTHON_MAJOR_MINOR_VERSION}"'
 #!include <rocm-libraries-build.sh>

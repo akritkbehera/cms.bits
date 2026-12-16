@@ -5,6 +5,7 @@
 #   ROCM_PROJECT           subdirectory under rocm-libraries/$ROCM_LIBRARIES_DIR/ to build
 #                           (defaults to $PKGNAME)
 #   ROCM_LIBRARIES_DIR      tree the project lives in: `projects` (default) or `shared`
+#   ROCM_EXTRA_SOURCES      additional monorepo directories to extract (space-separated)
 #   ROCM_CMAKE_EXTRA_ARGS   extra -D... cmake flags, appended to the base set
 #   ROCM_PRE_BUILD_HOOK     bash snippet, eval'd after extraction, before cmake
 #   ROCM_POST_CMAKE_HOOK    bash snippet, eval'd after cmake configure, before make
@@ -28,7 +29,11 @@ export ROCM_PATH="$ROCM_HIP_ROOT"
 export ROCM_CMAKE_PATH="$ROCM_LLVM_ROOT"
 export HIP_DEVICE_LIB_PATH="$ROCM_LLVM_ROOT/amdgcn/bitcode"
 
-tar -xzf "$ROCM_SOURCES_ROOT/rocm_libraries.tar.gz" -C "$BUILDDIR"
+ROCM_SOURCE_PATHS=("rocm-libraries/$ROCM_LIBRARIES_DIR/$ROCM_PROJECT" "rocm-libraries/cmake")
+for extra in ${ROCM_EXTRA_SOURCES:-}; do
+  ROCM_SOURCE_PATHS+=("rocm-libraries/$extra")
+done
+tar -xzf "$ROCM_SOURCES_ROOT/rocm_libraries.tar.gz" -C "$BUILDDIR" "${ROCM_SOURCE_PATHS[@]}"
 
 ROCM_PROJECT_DIR="$BUILDDIR/rocm-libraries/$ROCM_LIBRARIES_DIR/$ROCM_PROJECT"
 

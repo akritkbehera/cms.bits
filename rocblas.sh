@@ -41,4 +41,5 @@ export ROCM_CMAKE_EXTRA_ARGS='-DCMAKE_PREFIX_PATH="$ROCM_HIP_ROOT;$ROCM_CORE_ROO
 # already on PYTHONPATH instead. It has to be the flag: pip ignores PIP_NO_BUILD_ISOLATION.
 export ROCM_PRE_BUILD_HOOK='sed -i "s|-m pip install \${ARGN}|-m pip install --no-build-isolation \${ARGN}|" "$BUILDDIR/rocm-libraries/projects/rocblas/cmake/virtualenv.cmake"; grep -q -- "--no-build-isolation" "$BUILDDIR/rocm-libraries/projects/rocblas/cmake/virtualenv.cmake"'
 
+export ROCM_EXTRA_SOURCES='shared/tensile'
 #!include <rocm-libraries-build.sh>

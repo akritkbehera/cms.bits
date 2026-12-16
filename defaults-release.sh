@@ -25,6 +25,7 @@ package_family:
     - cmssw*
     - CMSSW*
 auto_patch: false
+auto_extract: false
 hook:
   POST_INSTALL: runtime-setup,check_dependencies,generate_module
 revision_policy: "hash"

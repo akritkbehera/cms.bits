@@ -17,7 +17,7 @@ import sys
 from os.path import dirname, join, exists
 
 from bits_helpers.utilities import yamlLoad, yamlDump
-from bits_helpers.log import debug, info, banner, warning
+from logging import debug
 
 from config_loader import ConfigLoader
 

@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 import sys
+import re 
 from pathlib import Path
-from bits_helpers.utilities import pkg_to_shell_id, yamlLoad, yamlDump
+from bits_helpers.utilities import yamlLoad, yamlDump
 from vectorization_config import read_command_config
+
+def pkg_to_shell_id(name):
+  return re.sub(r"[^A-Za-z0-9_]", "_", name).upper()
 
 base_recipe, package_name, target_package = sys.argv[1:4]
 with open(base_recipe) as f:

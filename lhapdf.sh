@@ -3,7 +3,7 @@ version: 6.4.0
 variables:
     setsversion: "6.5.1c"
 sources:
- - https://lhapdf.hepforge.org/downloads/?f=LHAPDF-%(version)s.tar.gz&output=LHAPDF-%(version)s.tar.gz
+ - https://lhapdf.hepforge.org/downloads/?f=LHAPDF-%(version)s.tar.gz&output=/LHAPDF-%(version)s.tar.gz
  - https://lhapdfsets.web.cern.ch/current/MSTW2008nlo68cl.tar.gz
  - file://lhapdf_makeLinks.file
  - file://lhapdf_pdfsetsindex.file

@@ -1,7 +1,7 @@
 package: ktjet
 version: "1.06"
 sources:
- - https://ktjet.hepforge.org/downloads/?f=KtJet-%(version)s.tar.gz
+ - https://s3.cern.ch/bitsrep/SOURCES/cache/99/99e7f1ac0b1a43f57a6d07b0797f3288/KtJet-%(version)s.tar.gz
 patches:
  - ktjet-1.0.6-nobanner.patch
 requires:

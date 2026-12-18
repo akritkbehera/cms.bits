@@ -1,7 +1,7 @@
 package: gosamcontrib
 version: "2.0-20180708"
 sources:
- - https://gosam.hepforge.org/downloads/?f=gosam-contrib-2.0-20180708.tar.gz
+ - https://s3.cern.ch/bitsrep/SOURCES/cache/6b/6b79e39094be02e31717e1f7a6574339/gosam-contrib-2.0-20180708.tar.gz
 patches:
  - gosamcontrib-module-patch.patch
 requires:

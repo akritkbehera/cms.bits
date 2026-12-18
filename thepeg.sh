@@ -1,7 +1,7 @@
 package: thepeg
 version: "2.2.2"
 sources:
- - https://thepeg.hepforge.org/downloads/?f=ThePEG-%(version)s.tar.bz2
+ - https://s3.cern.ch/bitsrep/SOURCES/cache/82/82a9f185da858d323cc34e07f01ec3af/ThePEG-%(version)s.tar.bz2
 patches:
  - LHEEventNum.patch
  - thepeg-deprecated-warn.patch

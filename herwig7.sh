@@ -1,7 +1,7 @@
 package: herwig7
 version: 7.2.2
 sources:
- -  https://herwig.hepforge.org/downloads/?f=Herwig-%(version)s.tar.bz2
+ - https://s3.cern.ch/bitsrep/SOURCES/cache/2c/2cf82ee4573ba2e291cbba16b72cdef7/Herwig-%(version)s.tar.bz2
 patches: 
  - herwig_Matchbox_mg_py3.patch
  - herwig7-fxfx-fix.patch

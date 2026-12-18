@@ -1,7 +1,7 @@
 package: fftjet
 version: 1.5.0
 sources:
-- https://fftjet.hepforge.org/downloads/?f=fftjet-%(version)s.tar.gz
+- https://s3.cern.ch/bitsrep/SOURCES/cache/cf/cf9cdca29d3ef7eb931e26a7f21e014d/fftjet-%(version)s.tar.gz
 requires:
  - gcc
  - FFTW3

@@ -1,8 +1,12 @@
+auto_extract: false
+build_requires:
+ - py-wheel
 requires:
-- py-numpy
-- py-onnx
-- py-protobuf
-- py-six
-sources:
-- https://github.com/microsoft/onnxconverter-common/archive/v%(version)s.tar.gz
+ - py-numpy
+ - py-onnx
+ - py-protobuf
+ - py-six
+variables:
+  pypi_source_opt: "--only-binary=:all:"
+  pypi_source_name: "onnxconverter_common-%(version)s-py2.py3-none-any.whl"
 ---

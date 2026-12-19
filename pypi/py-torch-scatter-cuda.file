@@ -22,6 +22,7 @@ variables:
 
 source "${BITS_CONFIG_DIR}/pypi/torch-scatter-common.file"
 source "${BITS_CONFIG_DIR}/pypi/torch-extension-build.file"
+export CUDA_HOME=$CUDA_ROOT
 
 # CUDA override. Runs after torch-extension-build's PipPreBuild (FORCE_CUDA=0), turning it on.
 # cuda_arch (from cuda-flags) -> dotted arch list; trailing space trimmed, no +PTX, per

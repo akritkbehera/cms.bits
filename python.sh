@@ -58,7 +58,7 @@ TCLTK_CFLAGS="$(PKG_CONFIG_PATH="$TCLTK_PKG_CONFIG_PATH" pkg-config --cflags tcl
 TCLTK_LIBS="$(PKG_CONFIG_PATH="$TCLTK_PKG_CONFIG_PATH" pkg-config --libs tcl tk)"
 export TCLTK_CFLAGS TCLTK_LIBS
 
-LDFLAGS="$LDFLAGS" CPPFLAGS="$CPPFLAGS" ./configure \
+CXX="$GCC_ROOT/bin/g++" LDFLAGS="$LDFLAGS" CPPFLAGS="$CPPFLAGS" ./configure \
     --prefix="$INSTALLROOT" \
     --enable-shared \
     --enable-ipv6 \

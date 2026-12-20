@@ -50,6 +50,13 @@ done
 "$BUILDDIR/bin/get_tools" "" "system" "$INSTALLROOT" "systemtools"
 wait
 
+root_cxxdefaults="$INSTALLROOT/tools/selected/root_cxxdefaults.xml"
+if [ -f "$root_cxxdefaults" ]; then
+  sed -E "s#(name=\"ROOT_GCC_TOOLCHAIN\" value=\")[^\"]*#\\1${GCC_ROOT}/bin/gcc#" \
+    "$root_cxxdefaults" > "$root_cxxdefaults.tmp"
+  mv "$root_cxxdefaults.tmp" "$root_cxxdefaults"
+fi
+
 # Generate per-target SCRAM tools and compiler flags, as in cmsdist.
 if [ -n "$GCC_MICROARCH_TARGETS" ]; then
   test -x "$BUILDDIR/bin/get_vectorized_tools"

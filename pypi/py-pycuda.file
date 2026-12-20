@@ -7,3 +7,4 @@ requires:
 - py-appdirs
 - py-Mako
 ---
+PipPreBuild='( cd "$PYPI_SRC" && python3 configure.py --cuda-root="$CUDA_ROOT" )'

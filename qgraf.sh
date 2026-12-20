@@ -1,12 +1,12 @@
 package: qgraf
 version: 3.4.2
+auto_extract: false
 sources:
- - https://herwig.hepforge.org/downloads?f=mirror/qgraf-%(version)s.tgz
+ - http://anonymous:anonymous@qgraf.tecnico.ulisboa.pt/v3.4/qgraf-%(version)s.tgz
 requires:
  - gcc
 ---
 tar -xzf "$SOURCEDIR/${SOURCE0}" \
-    --strip-components=1 \
     -C "$BUILDDIR"
 FC="$(which gfortran)"
 ${FC} qgraf*.f -o qgraf -O2

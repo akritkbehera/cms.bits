@@ -34,6 +34,7 @@ patch -p1 < "$SOURCEDIR/$PATCH0"
 patch -p1 < "$SOURCEDIR/$PATCH1"
 patch -p1 < "$SOURCEDIR/$PATCH2"
 
+export PATH="$AUTOTOOLS_ROOT/bin:$PATH"
 export ACLOCAL_PATH="$AUTOTOOLS_ROOT/share/aclocal${ACLOCAL_PATH:+:$ACLOCAL_PATH}"
 autoreconf -i --force
 

@@ -152,7 +152,7 @@ config_args=(
   LDFLAGS="-L$INSTALLROOT/tmp/sw/lib"
 )
 
-"$BUILDDIR/configure" "${config_args[@]}"
+"../configure" "${config_args[@]}"
 
 # profiledbootstrap: 3-stage build using profile-guided optimization
 make ${JOBS:+-j$JOBS} profiledbootstrap

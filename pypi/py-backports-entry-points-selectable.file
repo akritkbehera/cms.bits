@@ -1,2 +1,4 @@
+build_requires:
+- py-setuptools-scm
 ---
 Pypi_name='backports.entry-points-selectable'

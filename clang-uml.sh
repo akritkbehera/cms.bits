@@ -25,6 +25,10 @@ tar -xzf "$SOURCEDIR/${SOURCE0}" \
     -C "$BUILDDIR"
 patch -p1 < "$SOURCEDIR/$PATCH0"
 patch -p1 < "$SOURCEDIR/$PATCH1"
+# GCC already searches its standard headers; re-adding /usr/include as
+# -isystem breaks libstdc++'s #include_next <stdlib.h> after relocation.
+sed -i 's/if(APPLE OR (LLVM_VERSION_MAJOR GREATER_EQUAL 16))/if(APPLE OR (LLVM_VERSION_MAJOR GREATER_EQUAL 16 AND NOT CMAKE_CXX_COMPILER_ID STREQUAL "GNU"))/' \
+    "$BUILDDIR/cmake/LLVMSetup.cmake"
 
 cmake_args=(
     -G Ninja

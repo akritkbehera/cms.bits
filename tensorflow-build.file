@@ -65,6 +65,18 @@ export TF_NEED_CLANG=1
 export CLANG_COMPILER_PATH="${LLVM_ROOT}/bin/clang"
 export CC_OPT_FLAGS="-Wno-sign-compare"
 export BAZEL_OPTS="--batch --output_user_root $bazel_user_root"
+# Bazel's clang_local toolchain invokes CLANG_COMPILER_PATH directly instead of
+# looking up clang on PATH. Give it a compiler launcher and forward the per-package
+# sccache socket and path normalization settings into Bazel's isolated actions.
+if [[ -n "${BITS_SCCACHE_BINARY:-}" && -n "${SCCACHE_SERVER_UDS:-}" ]]; then
+  clang_wrapper="$BUILDDIR/bazel-sccache-clang"
+  {
+    printf '#!/bin/sh\n'
+    printf 'exec %%q %%q "$@"\n' "$BITS_SCCACHE_BINARY" "${LLVM_ROOT}/bin/clang"
+  } > "$clang_wrapper"
+  chmod +x "$clang_wrapper"
+  export CLANG_COMPILER_PATH="$clang_wrapper"
+fi
 # rules_ml_toolchain uses LLVM_VERSION to select a bundled LLVM (18--21),
 # independently of the CMS compiler. Match cmsdist: use clang_local and
 # CLANG_COMPILER_PATH above, without leaking BITS' LLVM version into that selector.
@@ -78,6 +90,11 @@ fi
 bazel_command=build
 if [ "$fetch_externals" = yes ]; then bazel_command=fetch; fi
 BAZEL_OPTS="$BAZEL_OPTS $bazel_command -s --verbose_failures --repository_cache=$repo_cache"
+if [[ -n "${clang_wrapper:-}" ]]; then
+  for var in SCCACHE_SERVER_UDS SCCACHE_CLIENT_SIDE SCCACHE_BASEDIRS SCCACHE_MAX_FRAME_LENGTH; do
+    BAZEL_OPTS+=" --action_env=$var --host_action_env=$var"
+  done
+fi
 if [ "$fetch_externals" = no ]; then
   BAZEL_OPTS+=" --repository_disable_download"
 fi

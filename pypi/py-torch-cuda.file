@@ -62,6 +62,7 @@ PipPreBuildPy=$(cat <<'EOF'
  export CMAKE_BUILD_PARALLEL_LEVEL="$MAX_JOBS"
  export USE_CUDA=ON
  export USE_CUDNN=ON
+ export CUDA_HOME="$CUDA_ROOT"
  export TORCH_CUDA_ARCH_LIST="$(echo "$cuda_arch" | tr ' ' '\n' | sed -E 's|([0-9])$|.\1|' | tr '\n' ' ' | sed -e 's/ *$/+PTX/')"
  export nvtx3_dir=${CUDA_ROOT}/include
  export CUDNN_ROOT=${CUDNN_ROOT}

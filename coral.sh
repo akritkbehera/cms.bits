@@ -1,5 +1,7 @@
 package: coral
 version: "CORAL_2_3_21"
+untracked_requires:
+ - sccache
 variables:
   enable_lto: "1"
   tag: "4fc6c24175682aff2d4299765b47b603a7b218d2"
@@ -52,4 +54,5 @@ requires:
 force_revision: ""
 ---
 source $WORK_DIR/cmsset_default.sh
+export CMSSW_USE_SCCACHE=1
 #!include <scram-project-build.file>

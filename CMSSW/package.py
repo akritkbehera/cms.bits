@@ -122,7 +122,7 @@ if pkg_type == 'cmssw':
         package=ib_name,
         version="%s_%s" % (ib_name, date_time),
         extra_vars={'branch': branch},
-        body_prefix='source $WORK_DIR/cmsset_default.sh\n',
+        body_prefix='source $WORK_DIR/cmsset_default.sh\nexport CMSSW_USE_SCCACHE=1\n',
         config=config,
     )
 

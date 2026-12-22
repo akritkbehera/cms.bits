@@ -1,4 +1,6 @@
 [github]
+RecoTracker-PixelSeeding=V00-00-01
+RecoTICL-Inference=V00-00-01
 RecoMuon-L3TrackFinder=V00-00-01
 RecoLocalTracker-SiPixelRecHits=V00-00-01
 IOMC-Input=V00-00-02

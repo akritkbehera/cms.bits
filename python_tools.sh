@@ -197,4 +197,5 @@ requires:
   - py-histoprint
   - py-mplhep
   - py-correctionlib
+  - openzl
 ---

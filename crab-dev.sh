@@ -1,9 +1,9 @@
 package: crab-dev
-version: v3.260630
+version: v3.261218
 variables:
   version_suffix:     "00"
-  crabclient_version: "v3.260630"
-  crabserver_version: "v3.260622"
+  crabclient_version: "v3.261218"
+  crabserver_version: "v3.261209"
   crabserver_packages: ""
 sources:
   - git://github.com/dmwm/CRABClient.git?obj=master/%(crabclient_version)s&export=CRABClient&output=/CRABClient-%(crabclient_version)s.tar.gz

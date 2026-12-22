@@ -1,6 +1,8 @@
 package: cmsswdata
 version: vCMS
 requires:
+  - data-RecoTracker-PixelSeeding
+  - data-RecoTICL-Inference
   - data-RecoMuon-L3TrackFinder
   - data-IOMC-Input
   - data-RecoTracker-LSTCore

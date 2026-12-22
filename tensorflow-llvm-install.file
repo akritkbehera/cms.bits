@@ -1,0 +1,35 @@
+#### Installation for LLVM from TF ####
+build_dir=$(readlink bazel-out | sed 's|/execroot/org_tensorflow/bazel-out$||')
+llvm_repo=${build_dir}/external/llvm-project
+for project in llvm mlir; do
+  mkdir -p $INSTALLROOT/include $INSTALLROOT/lib/${project} $INSTALLROOT/bin
+  cp -rL ${llvm_repo}/${project}/include/. $INSTALLROOT/include/
+  cp -rL bazel-bin/external/llvm-project/${project}/include/. $INSTALLROOT/include/
+  # XLA's SPIR-V backend also includes LLVM target-private headers.
+  mkdir -p $INSTALLROOT/include/${project}/lib
+  for headers in ${llvm_repo}/${project}/lib bazel-bin/external/llvm-project/${project}/lib; do
+    if [ -d "${headers}" ]; then
+      (cd "${headers}"; find . -type f \( -name '*.h' -o -name '*.inc' -o -name '*.def' -o -name '*.td' \) \
+        -exec cp --parents -p '{}' $INSTALLROOT/include/${project}/lib/ \;)
+    fi
+  done
+  # Keep archive names in separate namespaces, matching the Bazel packages.
+  find bazel-bin/external/llvm-project/${project} -maxdepth 1 -type f \
+    \( -name 'lib*.a' -o -name 'lib*.lo' \) -exec cp -p '{}' $INSTALLROOT/lib/${project}/ \;
+  find bazel-bin/external/llvm-project/${project} -maxdepth 1 -type f \
+    -executable ! -name '*.so*' ! -name '*.a' ! -name '*.o' -exec sh -ec '
+      destination=$1
+      shift
+      for binary do
+        if [ "$(head -c 4 "$binary")" = "$(printf "\177ELF")" ]; then
+          install -m 0755 "$binary" "$destination"
+        fi
+      done
+    ' sh $INSTALLROOT/bin/ '{}' +
+done
+install -m 0644 $BUILDDIR/all-tf-wheel-targets.txt $INSTALLROOT/all-tf-wheel-targets.txt
+test -s $INSTALLROOT/lib/llvm/libSupport.a
+test -s $INSTALLROOT/lib/mlir/libIR.a
+test -x $INSTALLROOT/bin/llvm-tblgen
+test -x $INSTALLROOT/bin/mlir-tblgen
+python3 third_party/cms/llvm_prebuilt.py export $INSTALLROOT ${llvm_repo}

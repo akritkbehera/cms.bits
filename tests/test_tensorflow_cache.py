@@ -70,10 +70,11 @@ else:
         (root / 'outputs').mkdir()
         (root / 'bazel-bin').symlink_to(root / 'outputs')
     else:
-        assert args[-1] == '//tensorflow/tools/pip_package:wheel'
+        assert args[-1].startswith('--target_pattern_file=')
+        assert pathlib.Path(args[-1].split('=', 1)[1]).read_text().strip() == '//tensorflow/tools/pip_package:wheel'
         output = root / 'outputs'
         if not os.environ.get('TEST_NO_WHEEL'):
-            wheel = output / 'tensorflow/tools/pip_package/wheel_house/tensorflow-2.21.0-test.whl'
+            wheel = output / 'tensorflow/tools/pip_package/wheel_house/tensorflow-2.22.0-test.whl'
             wheel.parent.mkdir(parents=True)
             wheel.write_text('wheel fixture')
         libs = output / 'external/ducc'
@@ -90,11 +91,12 @@ class TensorFlowCacheTest(unittest.TestCase):
         self.base = Path(self.temp.name)
         self.sources = self.base / 'sources'
         self.sources.mkdir()
-        source = self.base / 'tensorflow-2.21.0'
+        source = self.base / 'tensorflow-2.22.0'
         files = {
             'third_party/systemlibs/pybind11.BUILD': 'lib/python3.12/site-packages/pybind11"\n',
             'third_party/cms/workspace.bzl': 'def repos():\n    pass\n',
             'third_party/cms/pypi.BUILD': '# fixture\n',
+            'third_party/xla/third_party/llvm/setup.bzl': '_LLVM_TARGETS = ["X86"]\n',
             'tensorflow/core/lib/gif/BUILD': '"//conditions:default": ["-ldl"],\n',
             'requirements_lock_3_14.txt': 'numpy==1.0\n',
             'configure': '#!/bin/bash\ntest "$TF_PYTHON_VERSION" = 3.14\n',
@@ -129,7 +131,7 @@ class TensorFlowCacheTest(unittest.TestCase):
         install = self.cache_install if name.endswith('-cache') else self.base / 'build-install'
         env = dict(os.environ, PATH=str(self.bin) + os.pathsep + os.environ['PATH'])
         env.update({
-            'PKG_VERSION': '2.21.0', 'BUILDDIR': str(work), 'INSTALLROOT': str(install),
+            'PKG_VERSION': '2.22.0', 'BUILDDIR': str(work), 'INSTALLROOT': str(install),
             'SOURCEDIR': str(self.sources), 'SOURCE0': 'tensorflow.tgz',
             'WORK_DIR': str(self.base / 'sw'), 'ARCHITECTURE': 'test_arch',
             'PATCH0': 'tensorflow.patch', 'JOBS': '2', 'JAVA_HOME': str(self.base),
@@ -138,6 +140,8 @@ class TensorFlowCacheTest(unittest.TestCase):
             'PYTHON3PATH': '', 'LD_LIBRARY_PATH': '', 'CXXSTD': '23',
             'BAZEL_TEST_LOG': str(self.log),
             'TENSORFLOW_SOURCES_CACHE_ROOT': str(self.cache_install),
+            'TENSORFLOW_LLVM_ROOT': str(self.base / 'tensorflow-llvm-install'),
+            'XLA_TF_ROOT': str(self.base / 'xla-tf-install'),
         })
         for dep in spec['requires']:
             env[dep.upper().replace('-', '_') + '_ROOT'] = str(self.base / 'deps' / dep)
@@ -156,7 +160,7 @@ class TensorFlowCacheTest(unittest.TestCase):
         self.assertIn('repository_cache/content_addressable/', manifest)
         self.assertNotIn(str(self.base), manifest)
         _, install = self.run_stage('tensorflow-sources')
-        self.assertTrue((install / 'tensorflow-2.21.0-test.whl').is_file())
+        self.assertTrue((install / 'tensorflow-2.22.0-test.whl').is_file())
         self.assertTrue((install / 'lib-xla-runtime/libfft.pic.a').is_file())
         self.assertFalse((cache / 'repository_cache/build-only-marker').exists())
         self.assertEqual((cache / 'SHA256SUMS').read_text(), manifest)
@@ -171,7 +175,7 @@ class TensorFlowCacheTest(unittest.TestCase):
         self.assertIn('empty repository cache', result.stdout)
 
     def test_fetch_reuses_verified_archives_from_an_old_installation(self):
-        old = self.base / 'sw/test_arch/external/tensorflow-sources-cache/2.21.0-old'
+        old = self.base / 'sw/test_arch/external/tensorflow-sources-cache/2.22.0-old'
         blob = old / 'repository_cache/content_addressable/sha256/fixture/file'
         blob.parent.mkdir(parents=True)
         blob.write_text('a fetched dependency')
@@ -183,7 +187,7 @@ class TensorFlowCacheTest(unittest.TestCase):
         self.assertEqual((old / 'SHA256SUMS').read_text(), manifest)
 
     def test_fetch_does_not_reuse_corrupted_old_archives(self):
-        old = self.base / 'sw/test_arch/external/tensorflow-sources-cache/2.21.0-old'
+        old = self.base / 'sw/test_arch/external/tensorflow-sources-cache/2.22.0-old'
         blob = old / 'repository_cache/content_addressable/sha256/fixture/file'
         blob.parent.mkdir(parents=True)
         blob.write_text('corrupted')
@@ -207,9 +211,11 @@ class TensorFlowCacheTest(unittest.TestCase):
     def test_cache_and_build_sources_match_and_dependency_is_acyclic(self):
         cache, _ = recipe('tensorflow-sources-cache')
         build, _ = recipe('tensorflow-sources')
-        for key in ('version', 'variables', 'sources', 'patches', 'requires'):
+        for key in ('version', 'variables', 'sources', 'patches'):
             self.assertEqual(cache[key], build[key])
         self.assertIn('tensorflow-sources-cache', build['build_requires'])
+        self.assertIn('tensorflow-llvm', build['build_requires'])
+        self.assertIn('xla-tf', build['build_requires'])
         self.assertNotIn('tensorflow-sources', cache['build_requires'])
 
 

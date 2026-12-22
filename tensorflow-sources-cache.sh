@@ -1,8 +1,8 @@
 package: tensorflow-sources-cache
 version: "2.22.0"
 variables:
-  tag: 48ab97d832213bb0cb697b3a61768f2f56eaa2b5
-  branch: cms/v%(version)s
+  tag: 148ba4b41a108a9278cbf985bbe16dd305cd95f8
+  branch: cms/v%(version)s-xla-tf
   github_user: cms-externals
   build_type: "opt"
   pythonOnly: "no"
@@ -59,4 +59,5 @@ requires:
  - flatbuffers
 ---
 fetch_externals=yes
+tf_stage=tensorflow-sources-cache
 #!include <tensorflow-build.file>

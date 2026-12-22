@@ -1,0 +1,24 @@
+# Installation for the prebuilt XLA/TSL producer.
+mkdir -p $INSTALLROOT/include $INSTALLROOT/lib $INSTALLROOT/share/xla-tf
+for source in third_party/xla/xla third_party/xla/third_party/tsl/tsl; do
+  (cd "$(dirname "${source}")"; find "$(basename "${source}")" -type f \
+    \( -name '*.h' -o -name '*.inc' -o -name '*.def' \) \
+    -exec cp --parents -p '{}' $INSTALLROOT/include/ \;)
+done
+for repository in xla tsl; do
+  generated=bazel-bin/external/${repository}
+  if [ -d "${generated}" ]; then
+    (cd "${generated}"; find . -type f \
+      \( -name '*.h' -o -name '*.inc' -o -name '*.def' \) \
+      -exec cp --parents -p '{}' $INSTALLROOT/include/ \;)
+    (cd "${generated}"; find . -type f \
+      \( -name 'lib*.a' -o -name 'lib*.lo' \) \
+      -exec cp --parents -p '{}' $INSTALLROOT/lib/ \;)
+  fi
+done
+test -s $INSTALLROOT/lib/xla/hlo/ir/libhlo.pic.a
+# Bazel uses .lo for alwayslink libraries such as the CPU compiler registrar.
+test -s $INSTALLROOT/lib/xla/service/cpu/libcpu_compiler.pic.a || \
+  test -s $INSTALLROOT/lib/xla/service/cpu/libcpu_compiler.pic.lo
+find $INSTALLROOT/lib -type f \( -name '*.a' -o -name '*.lo' \) | sort > $INSTALLROOT/share/xla-tf/archives.txt
+echo "%(tag)s" > $INSTALLROOT/share/xla-tf/tensorflow-source-commit.txt

@@ -1,8 +1,8 @@
 package: boost
-version: "1.92.0"
+version: "1.93.0"
 variables:
   # underscore form for the release-tarball name (boost_1_92_0.tar.gz)
-  boost_underscore: "1_92_0"
+  boost_underscore: "1_93_0"
 sources:
   # Upstream switched from the cms-externals git fork to the official release tarballs.
   - https://archives.boost.io/release/%(version)s/source/boost_%(boost_underscore)s.tar.gz
@@ -49,6 +49,7 @@ fi
 PYTHONV=$(echo "$PYTHON_VERSION" | sed 's/^v//' | cut -f1,2 -d.)
 echo "using mpi ;" >> "$BUILDDIR/user-config.jam"
 echo "using python : ${PYTHONV} : ${PYTHON_ROOT}/bin/python3 : ${PYTHON_ROOT}/include/python${PYTHONV} : ${PYTHON_ROOT}/lib ;" >> "$BUILDDIR/user-config.jam"
+echo "using zstd : : <include>${ZSTD_ROOT}/include <search>${ZSTD_ROOT}/lib <name>zstd ;" >> "$BUILDDIR/user-config.jam"
 
 # Build
 b2_args=(

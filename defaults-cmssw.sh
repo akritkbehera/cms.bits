@@ -19,7 +19,7 @@ variables:
   prebuildtarget:         ""
   additionalBuildTarget0: ""
   postbuildtarget:        ""
-  configtag:     V09-11-04
+  configtag:     V09-11-05
   skipreqtools:     jcompiler rivet2 opencl opencl-cpp intel-vtune icx-cxxcompiler icx-ccompiler icx-f77compiler mpich
   extra_tools:      ""
   usercxxflags:     ""

@@ -1,7 +1,7 @@
 package: defaults-release
 version: vCMS
 variables:
-  cms_cxx_std: "20"
+  cms_cxx_std: "23"
   cms_build_type: "Release"
   override_microarch_name: "x86-64-v2"
   default_microarch_name: "x86-64-v3"
@@ -10,7 +10,7 @@ variables:
   lto_build_flags: ""
   without_rocm: ""
 env:
-  CXXSTD: '20'
+  CXXSTD: '23'
   DCMAKE_BUILD_TYPE: 'Release'
 package_family:
   default: external

@@ -2,6 +2,7 @@ sources:
   -  https://github.com/akritkbehera/scram-tools.file/archive/%(scram_tools_tag)s.tar.gz
 patches:
   - scram-tools-20261214.patch
+  - scram-tools-openzl.patch
 hook:
   POST_INSTALL: generate_module
 requires:
@@ -108,6 +109,7 @@ requires:
   - dd4hep
   - valgrind
   - zstd
+  - openzl
   - hls
   - opencv
   - abseil-cpp
@@ -180,7 +182,6 @@ requires:
   - CLUEstering
   - libunwind
   - igprof
-  - heaptrack
   - openloops
   - "tkonlinesw:.*_(amd64|x86_64)_"
   - "tkonlinesw-fake:.*_(aarch64|arm64)_"

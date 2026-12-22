@@ -63,7 +63,6 @@ PipPreBuildPy=$(cat <<'EOF'
  export USE_CUDA=ON
  export USE_CUDNN=ON
  export CUDA_HOME="$CUDA_ROOT"
- export CUDA_HOME="$CUDA_ROOT"
  # CMake writes CMAKE_CXX_COMPILER into caffe2/core/macros.h. Keep that path
  # stable across package build hashes; CMake's launcher still invokes sccache.
  export CC="$GCC_ROOT/bin/gcc"

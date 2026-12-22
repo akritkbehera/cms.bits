@@ -63,6 +63,12 @@ PipPreBuildPy=$(cat <<'EOF'
  export USE_CUDA=ON
  export USE_CUDNN=ON
  export CUDA_HOME="$CUDA_ROOT"
+ export CUDA_HOME="$CUDA_ROOT"
+ # CMake writes CMAKE_CXX_COMPILER into caffe2/core/macros.h. Keep that path
+ # stable across package build hashes; CMake's launcher still invokes sccache.
+ export CC="$GCC_ROOT/bin/gcc"
+ export CXX="$GCC_ROOT/bin/g++"
+ export CUDACXX="$CUDA_ROOT/bin/nvcc"
  export TORCH_CUDA_ARCH_LIST="$(echo "$cuda_arch" | tr ' ' '\n' | sed -E 's|([0-9])$|.\1|' | tr '\n' ' ' | sed -e 's/ *$/+PTX/')"
  export nvtx3_dir=${CUDA_ROOT}/include
  export CUDNN_ROOT=${CUDNN_ROOT}

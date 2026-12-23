@@ -13,6 +13,10 @@ ROOT = Path(__file__).resolve().parents[1]
 MOCK = r'''#!/usr/bin/env python3
 import json, os, pathlib, sys
 args = sys.argv[1:]
+if args[:1] == ['-v']:
+    args = args[1:]
+if args[:1] == ['--arch']:
+    args = args[2:]
 with open(os.environ['CALLS'], 'a') as out:
     out.write(json.dumps(args) + '\n')
 if args == ['runtime', '-sh']:
@@ -35,7 +39,8 @@ if os.environ.get('FAIL_TARGET') in args:
 
 
 class ScramBuildTest(unittest.TestCase):
-    def run_build(self, fail='', ignore='', pre='', post='', tee_failure=False):
+    def run_build(self, fail='', ignore='', pre='', post='', tee_failure=False,
+                  keep_going=True):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         root = Path(temp.name)
@@ -48,12 +53,18 @@ class ScramBuildTest(unittest.TestCase):
         (logs / 'src').mkdir(parents=True)
         if tee_failure:
             (logs / 'build.log').mkdir()
-        mock = root / 'scram'
+        mock = root / 'scramroot/bin/scram'
+        mock.parent.mkdir(parents=True)
         mock.write_text(MOCK)
         mock.chmod(0o755)
-        variables = yaml.safe_load((ROOT / 'CMSSW/base/vars.yaml').read_text())
+        defaults = (ROOT / 'defaults-cmssw.sh').read_text().split('---', 1)[0]
+        variables = yaml.safe_load(defaults)['variables']
+        variables.update(default_microarch_name='', enable_lto='0',
+                         package_vectorization='0', runGlimpse='0', saveDeps='0',
+                         scram_target_default='auto', subpackageDebug='0')
         variables.update(ignore_compile_errors=ignore, prebuildtarget=pre, postbuildtarget=post)
-        body = (ROOT / 'scram-project-build.file').read_text() % variables
+        body = (ROOT / 'scram-project-build.file').read_text().replace(
+            '#!include <scram-sccache.file>', (ROOT / 'scram-sccache.file').read_text()) % variables
         helpers = body.split('log_section "Block 1:')[0]
         compile_body = body.split('log_section "Block 6:')[1]
         compile_body = 'log_section "Block 6:' + compile_body.split('log_section "Block 7:')[0]
@@ -71,10 +82,13 @@ rm -rf "$INSTALLROOT/tmp"
         env = dict(os.environ, NO_COLOR='1', JOBS='3', ARCHITECTURE='test_arch',
                    PKGNAME='CMSSW_20_1_X', INSTALLROOT=str(install), BUILDDIR=str(build),
                    LOG_WEB_DIR=str(root / 'web'), MOCK_SCRAM=str(mock),
-                   CALLS=str(root / 'calls'), FAIL_TARGET=fail)
+                   SCRAMV1_ROOT=str(mock.parent.parent),
+                   CALLS=str(root / 'calls'), FAIL_TARGET=fail,
+                   SCRAM_KEEP_GOING='1' if keep_going else '0')
         result = subprocess.run(['bash', '-eo', 'pipefail'], input=script, env=env,
                                 text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         calls = [json.loads(line) for line in (root / 'calls').read_text().splitlines()]
+        self.assertTrue((logs / 'src/src-logs.tgz').exists(), result.stdout)
         with tarfile.open(logs / 'src/src-logs.tgz') as archive:
             self.assertEqual(archive.extractfile('./Test/Package/build.log').read(), b'compiler diagnostic\n')
         return result, calls, root
@@ -99,6 +113,12 @@ rm -rf "$INSTALLROOT/tmp"
         self.assertIn('-k', main)
         self.assertEqual(main[main.index('-j') + 1], '3')
         self.assertIn('USER_CXXFLAGS=-g -O2', main)
+
+    def test_retry_without_keep_going(self):
+        result, calls, _ = self.run_build(keep_going=False)
+        self.assertEqual(result.returncode, 0, result.stdout)
+        main = next(args for args in calls if 'release-build' in args)
+        self.assertNotIn('-k', main)
 
     def test_explicit_ignore_continues_to_postbuild(self):
         result, calls, _ = self.run_build(fail='release-build', ignore='yes', post='post-target')

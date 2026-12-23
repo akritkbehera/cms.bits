@@ -122,7 +122,7 @@ if pkg_type == 'cmssw':
         package=ib_name,
         version="%s_%s" % (ib_name, date_time),
         extra_vars={'branch': branch},
-        body_prefix='source $WORK_DIR/cmsset_default.sh\n',
+        body_prefix='source $WORK_DIR/cmsset_default.sh\nexport CMSSW_USE_SCCACHE=1\n',
         config=config,
     )
 
@@ -130,6 +130,11 @@ if pkg_type == 'cmssw':
     queue_override = join(pkg_dir, '%s.file' % release_queue)
     if exists(queue_override):
         spec, body = apply_override(spec, body, queue_override, spec.get('variables', {}))
+
+    # Dynamic CMSSW recipes are materialized outside cms.bits, so nested
+    # #!include paths cannot be resolved relative to this template directory.
+    with open(join(dirname(pkg_dir), 'scram-sccache.file')) as f:
+        body = body.replace('#!include <scram-sccache.file>', f.read().rstrip())
 
 elif pkg_type == 'cmssw-tools':
     # argv: package.py cmssw-tools <release_queue>

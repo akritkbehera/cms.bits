@@ -61,6 +61,8 @@ trap _log_summary EXIT
 # Echo + run helper for the commands worth surfacing in the Jenkins log
 run() { log_cmd "$*"; "$@"; }
 
+#!include <scram-sccache.file>
+
 # Keep transcripts outside INSTALLROOT: bits captures stdout in BUILD/<package>-latest/log,
 # while CMSDIST publishes package logs under WEB/build-logs/<arch>/<version>/logs.
 # An EXIT trap also archives logs when a build target fails before installation.
@@ -83,11 +85,14 @@ archive_scram_logs() {
 run_scram_build() {
   local phase="$1"
   shift
-  local -a status cmd=("$SCRAMV1_ROOT/bin/scram" -v --arch "$ARCHITECTURE")
+  local -a status cmd=("$SCRAMV1_ROOT/bin/scram" -v --arch "$ARCHITECTURE") clean_env=()
   if [[ "$phase" == build && "$UCPROJTYPE" == CMSSW && "$BUILDTARGET" == release-build ]]; then
     # SCRAM reconstructs the release's build environment from its configured tools.
-    cmd=(/usr/bin/env -i "PATH=$SCRAMV1_ROOT/bin:/usr/bin:/bin:$WORK_DIR/common"
-         "SCRAM_ROOT=$SCRAMV1_ROOT" "SCRAM_ARCH=$ARCHITECTURE" "${cmd[@]}")
+    clean_env=("PATH=$SCRAMV1_ROOT/bin:/usr/bin:/bin:$WORK_DIR/common"
+               "SCRAM_ROOT=$SCRAMV1_ROOT" "SCRAM_ARCH=$ARCHITECTURE"
+               "BUILD_LOG=yes" "SCRAM_NOPLUGINREFRESH=yes")
+    [ "${CMSSW_USE_SCCACHE:-0}" != 1 ] || add_scram_sccache_env
+    cmd=(/usr/bin/env -i "${clean_env[@]}" "${cmd[@]}")
   fi
   # Do not print the clean environment's credential values to build logs.
   log_cmd "$SCRAMV1_ROOT/bin/scram -v --arch $ARCHITECTURE build $*"
@@ -397,22 +402,31 @@ grep -q 'name="SCRAM_TARGET"' "$INSTALLROOT/config/Self.xml" && \
 SCRAM_B_EXTRA=()
 [ -n "$EXTRA_CXXFLAGS" ] && SCRAM_B_EXTRA=("USER_CXXFLAGS=$EXTRA_CXXFLAGS")
 
-# Set CMSSW_USE_RECC=1 in the build environment to enable the compiler cache.
-case "$PKGNAME:${CMSSW_USE_RECC:-0}" in
-  CMSSW_*:1)
+# Select the compiler cache for the CMSSW release build.
+case "$PKGNAME:${CMSSW_USE_SCCACHE:-0}:${CMSSW_USE_RECC:-0}" in
+  CMSSW_*:1:1)
+    log_err "Select only one of CMSSW_USE_SCCACHE and CMSSW_USE_RECC"
+    exit 1
+    ;;
+  CMSSW_*:1:*|coral:1:*)
+    setup_scram_sccache || exit 1
+    ;;
+  CMSSW_*:*:1)
     recc_path=$(type -P recc) || { log_err "CMSSW_USE_RECC=1 requires recc on PATH"; exit 1; }
     export RECC_CACHE_ONLY=true
     SCRAM_B_EXTRA+=("SCRAM_PREFIX_COMPILER_COMMAND=$recc_path")
     ;;
 esac
 
-# CMSDIST's rpm-preamble.file supplies compileOptions=-k for keep-going builds.
-# Always finish independent targets here, but fail the recipe unless explicitly allowed.
+# Keep going by default to collect independent compile failures. A focused retry
+# can set SCRAM_KEEP_GOING=0 to stop at the first failing target.
 SCRAM_BUILD_TARGET=()
 [ -z "$BUILDTARGET" ] || SCRAM_BUILD_TARGET=("$BUILDTARGET")
-log_info "Main build: target='${BUILDTARGET:-<default>}' jobs=$NPROC opts='-k $COMPILE_OPTIONS'"
+SCRAM_KEEP_GOING_ARGS=()
+[ "${SCRAM_KEEP_GOING:-1}" = 0 ] || SCRAM_KEEP_GOING_ARGS=(-k)
+log_info "Main build: target='${BUILDTARGET:-<default>}' jobs=$NPROC opts='${SCRAM_KEEP_GOING_ARGS[*]} $COMPILE_OPTIONS'"
 _COMPILE_T0=$(date +%%s)
-if run_scram_build build --verbose -f $COMPILE_OPTIONS -k "${SCRAM_B_EXTRA[@]}" -j "$NPROC" "${SCRAM_BUILD_TARGET[@]}"; then
+if run_scram_build build --verbose -f $COMPILE_OPTIONS "${SCRAM_KEEP_GOING_ARGS[@]}" "${SCRAM_B_EXTRA[@]}" -j "$NPROC" "${SCRAM_BUILD_TARGET[@]}"; then
   log_ok "Compile phase done in $(( $(date +%%s) - _COMPILE_T0 ))s"
 else
   _compile_rc=$?

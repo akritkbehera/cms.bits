@@ -38,7 +38,7 @@ nvcc_visibility_flags="--static-global-template-stub=true --device-entity-has-hi
 # Match cmsdist: make-integrated parallel compilation is enabled on x86_64 only.
 nvcc_flags_parallel_compile=""
 if [ "$(uname -m)" = x86_64 ]; then
-  nvcc_flags_parallel_compile="--threads 0 --jobserver"
+  nvcc_flags_parallel_compile="--threads 1 --jobserver"
 fi
 
 # build support for the various compute architectures

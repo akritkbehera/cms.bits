@@ -3,7 +3,7 @@
 Virtual package generator for CMSSW, cmssw-tools, coral, and coral-tools.
 
 Command-line usage:
-  cmssw:       package.py cmssw <ib_name> <release_queue> <suffix> <date_time> <branch>
+  cmssw:       package.py cmssw <ib_name> <release_queue> <branch> <version_override>
   cmssw-tools: package.py cmssw-tools <release_queue>
   coral:       package.py coral
   coral-tools: package.py coral-tools
@@ -83,7 +83,8 @@ def build_spec(yaml_file, body_file, override_file, package, version,
     with open(yaml_file) as f:
         spec = yamlLoad(f.read())
     spec['package'] = package
-    spec['version'] = version
+    if version is not None:
+        spec['version'] = version
 
     # Start with variables from spec, then layer config, then extra_vars
     recipe_variables = spec.pop('variables', {})
@@ -110,8 +111,8 @@ pkg_dir = dirname(__file__)
 loader = ConfigLoader(pkg_dir)
 
 if pkg_type == 'cmssw':
-    # argv: package.py cmssw <ib_name> <release_queue> <suffix> <date_time> <branch>
-    ib_name, release_queue, suffix, date_time, branch = sys.argv[2:7]
+    # argv: package.py cmssw <ib_name> <release_queue> <branch> <version_override>
+    ib_name, release_queue, branch, version_override = sys.argv[2:6]
 
     config = loader.load_config(queue=release_queue)
 
@@ -119,9 +120,9 @@ if pkg_type == 'cmssw':
         yaml_file=join(pkg_dir, 'cmssw.yaml'),
         body_file=join(dirname(pkg_dir), 'scram-project-build.file'),
         override_file=join(pkg_dir, 'cmssw.file'),
-        package=ib_name,
-        version="%s_%s" % (ib_name, date_time),
-        extra_vars={'branch': branch},
+        package='cmssw',
+        version=version_override or None,
+        extra_vars={'branch': branch, 'cmssw_release': ib_name},
         body_prefix='source $WORK_DIR/cmsset_default.sh\nexport CMSSW_USE_SCCACHE=1\n',
         config=config,
     )

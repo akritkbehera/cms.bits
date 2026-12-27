@@ -5,8 +5,8 @@ def getPackages(virtual_packages, configDir, *args):
 def getPackagesWithDefaults(virtual_packages, configDir, default_vars):
   import os, re, sys
   from os.path import dirname, join
-  from datetime import datetime, timezone
   from shlex import quote
+  from config_loader import ConfigLoader
 
   pkg_dir = dirname(__file__)
   lto_env = ""
@@ -18,56 +18,28 @@ def getPackagesWithDefaults(virtual_packages, configDir, default_vars):
     helper = run_path(join(dirname(pkg_dir), "vectorization", "vectorization_config.py"))
     vectorization_env = helper['command_config'](helper['load_config'](default_vars))
 
-  if os.environ.get("IB_DATE_TIME"):
-    date_time = os.environ["IB_DATE_TIME"]
-  else:
-    date    = os.environ.get("IB_DATE", datetime.now(timezone.utc).strftime("%Y-%m-%d"))
-    ib_time = os.environ.get("IB_TIME", "2300")
-    date_time = "%s-%s" % (date, ib_time)
+  cmssw_spec = ConfigLoader(pkg_dir).load_spec('cmssw')
+  ib_name = default_vars.get('cmssw_release') or cmssw_spec['variables']['cmssw_release']
+  match = re.fullmatch(r'CMSSW_(\d+(?:_\d+)?)(_[A-Za-z][A-Za-z0-9_]*)', ib_name, re.IGNORECASE)
+  if not match:
+    raise ValueError("Invalid cmssw_release: %s" % ib_name)
+  release_queue = match.group(1)
+  branch = os.environ.get('CMSSW_BRANCH') or default_vars.get('cmssw_branch') or 'CMSSW_%s_X' % release_queue
+  version_override = os.environ.get('BITS_CMSSW_TAG', '')
 
-  pattern = re.compile(r'^(CMSSW_(\d+(?:_\d+)?)(_[A-Za-z][A-Za-z0-9_]*))$', re.IGNORECASE)
-
-  releases = [match for arg in sys.argv if (match := pattern.fullmatch(arg))]
-  if not releases or "cmssw" in sys.argv:
-    configured_release = default_vars.get("cmssw_release")
-    if configured_release:
-      match = pattern.fullmatch(configured_release)
-      if not match:
-        raise ValueError("Invalid cmssw_release: %s" % configured_release)
-      if not any(m.group(1).lower() == configured_release.lower() for m in releases):
-        releases.append(match)
-
-  found_queues = []
-  for m in releases:
-    ib_name       = m.group(1).upper()
-    release_queue = m.group(2)
-    suffix        = m.group(3).upper()
-    pkg_key       = ib_name.lower()
-    if release_queue not in found_queues:
-      found_queues.append(release_queue)
-    if pkg_key in virtual_packages:
-      continue
-    branch = os.environ.get("CMSSW_BRANCH")
-    if not branch and ib_name == default_vars.get("cmssw_release", "").upper():
-      branch = default_vars.get("cmssw_branch")
-    branch = branch or "CMSSW_%s_X" % release_queue
-    full_version = "%s_%s" % (ib_name, date_time)
-
-    virtual_packages[pkg_key] = {
-      "version": full_version,
-      "pkgdir":  configDir,
-      "url":     ib_name + ".sh",
-      "command": lto_env + vectorization_env + 'PYTHONPATH=%s %s/package.py "cmssw" "%s" "%s" "%s" "%s" "%s"' % (
-        dirname(sys.argv[0]), pkg_dir,
-        ib_name, release_queue, suffix, date_time, branch,
+  if 'cmssw' not in virtual_packages:
+    virtual_packages['cmssw'] = {
+      'version': version_override or cmssw_spec['version'],
+      'pkgdir': configDir,
+      'url': 'cmssw.sh',
+      'command': lto_env + vectorization_env + 'PYTHONPATH=%s %s %s' % (
+        quote(dirname(sys.argv[0])),
+        quote(join(pkg_dir, 'package.py')),
+        ' '.join(quote(arg) for arg in ('cmssw', ib_name, release_queue, branch, version_override)),
       ),
     }
 
-  # Determine release_queue: prefer argv match, then env var, then empty string
-  release_queue = found_queues[0] if found_queues else os.environ.get("CMSSW_QUEUE", "")
-
-  # Always register cmssw-tools so it is resolvable as a dependency of any CMSSW IB.
-  # Unlike CMSSW_* IBs it is not driven by argv — it must always be available.
+  # Always register cmssw-tools so it is resolvable as a dependency of CMSSW.
   if "cmssw-tools" not in virtual_packages:
     version = "vCMS_%s" % release_queue if release_queue else "vCMS"
     virtual_packages["cmssw-tools"] = {

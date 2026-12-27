@@ -1,0 +1,5 @@
+# checksums/data-magneticfield-interpolation.checksum
+# Re-generate with:  bits checksums --write data-MagneticField-Interpolation
+
+sources:
+  https://github.com/cms-data/MagneticField-Interpolation/archive/refs/tags/V01-02-01.tar.gz: sha256:a146339cdffbe9aecfd2c4ae166a63b80a92cc2a427c863bb36b2d54b92123bb

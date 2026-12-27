@@ -1,0 +1,5 @@
+# checksums/py-pandas.checksum
+# Re-generate with:  bits checksums --write py-pandas
+
+sources:
+  pip://pandas/3.1.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/pandas-3.1.2.tar.gz: sha256:66c6613dbc2b5e47c1e716d8b74e78849e19ec8ef61b60d4752e725bf61e758b

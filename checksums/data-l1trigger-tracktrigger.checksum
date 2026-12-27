@@ -1,0 +1,5 @@
+# checksums/data-l1trigger-tracktrigger.checksum
+# Re-generate with:  bits checksums --write data-L1Trigger-TrackTrigger
+
+sources:
+  https://github.com/cms-data/L1Trigger-TrackTrigger/archive/refs/tags/V00-04-01.tar.gz: sha256:2f8c4b0c7d0e4226cbd31c6c9bcdfe08f4ced7555be2e703f9b115ebf9c2c29d

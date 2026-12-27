@@ -1,0 +1,5 @@
+# checksums/py-pluggy.checksum
+# Re-generate with:  bits checksums --write py-pluggy
+
+sources:
+  pip://pluggy/1.7.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/pluggy-1.7.0.tar.gz: sha256:d1eaa46ebb595891b860ab086b4d09c8588af65ebd4361b8e8f4bb8920b90ba8

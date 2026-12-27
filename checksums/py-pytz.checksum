@@ -1,0 +1,5 @@
+# checksums/py-pytz.checksum
+# Re-generate with:  bits checksums --write py-pytz
+
+sources:
+  pip://pytz/2026.6?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/pytz-2026.6.tar.gz: sha256:3b0fc2727707663d6e517936f444fd8a8b240f1fc32f4bf7ee03274245945284

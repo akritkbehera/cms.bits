@@ -1,0 +1,5 @@
+# checksums/py-fsspec.checksum
+# Re-generate with:  bits checksums --write py-fsspec
+
+sources:
+  pip://fsspec/2026.9.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/fsspec-2026.9.0.tar.gz: sha256:0f08147951c8cb31d844c3547d631053b127863b60be04cf06e121333ee0e2fe

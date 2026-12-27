@@ -1,0 +1,5 @@
+# checksums/data-dataformats-fedrawdata.checksum
+# Re-generate with:  bits checksums --write data-DataFormats-FEDRawData
+
+sources:
+  https://github.com/cms-data/DataFormats-FEDRawData/archive/refs/tags/V00-02-00.tar.gz: sha256:7b8b9385f4c367154f47a969f689ac484268eb83c0d78423e7b11f7454810b49

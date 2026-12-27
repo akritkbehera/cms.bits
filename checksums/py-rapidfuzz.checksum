@@ -1,0 +1,5 @@
+# checksums/py-rapidfuzz.checksum
+# Re-generate with:  bits checksums --write py-rapidfuzz
+
+sources:
+  pip://rapidfuzz/3.14.7?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/rapidfuzz-3.14.7.tar.gz: sha256:a4d1f23f117ba0a74ad0fa68451fe0b823900554231370b9d1e6d5fb2642deec

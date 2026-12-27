@@ -1,0 +1,5 @@
+# checksums/py-mistune.checksum
+# Re-generate with:  bits checksums --write py-mistune
+
+sources:
+  pip://mistune/3.4.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/mistune-3.4.0.tar.gz: sha256:2eaf7952af928ca8d33b779762effc1da517b62c6ad85ec8ca957e3b07b9782a

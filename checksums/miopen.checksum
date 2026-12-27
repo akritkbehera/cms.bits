@@ -1,0 +1,9 @@
+# checksums/miopen.checksum
+# Re-generate with:  bits checksums --write miopen
+
+sources:
+  https://raw.githubusercontent.com/suruoxi/half/7cd91f2a3b5feba92a0eb44ed314e0ddb9962d89/include/half.hpp: sha256:9572ab28bafbb3a85f3178969ceb7a45fb8fd725f54be6e56a589368fe26178e
+
+patches:
+  miopen-boost-optional-fix.patch: sha256:74fc2db8558ce1497461626cc7f49d699c5107d26d1deb1e789e4d7776bbaa65
+  miopen-disable-clang-tidy.patch: sha256:94053900fb6cf793ae13e6cca2feb9c6fced3e037b96c6828db929ee09e9e0ed

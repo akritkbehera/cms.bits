@@ -1,0 +1,5 @@
+# checksums/data-dqm-physicshww.checksum
+# Re-generate with:  bits checksums --write data-DQM-PhysicsHWW
+
+sources:
+  https://github.com/cms-data/DQM-PhysicsHWW/archive/refs/tags/V01-00-00.tar.gz: sha256:33709ebf8ca11ef97d5ed711cce1cc4a75aa14006cad59273dba831fcb399cf7

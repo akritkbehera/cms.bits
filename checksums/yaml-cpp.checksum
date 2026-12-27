@@ -1,0 +1,6 @@
+# checksums/yaml-cpp.checksum
+# Re-generate with:  bits checksums --write yaml-cpp
+
+sources:
+  https://github.com/jbeder/yaml-cpp/archive/refs/tags/0.8.0.tar.gz: sha256:fbe74bbdcee21d656715688706da3c8becfd946d92cd44705cc6098bb23b3a16
+  https://github.com/jbeder/yaml-cpp/commit/7b469b4220f96fb3d036cf68cd7bd30bd39e61d2.diff: sha256:516a5c41edcb5937351b0390619c3c5a33019032e8ce267deef1896dfaf2d5e3

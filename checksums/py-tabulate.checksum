@@ -1,0 +1,5 @@
+# checksums/py-tabulate.checksum
+# Re-generate with:  bits checksums --write py-tabulate
+
+sources:
+  pip://tabulate/0.10.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/tabulate-0.10.0.tar.gz: sha256:e2cfde8f79420f6deeffdeda9aaec3b6bc5abce947655d17ac662b126e48a60d

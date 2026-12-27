@@ -1,0 +1,5 @@
+# checksums/py-pycparser.checksum
+# Re-generate with:  bits checksums --write py-pycparser
+
+sources:
+  pip://pycparser/3.12?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/pycparser-3.12.tar.gz: sha256:f03387877eab82ce01bbdfd0ba7252ee55a90b1c708d5129e2ce915475cf1db6

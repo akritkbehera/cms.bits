@@ -1,0 +1,5 @@
+# checksums/data-recomuon-muonidentification.checksum
+# Re-generate with:  bits checksums --write data-RecoMuon-MuonIdentification
+
+sources:
+  https://github.com/cms-data/RecoMuon-MuonIdentification/archive/refs/tags/V01-16-00.tar.gz: sha256:700cf86df264ade03e62cb18e9a25651eff47ffc4b040d9e2f0db819b42020b9

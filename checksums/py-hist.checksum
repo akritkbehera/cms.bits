@@ -1,0 +1,5 @@
+# checksums/py-hist.checksum
+# Re-generate with:  bits checksums --write py-hist
+
+sources:
+  pip://hist/2.12.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/hist-2.12.1.tar.gz: sha256:726e61e6c9594bed284bb3ab7caac1623872a9c6dc91eb15ed28ad66ba84bb03

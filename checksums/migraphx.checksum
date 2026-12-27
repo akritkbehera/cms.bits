@@ -1,0 +1,11 @@
+# checksums/migraphx.checksum
+# Re-generate with:  bits checksums --write migraphx
+
+sources:
+  https://github.com/ROCm/AMDMIGraphX/archive/refs/tags/rocm-10.2.tar.gz: sha256:9867425c4a0e2d2343e04efbdd4f03281c0e2a3b005e182d0cf3a9d504f671e2
+
+patches:
+  migraphx-cxx20-accumulate.patch: sha256:09f45ead5e6b089e3f6616e777ebe9c679fd0a4b0c4a5871e3104800d14e9d9b
+  migraphx-rocm-add-version-resource.patch: sha256:6494bf9c62d01f58b12ec630577a5a26ad13c16e673156f3c2424b1f9812737d
+  migraphx-tf-proto-names.patch: sha256:843ced33e795f2f389ca14121028cf7fdc2d03b0037d58ec75172b7ab266fd52
+  migraphx-without-hipblaslt.patch: sha256:f1cf2ac944db09cca6f49e57da4df4ad1996674c2c8ebf5097fd4eb11a257365

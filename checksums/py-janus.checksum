@@ -1,0 +1,5 @@
+# checksums/py-janus.checksum
+# Re-generate with:  bits checksums --write py-janus
+
+sources:
+  pip://janus/2.1.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/janus-2.1.1.tar.gz: sha256:da6197870a8c634fed91698b5fd9725c33b83cb693baabf264320d7773e53659

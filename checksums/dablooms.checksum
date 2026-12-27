@@ -1,0 +1,5 @@
+# checksums/dablooms.checksum
+# Re-generate with:  bits checksums --write dablooms
+
+sources:
+  https://github.com/bitly/dablooms/archive/v0.9.1.tar.gz: sha256:56702e212ebcf71a867a1eace90dd5a4a89ec5b7da96a899ec841aa5c6b1655a

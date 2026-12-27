@@ -1,0 +1,5 @@
+# checksums/py-argon2-cffi.checksum
+# Re-generate with:  bits checksums --write py-argon2-cffi
+
+sources:
+  pip://argon2-cffi/25.1.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/argon2-cffi-25.1.0.tar.gz: sha256:694ae5cc8a42f4c4e2bf2ca0e64e51e23a040c6a517a85074683d3959e1346c1

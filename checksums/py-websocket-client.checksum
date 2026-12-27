@@ -1,0 +1,5 @@
+# checksums/py-websocket-client.checksum
+# Re-generate with:  bits checksums --write py-websocket-client
+
+sources:
+  pip://websocket-client/1.9.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/websocket-client-1.9.2.tar.gz: sha256:0fcb57545848be86992e128218fd96dd87a6769ffdb1a968dff79632b85604d0

@@ -1,0 +1,10 @@
+# checksums/tkonlinesw.checksum
+# Re-generate with:  bits checksums --write tkonlinesw
+
+sources:
+  http://cmsrep.cern.ch/cmssw/download/trackerDAQ-4.2.0-1_gcc7.tgz: sha256:e18649cb90d5dc867f8aedc35cd25fbd3f605e8aca86ed55c91f474d727d9d7d
+
+patches:
+  tkonlinesw-4.0-clang-hash_map.patch: sha256:4221044c30a7e60402df65fb4550997a0cd3cd3644ce8fd38166e59d8fa2cb29
+  tkonlinesw-bring-pvf.patch: sha256:fea372dcd1dd0c5ef348baf7272f76c85bc9b662a846f062a892debb090e7c3a
+  tkonlinesw-deprecated-warn.patch: sha256:b01e0e765b93c0b6998c5ac54149cf123652f766eed315e317f6e7d66de8af6a

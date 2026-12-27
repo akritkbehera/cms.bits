@@ -1,0 +1,5 @@
+# checksums/mctester.checksum
+# Re-generate with:  bits checksums --write mctester
+
+sources:
+  https://gitlab.cern.ch/cvsmctst/mc-tester/-/archive/v1.25.1/mc-tester-v1.25.1.tar.gz: sha256:b039204af06e1bf0d9d9b7699c876c154e92c2df2f0d26af0e1c9c77d7fb0008

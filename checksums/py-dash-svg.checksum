@@ -1,0 +1,5 @@
+# checksums/py-dash-svg.checksum
+# Re-generate with:  bits checksums --write py-dash-svg
+
+sources:
+  pip://dash-svg/0.0.12?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/dash-svg-0.0.12.tar.gz: sha256:a7115bf437d770b822c2dd53b9d9a981210619b7d17c925cbee04905fc761b4e

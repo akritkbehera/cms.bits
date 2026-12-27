@@ -1,0 +1,5 @@
+# checksums/rocgdb.checksum
+# Re-generate with:  bits checksums --write rocgdb
+
+sources:
+  https://github.com/ROCm/ROCgdb/archive/refs/tags/therock-10.2.tar.gz: sha256:be442c8c23cee1f3602909eb5117d755c7d798ee7f396fb0055c1760f428cfba

@@ -1,0 +1,8 @@
+# checksums/cepgen.checksum
+# Re-generate with:  bits checksums --write cepgen
+
+sources:
+  https://github.com/cepgen/cepgen/archive/refs/tags/1.2.5.tar.gz: sha256:5016c5a9b505035f849f47bdf35ecfb8c98d45dd1e086fae64f264a30adb120d
+
+patches:
+  cepgen-gcc15.patch: sha256:be1658b86049c037fb6c1b163e2c31ef59653061ea11154f8fd57c50d4855eb7

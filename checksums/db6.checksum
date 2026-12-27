@@ -1,0 +1,5 @@
+# checksums/db6.checksum
+# Re-generate with:  bits checksums --write db6
+
+sources:
+  http://cmsrep.cern.ch/cmssw/download/db-6.2.32.tar.gz: sha256:a9c5e2b004a5777aa03510cfe5cd766a4a3b777713406b02809c17c8e0e7a8fb

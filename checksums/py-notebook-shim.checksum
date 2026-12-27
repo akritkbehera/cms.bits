@@ -1,0 +1,5 @@
+# checksums/py-notebook-shim.checksum
+# Re-generate with:  bits checksums --write py-notebook-shim
+
+sources:
+  pip://notebook-shim/0.2.4?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/notebook-shim-0.2.4.tar.gz: sha256:b4b2cfa1b65d98307ca24361f5b30fe785b53c3fd07b7a47e89acb5e6ac638cb

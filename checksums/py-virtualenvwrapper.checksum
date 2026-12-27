@@ -1,0 +1,5 @@
+# checksums/py-virtualenvwrapper.checksum
+# Re-generate with:  bits checksums --write py-virtualenvwrapper
+
+sources:
+  pip://virtualenvwrapper/6.1.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/virtualenvwrapper-6.1.1.tar.gz: sha256:112e7ea34a9a3ce90aaea54182f0d3afef4d1a913eeb75e98a263b4978cd73c6

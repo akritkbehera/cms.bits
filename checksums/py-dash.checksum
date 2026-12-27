@@ -1,0 +1,5 @@
+# checksums/py-dash.checksum
+# Re-generate with:  bits checksums --write py-dash
+
+sources:
+  pip://dash/4.5.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/dash-4.5.2.tar.gz: sha256:45315b145e51026ca6fdcf7026f0d118369ad73177b41430b1d7ebc01a283e2b

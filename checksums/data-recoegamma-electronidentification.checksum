@@ -1,0 +1,5 @@
+# checksums/data-recoegamma-electronidentification.checksum
+# Re-generate with:  bits checksums --write data-RecoEgamma-ElectronIdentification
+
+sources:
+  https://github.com/cms-data/RecoEgamma-ElectronIdentification/archive/refs/tags/V01-15-00.tar.gz: sha256:f5f867788e0223fce6daa8141c5bfaa927b1983ed3a28f8e87685b8b229e2c77

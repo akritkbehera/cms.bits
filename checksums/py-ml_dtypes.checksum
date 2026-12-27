@@ -1,0 +1,5 @@
+# checksums/py-ml_dtypes.checksum
+# Re-generate with:  bits checksums --write py-ml_dtypes
+
+sources:
+  pip://ml_dtypes/0.7.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/ml_dtypes-0.7.0.tar.gz: sha256:67fd890fb09d1e068cfe1b4dc8e204430ae7632102b4a4f854b093b6f02b3950

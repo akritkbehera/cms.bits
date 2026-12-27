@@ -1,0 +1,5 @@
+# checksums/py-matplotlib-inline.checksum
+# Re-generate with:  bits checksums --write py-matplotlib-inline
+
+sources:
+  pip://matplotlib-inline/0.2.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/matplotlib-inline-0.2.2.tar.gz: sha256:72f3fe8fce36b70d4a5b612f899090cd0401deddc4ea90e1572b9f4bfb058c79

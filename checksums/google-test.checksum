@@ -1,0 +1,5 @@
+# checksums/google-test.checksum
+# Re-generate with:  bits checksums --write google-test
+
+sources:
+  git+https://github.com/google/googletest.git?obj=v1.17.x/52eb8108c5bdec04579160ae17225d66034bd723&export=googletest-1.17.0&output=/googletest-1.17.0.tgz: sha256tree:1e79a4a15a53fe0fc47e7ccaf9ec8742d8d12c37e38891eb499f9f479b8a149c

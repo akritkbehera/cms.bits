@@ -1,0 +1,5 @@
+# checksums/py-click.checksum
+# Re-generate with:  bits checksums --write py-click
+
+sources:
+  pip://click/8.5.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/click-8.5.1.tar.gz: sha256:9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4

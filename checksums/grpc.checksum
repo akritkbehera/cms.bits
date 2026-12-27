@@ -1,0 +1,5 @@
+# checksums/grpc.checksum
+# Re-generate with:  bits checksums --write grpc
+
+sources:
+  git+https://github.com/grpc/grpc.git?obj=master/v1.82.0&export=grpc-1.82.0&submodules=1&output=/grpc-1.82.0.tgz: sha256tree:11eb6d0178e8f7330090bcde851b1e9211aa9df418777343638036000a147aec

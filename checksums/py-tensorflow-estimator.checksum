@@ -1,0 +1,5 @@
+# checksums/py-tensorflow-estimator.checksum
+# Re-generate with:  bits checksums --write py-tensorflow-estimator
+
+sources:
+  pip://tensorflow_estimator/2.15.0?pip_options=--no-deps%20--no-binary%3D:none,arch%3Dx86_64:&output=/tensorflow_estimator-2.15.0-py2.py3-none-any.whl: sha256:aedf21eec7fb2dc91150fc91a1ce12bc44dbb72278a08b58e79ff87c9e28f153

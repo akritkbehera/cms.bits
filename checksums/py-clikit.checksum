@@ -1,0 +1,5 @@
+# checksums/py-clikit.checksum
+# Re-generate with:  bits checksums --write py-clikit
+
+sources:
+  pip://clikit/0.6.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/clikit-0.6.2.tar.gz: sha256:442ee5db9a14120635c5990bcdbfe7c03ada5898291f0c802f77be71569ded59

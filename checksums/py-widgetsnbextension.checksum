@@ -1,0 +1,5 @@
+# checksums/py-widgetsnbextension.checksum
+# Re-generate with:  bits checksums --write py-widgetsnbextension
+
+sources:
+  pip://widgetsnbextension/4.0.16?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/widgetsnbextension-4.0.16.tar.gz: sha256:adeea0ae78f0856ee4945f413299801b82a0a01416303301f39a704282a37b73

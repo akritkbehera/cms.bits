@@ -1,0 +1,5 @@
+# checksums/data-recolocaltracker-sipixelrechits.checksum
+# Re-generate with:  bits checksums --write data-RecoLocalTracker-SiPixelRecHits
+
+sources:
+  https://github.com/cms-data/RecoLocalTracker-SiPixelRecHits/archive/refs/tags/V00-00-01.tar.gz: sha256:b9a0d68392b55fadaf7c7352f4563ce3a78849c06dad83f4c86b2e483566b18e

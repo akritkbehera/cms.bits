@@ -1,0 +1,5 @@
+# checksums/pip.checksum
+# Re-generate with:  bits checksums --write pip
+
+sources:
+  https://raw.githubusercontent.com/pypa/get-pip/refs/tags/26.3/public/get-pip.py: sha256:f7654c5589318e1d0789575b2586ce76937eb9943602adda8b15b3be3aa0dac3

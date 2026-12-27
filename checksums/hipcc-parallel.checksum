@@ -1,0 +1,5 @@
+# checksums/hipcc-parallel.checksum
+# Re-generate with:  bits checksums --write hipcc-parallel
+
+sources:
+  https://github.com/cms-patatrack/hipcc-parallel/archive/1eed9c07177d43585d0a5e0b2d4eff4955940346.tar.gz: sha256:7e4bed84989b64fbf5b1c3f240d59ad81c3c404385a6ea02a3cf7cf8f00598ca

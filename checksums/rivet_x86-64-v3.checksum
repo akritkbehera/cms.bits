@@ -1,0 +1,9 @@
+# checksums/rivet_x86-64-v3.checksum
+# Re-generate with:  bits checksums --write rivet_x86-64-v3
+
+sources:
+  https://gitlab.com/hepcedar/rivet/-/archive/rivet-4.1.2/rivet-rivet-4.1.2.tar.gz: sha256:ce1f8f7cc5ca63fbcfbab79abe8c2295d18d1d5e1e935027f314d69a12463517
+
+patches:
+  rivet-duplicate-libs.patch: sha256:afef407495a9f32df9b42a977c02eef85c9dde067f1ad3ba446670d38c72cd4b
+  rivet-postrelease.patch: sha256:a78ee16f414217cd5bf76c228dfddf4ace2d9da96416e518713adb89784de073

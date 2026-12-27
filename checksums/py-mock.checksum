@@ -1,0 +1,5 @@
+# checksums/py-mock.checksum
+# Re-generate with:  bits checksums --write py-mock
+
+sources:
+  pip://mock/5.2.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/mock-5.2.0.tar.gz: sha256:4e460e818629b4b173f32d08bf30d3af8123afbb8e04bb5707a1fd4799e503f0

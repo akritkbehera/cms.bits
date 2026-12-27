@@ -1,0 +1,5 @@
+# checksums/data-calibcalorimetry-calomiscalibtools.checksum
+# Re-generate with:  bits checksums --write data-CalibCalorimetry-CaloMiscalibTools
+
+sources:
+  https://github.com/cms-data/CalibCalorimetry-CaloMiscalibTools/archive/refs/tags/V01-00-00.tar.gz: sha256:fe7a3b8effeb328592a19ff4952622190f032b81b1d42faaefdd59b6a336dba5

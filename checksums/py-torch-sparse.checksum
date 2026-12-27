@@ -1,0 +1,5 @@
+# checksums/py-torch-sparse.checksum
+# Re-generate with:  bits checksums --write py-torch-sparse
+
+sources:
+  pip://torch-sparse/0.6.18?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/torch-sparse-0.6.18.tar.gz: sha256:2f14c510a6e93f404c6ea357210615b3c15a71731f9dbd86f25434e34fb5a741

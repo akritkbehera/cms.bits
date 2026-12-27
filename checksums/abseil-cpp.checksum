@@ -1,0 +1,9 @@
+# checksums/abseil-cpp.checksum
+# Re-generate with:  bits checksums --write abseil-cpp
+
+sources:
+  https://github.com/abseil/abseil-cpp/archive/20260526.0.tar.gz: sha256:6e1aee535473414164bf83e4ebc40240dec71a4701f8a642d906e95bea1aea0c
+
+patches:
+  abseil-cpp-bmi2-include.patch: sha256:31fe8bea23e50d8c6da07e69de2656d287384bfd9a506179146b9b8135a09462
+  abseil-cpp-ubsan.patch: sha256:8b59ff249a7720dc9d030ad95883c3ee3ec67531ac3a12516c7742b8e252fec3

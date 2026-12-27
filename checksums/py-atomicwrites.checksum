@@ -1,0 +1,5 @@
+# checksums/py-atomicwrites.checksum
+# Re-generate with:  bits checksums --write py-atomicwrites
+
+sources:
+  pip://atomicwrites/1.4.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/atomicwrites-1.4.1.tar.gz: sha256:81b2c9071a49367a7f770170e5eec8cb66567cfbbc8c73d20ce5ca4a8d71cf11

@@ -1,0 +1,5 @@
+# checksums/py-awkward-cpp.checksum
+# Re-generate with:  bits checksums --write py-awkward-cpp
+
+sources:
+  pip://awkward-cpp/59?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/awkward-cpp-59.tar.gz: sha256:4fb41567fc36ac2791630a138172abc4ea2875aa109055eaf7bfc6538455f5ab

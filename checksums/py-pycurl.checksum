@@ -1,0 +1,5 @@
+# checksums/py-pycurl.checksum
+# Re-generate with:  bits checksums --write py-pycurl
+
+sources:
+  pip://pycurl/7.49.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/pycurl-7.49.0.tar.gz: sha256:d4327da9dea72768f942f831bbaa5a64adca4d7c89f3141da7a833d3c600ab90

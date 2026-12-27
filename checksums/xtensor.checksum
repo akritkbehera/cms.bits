@@ -1,0 +1,5 @@
+# checksums/xtensor.checksum
+# Re-generate with:  bits checksums --write xtensor
+
+sources:
+  https://github.com/QuantStack/xtensor/archive/0.24.1.tar.gz: sha256:dd1bf4c4eba5fbcf386abba2627fcb4a947d14a806c33fde82d0cc1194807ee4

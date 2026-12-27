@@ -1,0 +1,5 @@
+# checksums/l1tsc4ngjetmodel.checksum
+# Re-generate with:  bits checksums --write L1TSC4NGJetModel
+
+sources:
+  https://github.com/cms-hls4ml/L1TSC4NGJetModel/archive/refs/tags/v2.1.0.tar.gz: sha256:f577698ab9a871a78968b05bb72faa38cb53628fbc624bd40b397af63dacb3dd

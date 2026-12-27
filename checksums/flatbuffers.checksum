@@ -1,0 +1,5 @@
+# checksums/flatbuffers.checksum
+# Re-generate with:  bits checksums --write flatbuffers
+
+sources:
+  https://github.com/google/flatbuffers/archive/refs/tags/v25.9.23.tar.gz: sha256:9102253214dea6ae10c2ac966ea1ed2155d22202390b532d1dea64935c518ada

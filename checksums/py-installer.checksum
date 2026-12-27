@@ -1,0 +1,5 @@
+# checksums/py-installer.checksum
+# Re-generate with:  bits checksums --write py-installer
+
+sources:
+  pip://installer/1.1.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/installer-1.1.0.tar.gz: sha256:5adc0c01ce62d809989e246987cd68944fe5df8af562d0358f65b2ab15cb5de7

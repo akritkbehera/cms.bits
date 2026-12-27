@@ -1,0 +1,5 @@
+# checksums/scramv2.checksum
+# Re-generate with:  bits checksums --write SCRAMV2
+
+sources:
+  git+https://github.com/cms-sw/SCRAM.git?obj=SCRAMV2/a58bd81a6c7bd8e763e34274470bfc97054fb808&export=SCRAMV2-V2_2_9_pre23&output=/SCRAMV2-V2_2_9_pre23-a58bd81a6c7bd8e763e34274470bfc97054fb808.tgz: sha256tree:89f1c9eed20e5918aa0c0bc6f0ed4dc6990f3e5be8fe0323679bc414ddf5323e

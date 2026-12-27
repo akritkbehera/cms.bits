@@ -1,0 +1,5 @@
+# checksums/data-l1trigger-dttriggerphase2.checksum
+# Re-generate with:  bits checksums --write data-L1Trigger-DTTriggerPhase2
+
+sources:
+  https://github.com/cms-data/L1Trigger-DTTriggerPhase2/archive/refs/tags/V00-04-00.tar.gz: sha256:75c782fb2ae6a4aca7733dd481f64d6fc29a6bc9b7ca006a846e2c025ebc8a67

@@ -1,0 +1,5 @@
+# checksums/py-opt-einsum.checksum
+# Re-generate with:  bits checksums --write py-opt-einsum
+
+sources:
+  pip://opt-einsum/3.4.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/opt-einsum-3.4.0.tar.gz: sha256:96ca72f1b886d148241348783498194c577fa30a8faac108586b14f1ba4473ac

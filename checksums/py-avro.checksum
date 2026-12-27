@@ -1,0 +1,5 @@
+# checksums/py-avro.checksum
+# Re-generate with:  bits checksums --write py-avro
+
+sources:
+  pip://avro/1.12.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/avro-1.12.2.tar.gz: sha256:e900e7b59a4781f63d9e935e88f6ec50c4d60be3f4adf9c63b51ed39d578fe08

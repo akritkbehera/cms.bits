@@ -1,0 +1,8 @@
+# checksums/pythia6.checksum
+# Re-generate with:  bits checksums --write pythia6
+
+sources:
+  http://cern.ch/service-spi/external/MCGenerators/distribution/pythia6/pythia6-426-src.tgz: sha256:4dd75f551b7660c35f817c063abd74ca91b70259c0987905a06ebb2d21bcdf26
+
+patches:
+  pythia6-gcc14.patch: sha256:7d9e59dfac10c8048d4bc17d9f40b83934f369dc1797c305a6676bfb4987d50f

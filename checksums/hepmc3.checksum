@@ -1,0 +1,5 @@
+# checksums/hepmc3.checksum
+# Re-generate with:  bits checksums --write hepmc3
+
+sources:
+  https://gitlab.cern.ch/hepmc/HepMC3/-/archive/3.3.1/HepMC3-3.3.1.tar.gz: sha256:08240160b0f28dc3293aa4d61ce65e2d67cd597acf6faca439f2e46625f7e793

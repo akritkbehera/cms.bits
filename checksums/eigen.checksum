@@ -1,0 +1,9 @@
+# checksums/eigen.checksum
+# Re-generate with:  bits checksums --write eigen
+
+sources:
+  https://gitlab.com/libeigen/eigen/-/archive/d53ac33805ba0a23fa139adaf24227fb6707e6fa/eigen-d53ac33805ba0a23fa139adaf24227fb6707e6fa.tar.gz: sha256:4ef17bdc135a4d39e9d168174d93454dc64912116a1d072602513efbcb024aa9
+  https://gitlab.com/libeigen/eigen/-/commit/cae72577d966aa48593f68b5e030aca8f51c4939.patch: sha256:70f74daf067f6ed5cafec8703034ec8b7890f6e11ab3777bce5e9ebb4c5aa347
+
+patches:
+  eigen-const-scalar-operand.patch: sha256:3c1122b702529720f3e3c2e54ba513c788bb57bc400a6f140a1670b41c842cc9

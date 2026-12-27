@@ -1,0 +1,5 @@
+# checksums/py-python-ldap.checksum
+# Re-generate with:  bits checksums --write py-python-ldap
+
+sources:
+  pip://python-ldap/3.4.8?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/python-ldap-3.4.8.tar.gz: sha256:18dc7460470c6ff64ed5c04ee21c56dbfee7ab433a53213ba91e407eea44c34c

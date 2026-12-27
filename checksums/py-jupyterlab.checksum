@@ -1,0 +1,5 @@
+# checksums/py-jupyterlab.checksum
+# Re-generate with:  bits checksums --write py-jupyterlab
+
+sources:
+  pip://jupyterlab/4.6.7?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/jupyterlab-4.6.7.tar.gz: sha256:59fb3e05fbb1b3ec17f0c87c7bc6123777074b9d1447b60fa094ec67e0e0072f

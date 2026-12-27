@@ -1,0 +1,5 @@
+# checksums/py-gitdb.checksum
+# Re-generate with:  bits checksums --write py-gitdb
+
+sources:
+  pip://gitdb/4.0.12?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/gitdb-4.0.12.tar.gz: sha256:5ef71f855d191a3326fcfbc0d5da835f26b13fbcba60c32c21091c349ffdb571

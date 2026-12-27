@@ -1,0 +1,5 @@
+# checksums/py-lxml.checksum
+# Re-generate with:  bits checksums --write py-lxml
+
+sources:
+  pip://lxml/6.2.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/lxml-6.2.1.tar.gz: sha256:6cb01e7459e7a99d0e446ef323ec4e2c50549407d606756d1ed5f3e0dc82b8c6

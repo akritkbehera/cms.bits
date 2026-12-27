@@ -1,0 +1,5 @@
+# checksums/py-logistro.checksum
+# Re-generate with:  bits checksums --write py-logistro
+
+sources:
+  pip://logistro/2.0.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/logistro-2.0.1.tar.gz: sha256:8446affc82bab2577eb02bfcbcae196ae03129287557287b6a070f70c1985047

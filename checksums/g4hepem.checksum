@@ -1,0 +1,5 @@
+# checksums/g4hepem.checksum
+# Re-generate with:  bits checksums --write g4hepem
+
+sources:
+  git+https://github.com/mnovak42/g4hepem.git?obj=master/20261106&export=g4hepem.20261106&output=/g4hepem.20261106-20261106.tgz: sha256tree:85dd5bd31dced05db3e0ec020e7c8746bc59a5e071df4e701bd186e818da7db7

@@ -1,0 +1,8 @@
+# checksums/py-poetry-plugin-export.checksum
+# Re-generate with:  bits checksums --write py-poetry-plugin-export
+
+sources:
+  pip://poetry-plugin-export/1.10.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/poetry-plugin-export-1.10.2.tar.gz: sha256:36c344f5876e55489b4c1001b6151eccc86eb02ec1d2f21b132cfe190dc736b1
+
+patches:
+  poetry-cyclic-deps.patch: sha256:ad617bc03e2b0c45a91e5d7e56b28704ba4567b33e7ab6df01eb0c05a295a320

@@ -1,0 +1,5 @@
+# checksums/data-calibpps-esproducers.checksum
+# Re-generate with:  bits checksums --write data-CalibPPS-ESProducers
+
+sources:
+  https://github.com/cms-data/CalibPPS-ESProducers/archive/refs/tags/V01-05-00.tar.gz: sha256:b6aa067e0b52cbb72a12c7ced437b134018a0bb12f60a0baf51947f594fb7c74

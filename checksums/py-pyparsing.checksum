@@ -1,0 +1,5 @@
+# checksums/py-pyparsing.checksum
+# Re-generate with:  bits checksums --write py-pyparsing
+
+sources:
+  pip://pyparsing/3.3.3?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/pyparsing-3.3.3.tar.gz: sha256:928ae7e20211f3b6f3915a72f06a0cfd29ab9d24279dd6346b6b1a7146397d36

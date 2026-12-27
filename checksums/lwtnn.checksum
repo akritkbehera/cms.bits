@@ -1,0 +1,8 @@
+# checksums/lwtnn.checksum
+# Re-generate with:  bits checksums --write lwtnn
+
+sources:
+  https://github.com/lwtnn/lwtnn/archive/v2.14.1.tar.gz: sha256:e0ec31f7129014324b91d2b7a6380bf1e9c571fa4b39577112192255d4fa83a9
+
+patches:
+  lwtnn-assert-fix.patch: sha256:39140bf82b1dfbac4eb82958b82af044a690a623fccd3a3ccf351df97eaf4aa0

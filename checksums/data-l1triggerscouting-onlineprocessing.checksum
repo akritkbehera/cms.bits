@@ -1,0 +1,5 @@
+# checksums/data-l1triggerscouting-onlineprocessing.checksum
+# Re-generate with:  bits checksums --write data-L1TriggerScouting-OnlineProcessing
+
+sources:
+  https://github.com/cms-data/L1TriggerScouting-OnlineProcessing/archive/refs/tags/V00-01-00.tar.gz: sha256:e8b9b6b7a11f032257af41df3ac04e60e9b5f50ee86264ce1322464404d9092e

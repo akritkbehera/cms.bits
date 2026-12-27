@@ -1,0 +1,5 @@
+# checksums/libzmq.checksum
+# Re-generate with:  bits checksums --write libzmq
+
+sources:
+  git+https://github.com/zeromq/libzmq.git?obj=master/5bf04ee2ff207f0eaf34298658fe354ea61e1839&export=libzmq-4.3.5-5bf04ee&output=/libzmq-4.3.5-5bf04ee.tgz: sha256tree:e4dc1adc3d68bf7774bbb095aa36143a3699c0fb9672523b21c8a8612d7a2d88

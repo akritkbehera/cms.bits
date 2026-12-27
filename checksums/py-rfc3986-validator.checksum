@@ -1,0 +1,5 @@
+# checksums/py-rfc3986-validator.checksum
+# Re-generate with:  bits checksums --write py-rfc3986-validator
+
+sources:
+  pip://rfc3986-validator/0.1.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/rfc3986-validator-0.1.1.tar.gz: sha256:3d44bde7921b3b9ec3ae4e3adca370438eccebc676456449b145d533b240d055

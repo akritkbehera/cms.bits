@@ -1,0 +1,5 @@
+# checksums/py-pycodestyle.checksum
+# Re-generate with:  bits checksums --write py-pycodestyle
+
+sources:
+  pip://pycodestyle/2.15.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/pycodestyle-2.15.0.tar.gz: sha256:318f5db083869b4c4dad922d0b11124fb27ab181b6730b93371da671e31bd50e

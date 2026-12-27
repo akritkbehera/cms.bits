@@ -1,0 +1,5 @@
+# checksums/data-physicstools-patutils.checksum
+# Re-generate with:  bits checksums --write data-PhysicsTools-PatUtils
+
+sources:
+  https://github.com/cms-data/PhysicsTools-PatUtils/archive/refs/tags/V00-05-00.tar.gz: sha256:fa75dbf58290e0e527087f2c95ced5d86b6722a171bda4bfd83e84740758f7af

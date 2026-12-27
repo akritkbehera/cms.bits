@@ -1,0 +1,5 @@
+# checksums/py-build.checksum
+# Re-generate with:  bits checksums --write py-build
+
+sources:
+  pip://build/1.6.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/build-1.6.1.tar.gz: sha256:51cc11666391ab6f092070437ac747002ff46f3e4113a3622177ee6b488bfc53

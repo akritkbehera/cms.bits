@@ -1,0 +1,5 @@
+# checksums/py-docutils.checksum
+# Re-generate with:  bits checksums --write py-docutils
+
+sources:
+  pip://docutils/0.23.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/docutils-0.23.1.tar.gz: sha256:8a83ac8810e41228b6f20e96a183abd2460a1757f78e2603e3d4b31fe7d29622

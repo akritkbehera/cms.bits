@@ -1,0 +1,5 @@
+# checksums/py-jupyter-console.checksum
+# Re-generate with:  bits checksums --write py-jupyter-console
+
+sources:
+  pip://jupyter-console/6.6.3?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/jupyter-console-6.6.3.tar.gz: sha256:566a4bf31c87adbfadf22cdf846e3069b59a71ed5da71d6ba4d8aaad14a53539

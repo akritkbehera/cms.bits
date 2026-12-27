@@ -1,0 +1,5 @@
+# checksums/celeritas.checksum
+# Re-generate with:  bits checksums --write celeritas
+
+sources:
+  git+https://github.com/celeritas-project/celeritas.git?obj=develop/9201fbaa66ec3cf396c412b0f7479ead90d734fe&export=celeritas-0.7.0&output=/celeritas-0.7.0.tgz: sha256tree:ab02898cc0a317c6399ab6f552b949a3e2023262db07a39e7900cbbe6b0236d1

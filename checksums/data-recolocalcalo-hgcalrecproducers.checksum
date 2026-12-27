@@ -1,0 +1,5 @@
+# checksums/data-recolocalcalo-hgcalrecproducers.checksum
+# Re-generate with:  bits checksums --write data-RecoLocalCalo-HGCalRecProducers
+
+sources:
+  https://github.com/cms-data/RecoLocalCalo-HGCalRecProducers/archive/refs/tags/V00-04-00.tar.gz: sha256:3711dce1917288d9974c8250d1591c564d086da23c31156b889eba5822ea8678

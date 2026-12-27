@@ -1,0 +1,5 @@
+# checksums/py-dnspython.checksum
+# Re-generate with:  bits checksums --write py-dnspython
+
+sources:
+  pip://dnspython/2.9.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/dnspython-2.9.2.tar.gz: sha256:8d4d39a513e649d634004ce4d39ade2352efcea472a0247535a5c2d18a9d7ba9

@@ -1,0 +1,5 @@
+# checksums/py-absl-py.checksum
+# Re-generate with:  bits checksums --write py-absl-py
+
+sources:
+  pip://absl-py/2.5.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/absl-py-2.5.1.tar.gz: sha256:286e71c82c1a38e75bbcf185f9b37d0305ad7786535107cb49bf4df9ff2e1f95

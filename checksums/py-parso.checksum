@@ -1,0 +1,5 @@
+# checksums/py-parso.checksum
+# Re-generate with:  bits checksums --write py-parso
+
+sources:
+  pip://parso/0.8.7?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/parso-0.8.7.tar.gz: sha256:eaaac4c9fdd5e9e8852dc778d2d7405897ec510f2a298071453e5e3a07914bb1

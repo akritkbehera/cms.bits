@@ -1,0 +1,5 @@
+# checksums/py-flake8.checksum
+# Re-generate with:  bits checksums --write py-flake8
+
+sources:
+  pip://flake8/7.5.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/flake8-7.5.0.tar.gz: sha256:0dab7566341aca0d80aa29b5812bdadf256caa6a63e6068e49ac2649918236a4

@@ -1,0 +1,5 @@
+# checksums/data-recojets-jetproducers.checksum
+# Re-generate with:  bits checksums --write data-RecoJets-JetProducers
+
+sources:
+  https://github.com/cms-data/RecoJets-JetProducers/archive/refs/tags/V05-15-00.tar.gz: sha256:a17cc1bf0f6efe5262db9db0be6b7709643ae47fc46612195e6b3b1cf6b991d5

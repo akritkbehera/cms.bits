@@ -1,0 +1,5 @@
+# checksums/topo.checksum
+# Re-generate with:  bits checksums --write TOPO
+
+sources:
+  https://github.com/cms-hls4ml/TOPO/archive/a0e40c6a4dd9aa2184aaaf5edab6b8d2fb8ebd4d.tar.gz: sha256:5012107774b5a7afda7f19343c4e4b171a0457d019f2e0bde99cdb12ba0c5719

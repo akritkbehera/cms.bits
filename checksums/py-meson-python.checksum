@@ -1,0 +1,5 @@
+# checksums/py-meson-python.checksum
+# Re-generate with:  bits checksums --write py-meson-python
+
+sources:
+  pip://meson-python/0.22.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/meson-python-0.22.1.tar.gz: sha256:52c88628b0e5671592dc2306613fb5f6f3615fd24def059b9894f143b7f9a139

@@ -1,0 +1,5 @@
+# checksums/automake.checksum
+# Re-generate with:  bits checksums --write automake
+
+sources:
+  https://mirror.ibcp.fr/pub/gnu/automake/automake-1.16.5.tar.gz: sha256:07bd24ad08a64bc17250ce09ec56e921d6343903943e99ccf63bbf0705e34605

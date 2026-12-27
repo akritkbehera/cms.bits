@@ -1,0 +1,8 @@
+# checksums/xrdcl-record.checksum
+# Re-generate with:  bits checksums --write xrdcl-record
+
+sources:
+  https://github.com/xrootd/xrdcl-record/archive/refs/tags/v5.4.2.tar.gz: sha256:fb76284491ff4e723bce4c9e9d87347e98e278e70c597167bc39a162bc876734
+
+patches:
+  xrdcl-record-xrootd-version-header.patch: sha256:5a1358d70202109c1f19e3f27f519bcd5de051264bc282616f4b5424f5723a56

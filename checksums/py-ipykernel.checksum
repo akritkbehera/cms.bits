@@ -1,0 +1,5 @@
+# checksums/py-ipykernel.checksum
+# Re-generate with:  bits checksums --write py-ipykernel
+
+sources:
+  pip://ipykernel/7.4.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/ipykernel-7.4.0.tar.gz: sha256:4330114d22b9b33575b2c7c68753fc8faabbbcfbc60b0cdff9f14dd4ce63742f

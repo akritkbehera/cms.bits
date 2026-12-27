@@ -1,0 +1,8 @@
+# checksums/catch2.checksum
+# Re-generate with:  bits checksums --write catch2
+
+sources:
+  https://github.com/catchorg/Catch2/archive/refs/tags/v3.13.0.tar.gz: sha256:650795f6501af514f806e78c554729847b98db6935e69076f36bb03ed2e985ef
+
+patches:
+  catch2-suppress-parentheses-warn.patch: sha256:536ec2a74a2eb73b03403f989703f144b8fa6e0eca08a2c40696133b97ad7e49

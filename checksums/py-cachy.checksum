@@ -1,0 +1,5 @@
+# checksums/py-cachy.checksum
+# Re-generate with:  bits checksums --write py-cachy
+
+sources:
+  pip://cachy/0.3.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/cachy-0.3.0.tar.gz: sha256:186581f4ceb42a0bbe040c407da73c14092379b1e4c0e327fdb72ae4a9b269b1

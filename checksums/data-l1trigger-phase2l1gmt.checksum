@@ -1,0 +1,5 @@
+# checksums/data-l1trigger-phase2l1gmt.checksum
+# Re-generate with:  bits checksums --write data-L1Trigger-Phase2L1GMT
+
+sources:
+  https://github.com/cms-data/L1Trigger-Phase2L1GMT/archive/refs/tags/V00-01-01.tar.gz: sha256:b5df8484a5ba92a042899306a575e712f0db9339f3d33883ad11a51d763d9639

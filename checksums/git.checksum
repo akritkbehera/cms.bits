@@ -1,0 +1,8 @@
+# checksums/git.checksum
+# Re-generate with:  bits checksums --write git
+
+sources:
+  https://github.com/git/git/archive/v2.54.0.tar.gz: sha256:7b01a23c44c9ccfca2e3ad9daf8cbdd4d4caaaa6b5181e77e16e60c6ae5f772a
+
+patches:
+  git-2.19.0-runtime.patch: sha256:3967b16e00e83b76cdfb450e81b046dd289e1d6c00fcb4bc98c7910c8c3089c9

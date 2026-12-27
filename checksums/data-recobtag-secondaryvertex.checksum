@@ -1,0 +1,5 @@
+# checksums/data-recobtag-secondaryvertex.checksum
+# Re-generate with:  bits checksums --write data-RecoBTag-SecondaryVertex
+
+sources:
+  https://github.com/cms-data/RecoBTag-SecondaryVertex/archive/refs/tags/V02-00-04.tar.gz: sha256:032e5f484ebf7adf42c935918dba0aa0b01f194e40fad7fb0688562ec9f36048

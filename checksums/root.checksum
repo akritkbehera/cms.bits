@@ -1,0 +1,5 @@
+# checksums/root.checksum
+# Re-generate with:  bits checksums --write ROOT
+
+sources:
+  https://github.com/cms-sw/root/archive/b57bf28bc268c1bb5b147b9f3627833157a7a4ca.tar.gz: sha256:3350000b9adcb882171ab163d31d0d1212c1960983725ee403dc39cf8f6d1861

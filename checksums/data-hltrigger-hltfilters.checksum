@@ -1,0 +1,5 @@
+# checksums/data-hltrigger-hltfilters.checksum
+# Re-generate with:  bits checksums --write data-HLTrigger-HLTfilters
+
+sources:
+  https://github.com/cms-data/HLTrigger-HLTfilters/archive/refs/tags/V00-02-00.tar.gz: sha256:9aa9a2d9ac8e52d2e51ebc044c9950cb1642e3446267c0421a94655425def976

@@ -1,0 +1,5 @@
+# checksums/py-argparse.checksum
+# Re-generate with:  bits checksums --write py-argparse
+
+sources:
+  pip://argparse/1.4.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/argparse-1.4.0.tar.gz: sha256:62b089a55be1d8949cd2bc7e0df0bddb9e028faefc8c32038cc84862aefdd6e4

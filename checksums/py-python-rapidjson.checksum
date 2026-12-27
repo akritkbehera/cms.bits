@@ -1,0 +1,5 @@
+# checksums/py-python-rapidjson.checksum
+# Re-generate with:  bits checksums --write py-python-rapidjson
+
+sources:
+  pip://python-rapidjson/1.26?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/python-rapidjson-1.26.tar.gz: sha256:db95af0b5ed5f89d4f91480477a0ea8c7646283e489dd9046e28503e85e08f98

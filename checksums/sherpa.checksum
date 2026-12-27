@@ -1,0 +1,10 @@
+# checksums/sherpa.checksum
+# Re-generate with:  bits checksums --write sherpa
+
+sources:
+  git+https://gitlab.com/sherpa-team/sherpa.git?obj=master/v2.2.16&export=sherpa-2.2.16&output=/sherpa-2.2.16.tgz: sha256tree:8a2e76a3a675de3187948b646484c10c4b5a5bfe1657a1de6ce820f88a44187e
+
+patches:
+  sherpa-2.2.16-hepmcshort.patch: sha256:e4d9b0efebb97ba551a2fd8e91f75758c50c87701670c7ac85d677b16bffee7f
+  sherpa-disable-manual.patch: sha256:71c1471342271fdbfd9282a743ad3de6ec63c2e273851ea7d6b884320e96de6d
+  sherpa-setenv.patch: sha256:5a547b33182e97b8cc926643b84a7b907558644197d9c105a16482f0775af579

@@ -1,0 +1,5 @@
+# checksums/py-packageurl-python.checksum
+# Re-generate with:  bits checksums --write py-packageurl-python
+
+sources:
+  pip://packageurl-python/0.17.6?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/packageurl-python-0.17.6.tar.gz: sha256:1252ce3a102372ca6f86eb968e16f9014c4ba511c5c37d95a7f023e2ca6e5c25

@@ -1,0 +1,5 @@
+# checksums/py-six.checksum
+# Re-generate with:  bits checksums --write py-six
+
+sources:
+  pip://six/1.17.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/six-1.17.0.tar.gz: sha256:ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81

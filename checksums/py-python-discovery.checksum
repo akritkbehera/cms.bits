@@ -1,0 +1,5 @@
+# checksums/py-python-discovery.checksum
+# Re-generate with:  bits checksums --write py-python-discovery
+
+sources:
+  pip://python-discovery/1.9.10?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/python-discovery-1.9.10.tar.gz: sha256:048422aae4cada8777488c9925f653e6831130016fa0809d6e07fa2c87df5dd1

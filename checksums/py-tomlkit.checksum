@@ -1,0 +1,5 @@
+# checksums/py-tomlkit.checksum
+# Re-generate with:  bits checksums --write py-tomlkit
+
+sources:
+  pip://tomlkit/0.15.3?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/tomlkit-0.15.3.tar.gz: sha256:b3c3020ec1a4bd469d12e31fb4da938e7f6ba758cdbec3fd9047db63120eaf81

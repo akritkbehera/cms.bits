@@ -1,0 +1,5 @@
+# checksums/psimd.checksum
+# Re-generate with:  bits checksums --write psimd
+
+sources:
+  https://github.com/Maratyszcza/psimd/archive/072586a71b55b7f8c584153d223e95687148a900.tar.gz: sha256:f6c4dab91ae9a03b3019e7cab0572743afd0e1b6e75b97fcca50259c737c924e

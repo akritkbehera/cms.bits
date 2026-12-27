@@ -1,0 +1,5 @@
+# checksums/py-pbs-installer.checksum
+# Re-generate with:  bits checksums --write py-pbs-installer
+
+sources:
+  pip://pbs-installer/2026.12.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/pbs-installer-2026.12.1.tar.gz: sha256:501faf7a4bfc7bdbe535fa8090e355eca8bc884cd457021b863645c62fa2dbd4

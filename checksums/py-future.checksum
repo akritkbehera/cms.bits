@@ -1,0 +1,5 @@
+# checksums/py-future.checksum
+# Re-generate with:  bits checksums --write py-future
+
+sources:
+  pip://future/1.0.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/future-1.0.0.tar.gz: sha256:bd2968309307861edae1458a4f8a4f3598c03be43b97521076aebf5d94c07b05

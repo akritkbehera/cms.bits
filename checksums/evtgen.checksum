@@ -1,0 +1,8 @@
+# checksums/evtgen.checksum
+# Re-generate with:  bits checksums --write evtgen
+
+sources:
+  git+https://github.com/cms-externals/evtgen.git?obj=cms/2.0.0/bcb7af4d35bf66a01c08fa4f8fffb623b7e24c59&export=evtgen-2.0.0&output=/evtgen-2.0.0-bcb7af4d35bf66a01c08fa4f8fffb623b7e24c59.tgz: sha256tree:0c44db2b16c64f8ef5e54e7bac94b0f697a4c3a8bacfd403f158c1caf3ca2534
+
+patches:
+  evtgen-2.0.0.patch: sha256:4acfcd82758f3dc7ece3487f50b126d0a25ea65e665d2280584bce245c223aff

@@ -1,0 +1,5 @@
+# checksums/py-cachetools.checksum
+# Re-generate with:  bits checksums --write py-cachetools
+
+sources:
+  pip://cachetools/8.0.5?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/cachetools-8.0.5.tar.gz: sha256:cc2dbc2ee6c37e275b479eb2d3600582ac084a2018c19d2365be32f039264300

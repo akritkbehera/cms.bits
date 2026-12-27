@@ -1,0 +1,7 @@
+# checksums/aotriton-images.checksum
+# Re-generate with:  bits checksums --write aotriton-images
+
+sources:
+  https://github.com/ROCm/aotriton/releases/download/0.13b/aotriton-0.13b-images-amd-gfx110x.tar.gz: sha256:efe773e7a2c8adc995d90ecd0daca2db801285445ee10432df2b29c67d5b11d2
+  https://github.com/ROCm/aotriton/releases/download/0.13b/aotriton-0.13b-images-amd-gfx90a.tar.gz: sha256:a3d1a6868ce290ba8118618207093e785252eff4e18a64f495752cb5a03ffed6
+  https://github.com/ROCm/aotriton/releases/download/0.13b/aotriton-0.13b-images-amd-gfx942.tar.gz: sha256:ccdbc7e3d96839be4895ee004f21531cc55d590c9018937b9e314bba363b3927

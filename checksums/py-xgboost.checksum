@@ -1,0 +1,5 @@
+# checksums/py-xgboost.checksum
+# Re-generate with:  bits checksums --write py-xgboost
+
+sources:
+  pip://xgboost/1.7.5?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/xgboost-1.7.5.tar.gz: sha256:63474265a0194f27889c6fb54e5939ad21bcd5fcfaca7b6a89e143be42ed7ad1

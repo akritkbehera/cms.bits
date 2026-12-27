@@ -1,0 +1,5 @@
+# checksums/py-lizard.checksum
+# Re-generate with:  bits checksums --write py-lizard
+
+sources:
+  pip://lizard/1.26.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/lizard-1.26.1.tar.gz: sha256:9a4d7372faa12dbe725cfb6dcadf9bed4916f9176a154b285917713012ac35c3

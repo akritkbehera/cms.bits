@@ -1,0 +1,5 @@
+# checksums/py-gast.checksum
+# Re-generate with:  bits checksums --write py-gast
+
+sources:
+  pip://gast/0.7.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/gast-0.7.0.tar.gz: sha256:0bb14cd1b806722e91ddbab6fb86bba148c22b40e7ff11e248974e04c8adfdae

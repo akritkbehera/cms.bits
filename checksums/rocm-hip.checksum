@@ -1,0 +1,5 @@
+# checksums/rocm-hip.checksum
+# Re-generate with:  bits checksums --write rocm-hip
+
+patches:
+  rocm-systems-issue10529.patch: sha256:8a04b03f76c780b7d1cb649bc88519d60a52445835ead1bc4a390b8c44d73280

@@ -1,0 +1,5 @@
+# checksums/data-recomuon-trackerseedgenerator.checksum
+# Re-generate with:  bits checksums --write data-RecoMuon-TrackerSeedGenerator
+
+sources:
+  https://github.com/cms-data/RecoMuon-TrackerSeedGenerator/archive/refs/tags/V00-07-00.tar.gz: sha256:319a5ff3f6ab8c2c68d6413e20f3d3cf15142496fba8c311bea997fa6ca8ed36

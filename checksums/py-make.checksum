@@ -1,0 +1,5 @@
+# checksums/py-make.checksum
+# Re-generate with:  bits checksums --write py-make
+
+sources:
+  https://github.com/fholmer/make/archive/refs/tags/0.1.6.post2.tar.gz: sha256:a3f34f8c34aee6c93b2deb9ef187653607d15db1f9eaf8d41b78a07de4172a1e

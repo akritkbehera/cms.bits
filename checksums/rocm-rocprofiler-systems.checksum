@@ -1,0 +1,6 @@
+# checksums/rocm-rocprofiler-systems.checksum
+# Re-generate with:  bits checksums --write rocm-rocprofiler-systems
+
+patches:
+  rocprofiler-systems-dyninst-tbb-boost-conflict.patch: sha256:af04ab5910561aa17bdbd08715f7dc676aa5a0594ecdcbfcd9660b24f29040c1
+  rocprofiler-systems-elfutils.patch: sha256:01799f66e02839afe02db2b5753ee3536ba314d444523d241554b993e671542c

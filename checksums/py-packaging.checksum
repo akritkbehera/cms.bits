@@ -1,0 +1,5 @@
+# checksums/py-packaging.checksum
+# Re-generate with:  bits checksums --write py-packaging
+
+sources:
+  pip://packaging/26.4?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/packaging-26.4.tar.gz: sha256:c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a

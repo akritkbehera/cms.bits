@@ -1,0 +1,5 @@
+# checksums/py-portpicker.checksum
+# Re-generate with:  bits checksums --write py-portpicker
+
+sources:
+  pip://portpicker/1.6.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/portpicker-1.6.0.tar.gz: sha256:bd507fd6f96f65ee02781f2e674e9dc6c99bbfa6e3c39992e3916204c9d431fa

@@ -1,0 +1,5 @@
+# checksums/alpaka.checksum
+# Re-generate with:  bits checksums --write alpaka
+
+sources:
+  https://github.com/alpaka-group/alpaka/archive/e705ec991d8b0f4c2e57e984a0970c7b15fd0a49.tar.gz: sha256:7c7ef55fe3849c560aadc81f05f4f1a2fd1655ebc9d1c07e60a038d9b6638a8c

@@ -1,0 +1,5 @@
+# checksums/data-recomtd-timingidtools.checksum
+# Re-generate with:  bits checksums --write data-RecoMTD-TimingIDTools
+
+sources:
+  https://github.com/cms-data/RecoMTD-TimingIDTools/archive/refs/tags/V00-02-00.tar.gz: sha256:8c19808d470f261caba766fe0861a922d13122cd10152abcf8b9a12874b71598

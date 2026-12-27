@@ -1,0 +1,5 @@
+# checksums/data-recohgcal-ticl.checksum
+# Re-generate with:  bits checksums --write data-RecoHGCal-TICL
+
+sources:
+  https://github.com/cms-data/RecoHGCal-TICL/archive/refs/tags/V00-10-00.tar.gz: sha256:0a3741aca9a2c72f36c4945b2b8b6ae9579f9339b3196f6d9035f523b36b19cf

@@ -1,0 +1,5 @@
+# checksums/giflib.checksum
+# Re-generate with:  bits checksums --write giflib
+
+sources:
+  https://sourceforge.net/projects/giflib/files/giflib-5.2.1.tar.gz: sha256:31da5562f44c5f15d63340a09a4fd62b48c45620cd302f77a6d9acf0077879bd

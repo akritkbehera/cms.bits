@@ -1,0 +1,5 @@
+# checksums/data-l1trigger-phase2l1particleflow.checksum
+# Re-generate with:  bits checksums --write data-L1Trigger-Phase2L1ParticleFlow
+
+sources:
+  https://github.com/cms-data/L1Trigger-Phase2L1ParticleFlow/archive/refs/tags/V00-10-01.tar.gz: sha256:f36b9cf425590d8347919acb6ca56a07ffbbb0e62e305688cde82fa9856b2780

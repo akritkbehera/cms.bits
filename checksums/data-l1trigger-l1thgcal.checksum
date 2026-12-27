@@ -1,0 +1,5 @@
+# checksums/data-l1trigger-l1thgcal.checksum
+# Re-generate with:  bits checksums --write data-L1Trigger-L1THGCal
+
+sources:
+  https://github.com/cms-data/L1Trigger-L1THGCal/archive/refs/tags/V01-08-00.tar.gz: sha256:0d1355e76b7a5538ed3d90b7c85a74ab4841fc89faceea34005d4fe28f67aa38

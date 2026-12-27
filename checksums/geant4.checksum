@@ -1,0 +1,5 @@
+# checksums/geant4.checksum
+# Re-generate with:  bits checksums --write geant4
+
+sources:
+  git+https://github.com/cms-externals/geant4.git?obj=cms/v11.4.3/2ee379e6843e55b9c6bbb835d2a2b03cc998fef0&export=geant4.11.4.3&output=/geant4.11.4.3-2ee379e6843e55b9c6bbb835d2a2b03cc998fef0.tgz: sha256tree:01b8babb5beaaaf204e4ae1c6167a1c6093ec8f06529ad459bd2094f1d716b74

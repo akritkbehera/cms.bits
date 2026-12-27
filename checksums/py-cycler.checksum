@@ -1,0 +1,5 @@
+# checksums/py-cycler.checksum
+# Re-generate with:  bits checksums --write py-cycler
+
+sources:
+  pip://cycler/0.12.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/cycler-0.12.1.tar.gz: sha256:88bb128f02ba341da8ef447245a9e138fae777f6a23943da4540077d3601eb1c

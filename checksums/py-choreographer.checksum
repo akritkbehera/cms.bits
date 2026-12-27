@@ -1,0 +1,5 @@
+# checksums/py-choreographer.checksum
+# Re-generate with:  bits checksums --write py-choreographer
+
+sources:
+  pip://choreographer/1.4.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/choreographer-1.4.0.tar.gz: sha256:97ed6d2b44b71271b6cd9fc87816d23bef4fd5eca9855dc24dfa0033ebf08c77

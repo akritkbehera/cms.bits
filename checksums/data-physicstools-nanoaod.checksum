@@ -1,0 +1,5 @@
+# checksums/data-physicstools-nanoaod.checksum
+# Re-generate with:  bits checksums --write data-PhysicsTools-NanoAOD
+
+sources:
+  https://github.com/cms-data/PhysicsTools-NanoAOD/archive/refs/tags/V01-07-01.tar.gz: sha256:a87cc43bb0b185a64155e5a1c37f32b22e321a9a7efaba4a9f451ab3767df8cf

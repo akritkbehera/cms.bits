@@ -1,0 +1,8 @@
+# checksums/libuuid.checksum
+# Re-generate with:  bits checksums --write libuuid
+
+sources:
+  http://www.kernel.org/pub/linux/utils/util-linux/v2.40/util-linux-2.40.tar.gz: sha256:2a51d08cb71fd8e491e0cf633032c928f9a2848417f8441cb8cf7ef9971de916
+
+patches:
+  libuuid-2.40-disable-get_uuid_via_daemon.patch: sha256:4cb4d27662b0aa665925a86af32df887d8736e93dfa3fa6694beef86e3df4de0

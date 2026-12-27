@@ -1,0 +1,5 @@
+# checksums/py-plotext.checksum
+# Re-generate with:  bits checksums --write py-plotext
+
+sources:
+  pip://plotext/6.1.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/plotext-6.1.0.tar.gz: sha256:6b729ce6376c5c1c2152fe85e0449dcc54879d0923b3c6c8d1670108245c6f84

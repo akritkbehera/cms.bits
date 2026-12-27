@@ -1,0 +1,5 @@
+# checksums/data-dataformats-patcandidates.checksum
+# Re-generate with:  bits checksums --write data-DataFormats-PatCandidates
+
+sources:
+  https://github.com/cms-data/DataFormats-PatCandidates/archive/refs/tags/V01-01-00.tar.gz: sha256:f21e3d13ccc1f0abdf2a588dbf8f9623956df9a2d46578fc8c36bb1c5e1da25c

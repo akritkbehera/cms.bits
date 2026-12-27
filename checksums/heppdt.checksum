@@ -1,0 +1,5 @@
+# checksums/heppdt.checksum
+# Re-generate with:  bits checksums --write heppdt
+
+sources:
+  git+https://github.com/cms-externals/heppdt.git?obj=cms/3.04.01/2b499cfb4302d48d1fd91911fddec88e94219a44&export=heppdt-3.04.01&output=/heppdt-3.04.01-2b499cfb4302d48d1fd91911fddec88e94219a44.tgz: sha256tree:0be5c37804699c99ba0011844ed47416ebe73984c81c8ec6d39f0645dcdecb3d

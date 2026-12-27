@@ -1,0 +1,5 @@
+# checksums/py-tornado.checksum
+# Re-generate with:  bits checksums --write py-tornado
+
+sources:
+  pip://tornado/6.6.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/tornado-6.6.2.tar.gz: sha256:1e33a35c0c4add27f741305ba03a8730db5d15d2198c7bb85101843822bd1595

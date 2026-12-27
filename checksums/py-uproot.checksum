@@ -1,0 +1,5 @@
+# checksums/py-uproot.checksum
+# Re-generate with:  bits checksums --write py-uproot
+
+sources:
+  pip://uproot/5.7.8?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/uproot-5.7.8.tar.gz: sha256:773572233b7bc58b62e90678d28fc4a42ddca4675146afec0c7a182e0107d168

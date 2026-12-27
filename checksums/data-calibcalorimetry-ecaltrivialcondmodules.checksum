@@ -1,0 +1,5 @@
+# checksums/data-calibcalorimetry-ecaltrivialcondmodules.checksum
+# Re-generate with:  bits checksums --write data-CalibCalorimetry-EcalTrivialCondModules
+
+sources:
+  https://github.com/cms-data/CalibCalorimetry-EcalTrivialCondModules/archive/refs/tags/V00-03-00.tar.gz: sha256:c576f059ef221111132329a9c7bc2fe23e5f28447f3aeab9d2f5182ee01b343a

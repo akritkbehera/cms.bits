@@ -1,0 +1,5 @@
+# checksums/data-l1trigger-l1calotrigger.checksum
+# Re-generate with:  bits checksums --write data-L1Trigger-L1CaloTrigger
+
+sources:
+  https://github.com/cms-data/L1Trigger-L1CaloTrigger/archive/refs/tags/V00-01-00.tar.gz: sha256:e4ff3dcf5303c5efb95f128e2687c157a1684cf18e8f1f6ab1214852ac5ac87a

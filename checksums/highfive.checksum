@@ -1,0 +1,8 @@
+# checksums/highfive.checksum
+# Re-generate with:  bits checksums --write highfive
+
+sources:
+  https://github.com/BlueBrain/HighFive/archive/ede97c8d51905c1640038561d12d41da173012ac.tar.gz: sha256:c40320edb8f42ade36e0ae36ad161466a5dcb733c75762f496ad97fd0f819233
+
+patches:
+  highfive-boost190.patch: sha256:2666c2c9c30231e7991a117c8d4e8d83530edb62b9330379c4b49d3eaa766bed

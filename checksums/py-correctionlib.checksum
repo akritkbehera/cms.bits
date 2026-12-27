@@ -1,0 +1,5 @@
+# checksums/py-correctionlib.checksum
+# Re-generate with:  bits checksums --write py-correctionlib
+
+sources:
+  pip://correctionlib/2.9.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/correctionlib-2.9.0.tar.gz: sha256:9c7479a7eaa4ba9061b18557b7284c0826939a40daadc8b23638778bf46e6d73

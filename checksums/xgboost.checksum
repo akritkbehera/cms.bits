@@ -1,0 +1,8 @@
+# checksums/xgboost.checksum
+# Re-generate with:  bits checksums --write xgboost
+
+sources:
+  git+https://github.com/dmlc/xgboost.git?obj=master/v1.7.5&export=xgboost-1.7.5&submodules=1&output=/xgboost-1.7.5.tgz: sha256tree:cba12da0dfeb23e209ff50135fc55b18b683740abebbba5c1ef5d980f9e3cad1
+
+patches:
+  xgboost-arm-and-ppc.patch: sha256:4dc7b2880632080d4e62753490d6ab87f74933e6f8a4aa8ffa6a85d05768f3cf

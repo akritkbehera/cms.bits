@@ -1,0 +1,9 @@
+# checksums/openzl.checksum
+# Re-generate with:  bits checksums --write openzl
+
+sources:
+  https://github.com/meta/openzl/archive/refs/tags/v0.3.0.tar.gz: sha256:6e105e5c49187ebf63e0bf62fb3ecb22b628248c0bf55bd40ace434721f394f5
+
+patches:
+  openzl-cli-python.patch: sha256:4a9eb3c0de85722e595a251a7569087ea6b2e062662ddded7507f1f3e74ad5bf
+  openzl-external-deps.patch: sha256:5748cdc648d8b00b9536a3975485c1fa12f57c47d6b41be2cf1cbfd835edab75

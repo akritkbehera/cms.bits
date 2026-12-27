@@ -1,0 +1,5 @@
+# checksums/numactl.checksum
+# Re-generate with:  bits checksums --write numactl
+
+sources:
+  https://github.com/numactl/numactl/archive/v2.0.19.tar.gz: sha256:8b84ffdebfa0d730fb2fc71bb7ec96bb2d38bf76fb67246fde416a68e04125e4

@@ -1,0 +1,5 @@
+# checksums/data-calibtracker-sipixelesproducers.checksum
+# Re-generate with:  bits checksums --write data-CalibTracker-SiPixelESProducers
+
+sources:
+  https://github.com/cms-data/CalibTracker-SiPixelESProducers/archive/refs/tags/V02-04-00.tar.gz: sha256:eb057893b288184c8427da4ff02b73c9912edd70377a3052b9d84f2507dad808

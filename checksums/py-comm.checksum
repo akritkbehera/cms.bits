@@ -1,0 +1,5 @@
+# checksums/py-comm.checksum
+# Re-generate with:  bits checksums --write py-comm
+
+sources:
+  pip://comm/0.2.3?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/comm-0.2.3.tar.gz: sha256:2dc8048c10962d55d7ad693be1e7045d891b7ce8d999c97963a5e3e99c055971

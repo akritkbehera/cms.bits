@@ -1,0 +1,5 @@
+# checksums/coral-tools.checksum
+# Re-generate with:  bits checksums --write coral-tools
+
+sources:
+  https://github.com/akritkbehera/scram-tools.file/archive/6266dfe2f8a88ff5f1f836dac167a8ab16d20659.tar.gz: sha256:2b173da0f984df9ceda83c4f9b526d0b4390c84216490bdfa1e1a11ff0ba1844

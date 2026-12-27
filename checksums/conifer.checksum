@@ -1,0 +1,5 @@
+# checksums/conifer.checksum
+# Re-generate with:  bits checksums --write conifer
+
+sources:
+  https://github.com/thesps/conifer/archive/v1.7.tar.gz: sha256:395d4c4f1267d14bf8deead8cc0d10caf5a523e75e34ee8053c8b208ca67a927

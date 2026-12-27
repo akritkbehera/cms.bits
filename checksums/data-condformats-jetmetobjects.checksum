@@ -1,0 +1,5 @@
+# checksums/data-condformats-jetmetobjects.checksum
+# Re-generate with:  bits checksums --write data-CondFormats-JetMETObjects
+
+sources:
+  https://github.com/cms-data/CondFormats-JetMETObjects/archive/refs/tags/V01-00-03.tar.gz: sha256:ca3bd4a8450b5bd851ddbf0f75f5e6f8603dd939e97e3b6940e34de8ffd1d694

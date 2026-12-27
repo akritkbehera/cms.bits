@@ -1,0 +1,5 @@
+# checksums/py-tensorflow.checksum
+# Re-generate with:  bits checksums --write py-tensorflow
+
+sources:
+  https://raw.githubusercontent.com/cms-sw/cmsdist/refs/heads/IB/CMSSW_16_0_X/master/none.file: sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855

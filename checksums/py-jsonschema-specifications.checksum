@@ -1,0 +1,5 @@
+# checksums/py-jsonschema-specifications.checksum
+# Re-generate with:  bits checksums --write py-jsonschema-specifications
+
+sources:
+  pip://jsonschema-specifications/2025.9.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/jsonschema-specifications-2025.9.1.tar.gz: sha256:b540987f239e745613c7a9176f3edb72b832a4ac465cf02712288397832b5e8d

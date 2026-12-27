@@ -1,0 +1,5 @@
+# checksums/data-recotracker-displacedregionaltracking.checksum
+# Re-generate with:  bits checksums --write data-RecoTracker-DisplacedRegionalTracking
+
+sources:
+  https://github.com/cms-data/RecoTracker-DisplacedRegionalTracking/archive/refs/tags/V00-01-00.tar.gz: sha256:64d4f58670a5c39ada28819f5888b7a7724bcfbd66e6160cd5e4671e738aff7a

@@ -1,0 +1,5 @@
+# checksums/data-recopps-local.checksum
+# Re-generate with:  bits checksums --write data-RecoPPS-Local
+
+sources:
+  https://github.com/cms-data/RecoPPS-Local/archive/refs/tags/V00-02-00.tar.gz: sha256:ef173d59d1f48344a520553e8734c82b38370228b93a5025a8c2777874103bc2

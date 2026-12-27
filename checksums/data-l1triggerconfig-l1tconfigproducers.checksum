@@ -1,0 +1,5 @@
+# checksums/data-l1triggerconfig-l1tconfigproducers.checksum
+# Re-generate with:  bits checksums --write data-L1TriggerConfig-L1TConfigProducers
+
+sources:
+  https://github.com/cms-data/L1TriggerConfig-L1TConfigProducers/archive/refs/tags/V00-02-00.tar.gz: sha256:fea736712af1a97fd72e68a73684fdf80b628e12c695c5a2bf992cdf4c1785ec

@@ -1,0 +1,5 @@
+# checksums/data-l1trigger-l1tcalorimeter.checksum
+# Re-generate with:  bits checksums --write data-L1Trigger-L1TCalorimeter
+
+sources:
+  https://github.com/cms-data/L1Trigger-L1TCalorimeter/archive/refs/tags/V01-06-00.tar.gz: sha256:1d0b18f67666fde5e0c0cc52251cc125f594b09623e2b826ebeee62e49d4f437

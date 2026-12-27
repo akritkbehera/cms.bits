@@ -1,0 +1,5 @@
+# checksums/data-recotracker-pixelseeding.checksum
+# Re-generate with:  bits checksums --write data-RecoTracker-PixelSeeding
+
+sources:
+  https://github.com/cms-data/RecoTracker-PixelSeeding/archive/refs/tags/V00-00-01.tar.gz: sha256:783548a0295f44068aa8e0dbba70abb5187a7c887718f139f0a5e3255bee8d17

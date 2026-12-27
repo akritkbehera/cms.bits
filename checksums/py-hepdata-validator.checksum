@@ -1,0 +1,5 @@
+# checksums/py-hepdata-validator.checksum
+# Re-generate with:  bits checksums --write py-hepdata-validator
+
+sources:
+  pip://hepdata-validator/0.3.6?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/hepdata-validator-0.3.6.tar.gz: sha256:e57b97f83509c81d579ccbbd4cdd515043ba32aa1d8543bf31a36a19dcf08fbb

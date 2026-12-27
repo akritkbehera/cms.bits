@@ -1,0 +1,5 @@
+# checksums/cudnn.checksum
+# Re-generate with:  bits checksums --write cudnn
+
+sources:
+  https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-x86_64/cudnn-linux-x86_64-9.28.1.4_cuda13-archive.tar.xz: sha256:324d85cd0f3415c28cf5b193584ea5a2903feb92ac77fb8995017fd3ecbb4283

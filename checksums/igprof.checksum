@@ -1,0 +1,5 @@
+# checksums/igprof.checksum
+# Re-generate with:  bits checksums --write igprof
+
+sources:
+  git://github.com/cms-externals/igprof.git?obj=cms/master/c6882f4/ce881b613a7de0be88eb322fade7ba10318a6fbd&export=igprof-ce881b613a7de0be88eb322fade7ba10318a6fbd&output=/igprof-ce881b613a7de0be88eb322fade7ba10318a6fbd.tgz: sha256tree:188202fb6035e6458dc3e17e2f64acc062373e819c07195abedb2fad80669508

@@ -1,0 +1,5 @@
+# checksums/py-siphash24.checksum
+# Re-generate with:  bits checksums --write py-siphash24
+
+sources:
+  pip://siphash24/1.9?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/siphash24-1.9.tar.gz: sha256:0aae53d2074cdddd51d36fac05efb70aa0724654f871c3b1420ca46167b143af

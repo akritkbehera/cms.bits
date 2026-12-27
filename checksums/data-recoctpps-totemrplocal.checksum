@@ -1,0 +1,5 @@
+# checksums/data-recoctpps-totemrplocal.checksum
+# Re-generate with:  bits checksums --write data-RecoCTPPS-TotemRPLocal
+
+sources:
+  https://github.com/cms-data/RecoCTPPS-TotemRPLocal/archive/refs/tags/V00-02-00.tar.gz: sha256:e70611d628f0fe0bb4340a3076f16f36f0f9bfcbd2a8d39f1b97caa709ae9e95

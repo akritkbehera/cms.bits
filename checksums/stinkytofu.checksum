@@ -1,0 +1,5 @@
+# checksums/stinkytofu.checksum
+# Re-generate with:  bits checksums --write stinkytofu
+
+patches:
+  rocm-stinkytofu-gcc14.patch: sha256:c31a21d689518be79743391b9971435ff23fcfa60853f744c300dba48cd06cb4

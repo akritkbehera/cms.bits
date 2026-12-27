@@ -1,0 +1,5 @@
+# checksums/clue.checksum
+# Re-generate with:  bits checksums --write clue
+
+sources:
+  https://gitlab.cern.ch/kalos/clue/-/archive/V_1_1_3/clue-V_1_1_3.tar.gz: sha256:24c4e8133b7720efc3ad1b0acdc6f33d7e458c26483c4a86f17ba6ee613a0c23

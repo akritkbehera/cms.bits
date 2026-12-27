@@ -1,0 +1,5 @@
+# checksums/py-docopt.checksum
+# Re-generate with:  bits checksums --write py-docopt
+
+sources:
+  pip://docopt/0.6.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/docopt-0.6.2.tar.gz: sha256:49b3a825280bd66b3aa83585ef59c4a8c82f2c8a522dbe754a8bc8d08c85c491

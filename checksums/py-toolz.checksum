@@ -1,0 +1,5 @@
+# checksums/py-toolz.checksum
+# Re-generate with:  bits checksums --write py-toolz
+
+sources:
+  pip://toolz/1.2.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/toolz-1.2.0.tar.gz: sha256:9667a038e9d6ecba37995e26cb2f59ec6420b6ad8dd9677de59db9b956b08490

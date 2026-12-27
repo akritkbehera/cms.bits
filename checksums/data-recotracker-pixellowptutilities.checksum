@@ -1,0 +1,5 @@
+# checksums/data-recotracker-pixellowptutilities.checksum
+# Re-generate with:  bits checksums --write data-RecoTracker-PixelLowPtUtilities
+
+sources:
+  https://github.com/cms-data/RecoTracker-PixelLowPtUtilities/archive/refs/tags/V00-01-00.tar.gz: sha256:3b43f795b634e3bd691a62899359050707be425009f61f4d8be9cbbbc267800c

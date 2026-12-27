@@ -1,0 +1,11 @@
+# checksums/thepeg.checksum
+# Re-generate with:  bits checksums --write thepeg
+
+sources:
+  https://s3.cern.ch/bitsrep/SOURCES/cache/82/82a9f185da858d323cc34e07f01ec3af/ThePEG-2.2.2.tar.bz2: sha256:97bf55d4391b0a070a3303d3845f8160afec403f1573dfb0e857709ad6262e3e
+
+patches:
+  LHEEventNum.patch: sha256:cbe1a92112edd5908eccf09a9db5c24f91cee5d7904251293be8c06300f44b0b
+  thepeg-Particle-parents.patch: sha256:ac89ceaa6ac0275a8de625e89e058fd5c4eefe7597dd97342bfdd8041bbf3371
+  thepeg-cpp23.patch: sha256:450255c41f1ef5d1a5fff7b9ae684ee405ba7f27784da3923a6bc42a69b114ea
+  thepeg-deprecated-warn.patch: sha256:a1861b966a7d8f29112bc743160b547432a4e9df6bd8e4db8b076aee297f538b

@@ -1,0 +1,5 @@
+# checksums/py-types-python-dateutil.checksum
+# Re-generate with:  bits checksums --write py-types-python-dateutil
+
+sources:
+  pip://types-python-dateutil/2.9.0.20261122?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/types-python-dateutil-2.9.0.20261122.tar.gz: sha256:1db0012e9e63028891e36fd8a9f685dc4e8cf89353fbefcf6b1eb55538e9f7ed

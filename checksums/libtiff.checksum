@@ -1,0 +1,5 @@
+# checksums/libtiff.checksum
+# Re-generate with:  bits checksums --write libtiff
+
+sources:
+  https://github.com/libsdl-org/libtiff/archive/refs/tags/v4.6.0.tar.gz: sha256:c760de148e0b2ceec115dd5afa660e91617aac4a94da997aa8a8fc2a58f1d378

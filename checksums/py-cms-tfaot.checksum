@@ -1,0 +1,5 @@
+# checksums/py-cms-tfaot.checksum
+# Re-generate with:  bits checksums --write py-cms-tfaot
+
+sources:
+  git+https://github.com/cms-externals/cms-tfaot.git?obj=tf-2.21.0-aot-metadata-objects/848ab9750a528b23f1fdc026e408e5d90cbc0574&export=cms-tfaot-1.0.1&output=/cms-tfaot-1.0.1-848ab9750a528b23f1fdc026e408e5d90cbc0574.tgz: sha256tree:387a2a9ce030f4a5c2dfdf58b6c2aaff0af8e5691d1c16e808a310e6bf5e3c2b

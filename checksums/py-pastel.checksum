@@ -1,0 +1,5 @@
+# checksums/py-pastel.checksum
+# Re-generate with:  bits checksums --write py-pastel
+
+sources:
+  pip://pastel/0.2.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/pastel-0.2.1.tar.gz: sha256:e6581ac04e973cac858828c6202c1e1e81fee1dc7de7683f3e1ffe0bfd8a573d

@@ -1,0 +1,8 @@
+# checksums/vecgeom.checksum
+# Re-generate with:  bits checksums --write vecgeom
+
+sources:
+  git+https://gitlab.cern.ch/vecgeom/vecgeom.git?obj=master/v2.2.1&export=vecgeom-2.2.1&output=/vecgeom-2.2.1.tgz: sha256tree:17cf7b58d0fb414ce6ad8ccdd7eb1785cb951bfab30bdb636e17b879864e375a
+
+patches:
+  vecgeom-fix-vector.patch: sha256:c0043d954ab105a568752d453d57e7760d6bd84db9ae08ccb106018933779975

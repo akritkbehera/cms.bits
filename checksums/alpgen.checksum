@@ -1,0 +1,9 @@
+# checksums/alpgen.checksum
+# Re-generate with:  bits checksums --write alpgen
+
+sources:
+  https://alpgen.web.cern.ch/V2.1/v214.tgz: sha256:2f43f7f526793fe5f81a3a3e1adeffe21b653a7f5851efc599ed69ea13985c5e
+
+patches:
+  alpgen-214-Darwin-x86_84-gfortran.patch: sha256:c3acc8bea540b0acce9adf5579837227807a4bda1beb1b232d4c148dbf032cbd
+  alpgen-214.patch: sha256:283fa31d6f03492a1d648cc71c99ced424185145700957a05b7eb2693f717acf

@@ -1,0 +1,5 @@
+# checksums/py-histogrammar.checksum
+# Re-generate with:  bits checksums --write py-histogrammar
+
+sources:
+  pip://histogrammar/1.1.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/histogrammar-1.1.2.tar.gz: sha256:ffea5e62dc793a75188a2b5850bdeb963c305dd24d7a880669608bd4a15bf0ac

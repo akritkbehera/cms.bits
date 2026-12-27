@@ -1,0 +1,5 @@
+# checksums/cicada.checksum
+# Re-generate with:  bits checksums --write CICADA
+
+sources:
+  https://github.com/cms-hls4ml/CICADA/archive/refs/tags/1.4.0.tar.gz: sha256:bfbc22a7b8d68dda0cf8677bd75e6136e9ba845a4a1f33ef9a555383a4abe8ff

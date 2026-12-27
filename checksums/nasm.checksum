@@ -1,0 +1,5 @@
+# checksums/nasm.checksum
+# Re-generate with:  bits checksums --write nasm
+
+sources:
+  https://www.nasm.us/pub/nasm/releasebuilds/3.02/nasm-3.02.tar.gz: sha256:f504227b2f529e658d41629075f0503b38d67d790af345f34eba4af60c6a5998

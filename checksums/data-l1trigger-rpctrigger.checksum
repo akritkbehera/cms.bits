@@ -1,0 +1,5 @@
+# checksums/data-l1trigger-rpctrigger.checksum
+# Re-generate with:  bits checksums --write data-L1Trigger-RPCTrigger
+
+sources:
+  https://github.com/cms-data/L1Trigger-RPCTrigger/archive/refs/tags/V00-15-00.tar.gz: sha256:fadf2ad58110ab561f16a953f42e9b33c34106bde8733038e168cd713bcf1baf

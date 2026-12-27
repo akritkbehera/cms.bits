@@ -1,0 +1,5 @@
+# checksums/cms-common.checksum
+# Re-generate with:  bits checksums --write cms-common
+
+sources:
+  https://github.com/cms-sw/cms-common/archive/c4a644c3bc0af70212eab5cd241a49c053933184.tar.gz: sha256:ea9e78eb55dce217fcb40e18aa9edd00eaa0f8c0a8a630a8ac11378d06bc3946

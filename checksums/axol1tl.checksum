@@ -1,0 +1,5 @@
+# checksums/axol1tl.checksum
+# Re-generate with:  bits checksums --write AXOL1TL
+
+sources:
+  https://github.com/cms-hls4ml/AXOL1TL/archive/refs/tags/v6.0.4.tar.gz: sha256:650dc8f3bfc069d4eff0dfa0c55ff70854ec2261589ffb80e0dda85aa7dbca7a

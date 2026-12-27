@@ -1,0 +1,5 @@
+# checksums/py-jupyter-server.checksum
+# Re-generate with:  bits checksums --write py-jupyter-server
+
+sources:
+  pip://jupyter-server/2.21.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/jupyter-server-2.21.1.tar.gz: sha256:a8960aa29263f6041283e97d4756b099fb49b767baab6371891ecb1bd40a63df

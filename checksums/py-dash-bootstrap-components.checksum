@@ -1,0 +1,5 @@
+# checksums/py-dash-bootstrap-components.checksum
+# Re-generate with:  bits checksums --write py-dash-bootstrap-components
+
+sources:
+  pip://dash-bootstrap-components/2.0.4?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/dash-bootstrap-components-2.0.4.tar.gz: sha256:c3206c0923774bbc6a6ddaa7822b8d9aa5326b0d3c1e7cd795cc975025fe2484

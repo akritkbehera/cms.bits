@@ -1,0 +1,5 @@
+# checksums/data-l1trigger-csctriggerprimitives.checksum
+# Re-generate with:  bits checksums --write data-L1Trigger-CSCTriggerPrimitives
+
+sources:
+  https://github.com/cms-data/L1Trigger-CSCTriggerPrimitives/archive/refs/tags/V00-13-00.tar.gz: sha256:896956a0eceaac66ea52158b910c648b80ddd904e018cd31c7c65f7d0c0c77df

@@ -1,0 +1,5 @@
+# checksums/py-trove-classifiers.checksum
+# Re-generate with:  bits checksums --write py-trove-classifiers
+
+sources:
+  pip://trove-classifiers/2026.9.21.13?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/trove-classifiers-2026.9.21.13.tar.gz: sha256:0a9ebc8d4e2f3e8a22848c5258033035bec17a3012ac3fea16dbaa764489eb71

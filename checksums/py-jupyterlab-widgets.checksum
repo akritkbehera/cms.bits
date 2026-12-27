@@ -1,0 +1,5 @@
+# checksums/py-jupyterlab-widgets.checksum
+# Re-generate with:  bits checksums --write py-jupyterlab-widgets
+
+sources:
+  pip://jupyterlab-widgets/3.0.17?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/jupyterlab-widgets-3.0.17.tar.gz: sha256:6e61fe21ca8a66039180a5cc52a433e07279d2fee79c8be963e00d55193f17a8

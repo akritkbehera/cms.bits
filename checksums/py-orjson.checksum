@@ -1,0 +1,5 @@
+# checksums/py-orjson.checksum
+# Re-generate with:  bits checksums --write py-orjson
+
+sources:
+  pip://orjson/3.13.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/orjson-3.13.0.tar.gz: sha256:d1de5eb04485110c5da4c657e49168995d55e076b1ce60f1a042e254f4186c4f

@@ -1,0 +1,5 @@
+# checksums/hls4mlemulatorextras.checksum
+# Re-generate with:  bits checksums --write hls4mlemulatorextras
+
+sources:
+  https://github.com/cms-hls4ml/hls4mlemulatorextras/archive/refs/tags/v1.1.7.tar.gz: sha256:71c01d8e3036a528800a9e745ade3aeaf8380b9422f81faa8d14464fa0bb6532

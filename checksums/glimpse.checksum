@@ -1,0 +1,5 @@
+# checksums/glimpse.checksum
+# Re-generate with:  bits checksums --write glimpse
+
+sources:
+  git+https://github.com/cms-externals/glimpse.git?obj=master/5426ca983218befa4aeadf21cad2305d90c84adb&export=glimpse-4.18.7-6&output=/glimpse-4.18.7-6.tgz: sha256tree:c8c709193608d2686723854544d15fcabfa86125201d683c3e7d67f99cedc5c0

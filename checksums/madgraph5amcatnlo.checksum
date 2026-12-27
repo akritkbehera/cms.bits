@@ -1,0 +1,11 @@
+# checksums/madgraph5amcatnlo.checksum
+# Re-generate with:  bits checksums --write madgraph5amcatnlo
+
+sources:
+  https://launchpad.net/mg5amcnlo/lts/2.7.x/+download/MG5_aMC_v2.7.3.py3.tar.gz: sha256:400c26f9b15b07baaad9bd62091ceea785c2d3a59618fdc27cad213816bc7225
+
+patches:
+  madgraph5amcatnlo-config.patch: sha256:d4579da508dc665bcdb28cfe718337e1dc4ecef38b31593e311785c7bfccd146
+  madgraph5amcatnlo-py312.patch: sha256:bc128c8bacaaa7ca3b263f35bc7f6ba80c12344e01c14766dcc7dea0db46ca7a
+  madgraph5amcatnlo-py314.patch: sha256:8da05b70600923f3d1ee5ef03763b0c04f514ee1fd5a71966c5cfa1faae23868
+  madgraph5amcatnlo-py39.patch: sha256:6bf47e7c7ec214019a3905819c49febf79585740543d402bdd98691bd6f7ad75

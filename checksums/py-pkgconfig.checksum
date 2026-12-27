@@ -1,0 +1,5 @@
+# checksums/py-pkgconfig.checksum
+# Re-generate with:  bits checksums --write py-pkgconfig
+
+sources:
+  pip://pkgconfig/1.6.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/pkgconfig-1.6.0.tar.gz: sha256:4a5a6631ce937fafac457104a40d558785a658bbdca5c49b6295bc3fd651907f

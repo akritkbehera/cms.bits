@@ -1,0 +1,5 @@
+# checksums/data-magneticfield-engine.checksum
+# Re-generate with:  bits checksums --write data-MagneticField-Engine
+
+sources:
+  https://github.com/cms-data/MagneticField-Engine/archive/refs/tags/V00-01-00.tar.gz: sha256:943bd000a5859a8fbd469a46a63d4f114402aa91ea4e4f56d9bb1a94e19689e6

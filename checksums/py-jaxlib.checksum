@@ -1,0 +1,5 @@
+# checksums/py-jaxlib.checksum
+# Re-generate with:  bits checksums --write py-jaxlib
+
+sources:
+  pip://jaxlib/0.12.1?pip_options=--python-version=314+--abi=cp314+--platform=manylinux_2_27_x86_64+--no-deps+--only-binary=:all:&pip=pip3&output=/jaxlib-0.12.1-cp314-cp314-manylinux_2_27_x86_64.whl: sha256:85007bf4dadbcdfd84b951cdbfefd3c418c2ff2c30e93760dc83166847345112

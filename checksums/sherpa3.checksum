@@ -1,0 +1,10 @@
+# checksums/sherpa3.checksum
+# Re-generate with:  bits checksums --write sherpa3
+
+sources:
+  git+https://gitlab.com/sherpa-team/sherpa.git?obj=master/v3.0.5&export=sherpa3-3.0.5&output=/sherpa3-3.0.5.tgz: sha256tree:170bf07c50c5b1a3af94f97be76955ba86c4e4037010eb44c87de1def0e9fd9d
+
+patches:
+  sherpa-3.0.5-libversioning.patch: sha256:f97f48638e77e9baaea6acd2ddcc723225e9cbdbbad7daf2c81902aaeeff96ea
+  sherpa-3.0.5-reorder.patch: sha256:7090e76c1ee245d961fd95b8331c357cd8482729e9b6322586c239db519b71b2
+  sherpa-3.0.5-versioning.patch: sha256:c58558a85920032a9e9c6faf8fbe9e84196dff5b3aaff8eea97a74ce83234515

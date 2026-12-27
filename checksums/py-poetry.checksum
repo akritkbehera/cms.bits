@@ -1,0 +1,5 @@
+# checksums/py-poetry.checksum
+# Re-generate with:  bits checksums --write py-poetry
+
+sources:
+  pip://poetry/2.5.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/poetry-2.5.2.tar.gz: sha256:131d6a565f809436918a5aafed34e7013038fc73b4f7b64640dc278f14adc4ea

@@ -1,0 +1,8 @@
+# checksums/lcov.checksum
+# Re-generate with:  bits checksums --write lcov
+
+sources:
+  https://sourceforge.net/projects/ltp/files/Coverage%20Analysis/LCOV-1.9/lcov-1.9.tar.gz/download: sha256:c37e125d4f0773339de3600d45ad325fe710ea2f0051d7ee2b8a168f450f1aca
+
+patches:
+  lcov-merge-files-in-same-dir.patch: sha256:a31cd5f0e89c9e39f7a3eb9b0b23d00f537da78cd7ef567f39f8010a43d08049

@@ -1,0 +1,5 @@
+# checksums/py-exceptiongroup.checksum
+# Re-generate with:  bits checksums --write py-exceptiongroup
+
+sources:
+  pip://exceptiongroup/1.3.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/exceptiongroup-1.3.2.tar.gz: sha256:ca82e69f0cb535fbde934885744b67669a3efddd50fe7bc00d3398839fcaddec

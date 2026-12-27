@@ -1,0 +1,5 @@
+# checksums/py-notebook.checksum
+# Re-generate with:  bits checksums --write py-notebook
+
+sources:
+  pip://notebook/7.6.6?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/notebook-7.6.6.tar.gz: sha256:283dbbc719200315f2bba01f616a6eb0ee12438cde3a5689eaca8652be2fb6b0

@@ -1,0 +1,5 @@
+# checksums/py-nest-asyncio.checksum
+# Re-generate with:  bits checksums --write py-nest-asyncio
+
+sources:
+  pip://nest-asyncio/1.6.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/nest-asyncio-1.6.0.tar.gz: sha256:6f172d5449aca15afd6c646851f4e31e02c598d553a667e38cafa997cfec55fe

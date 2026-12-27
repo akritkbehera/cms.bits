@@ -1,0 +1,5 @@
+# checksums/das_client.checksum
+# Re-generate with:  bits checksums --write das_client
+
+sources:
+  git+https://github.com/dmwm/DAS.git?obj=master/v03.01.00&export=DAS&output=/DAS-v03.01.00.tgz: sha256tree:c69cd81eafcc3311ba907d77b61e0f1a0b1b2db3e06d7526a0a3cd5c4eaafd05

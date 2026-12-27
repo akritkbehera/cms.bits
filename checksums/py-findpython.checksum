@@ -1,0 +1,5 @@
+# checksums/py-findpython.checksum
+# Re-generate with:  bits checksums --write py-findpython
+
+sources:
+  pip://findpython/0.9.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/findpython-0.9.0.tar.gz: sha256:497c6b5eb13734be2542dfb6a93267946339601cbc2f1138c8cd4d40311fefe5

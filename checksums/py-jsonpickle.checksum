@@ -1,0 +1,5 @@
+# checksums/py-jsonpickle.checksum
+# Re-generate with:  bits checksums --write py-jsonpickle
+
+sources:
+  pip://jsonpickle/4.1.4?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/jsonpickle-4.1.4.tar.gz: sha256:8adf24cca611809b55ff5ed2ace850e1a3e4370dad5d363df71569b8f46c9645

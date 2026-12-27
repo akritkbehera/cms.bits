@@ -1,0 +1,8 @@
+# checksums/gosamcontrib.checksum
+# Re-generate with:  bits checksums --write gosamcontrib
+
+sources:
+  https://s3.cern.ch/bitsrep/SOURCES/cache/6b/6b79e39094be02e31717e1f7a6574339/gosam-contrib-2.0-20180708.tar.gz: sha256:c05beceea74324eb51c1049773095e2cb0c09c8c909093ee913d8b0da659048d
+
+patches:
+  gosamcontrib-module-patch.patch: sha256:f45e329c610936f41a3470d065c89c0fa4714cc754a64692eb688b6308e9eb78

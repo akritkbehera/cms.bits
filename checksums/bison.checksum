@@ -1,0 +1,5 @@
+# checksums/bison.checksum
+# Re-generate with:  bits checksums --write bison
+
+sources:
+  https://mirror.ibcp.fr/pub/gnu/bison/bison-3.8.2.tar.gz: sha256:06c9e13bdf7eb24d4ceb6b59205a4f67c2c7e7213119644430fe82fbd14a0abb

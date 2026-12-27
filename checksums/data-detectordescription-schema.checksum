@@ -1,0 +1,5 @@
+# checksums/data-detectordescription-schema.checksum
+# Re-generate with:  bits checksums --write data-DetectorDescription-Schema
+
+sources:
+  https://github.com/cms-data/DetectorDescription-Schema/archive/refs/tags/V02-03-00.tar.gz: sha256:e2891547a08fadbcdf225529da2a8f9bdaf13d1b1db7f0c8b246a767ec8e19ae

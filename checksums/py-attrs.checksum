@@ -1,0 +1,5 @@
+# checksums/py-attrs.checksum
+# Re-generate with:  bits checksums --write py-attrs
+
+sources:
+  pip://attrs/26.1.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/attrs-26.1.0.tar.gz: sha256:d03ceb89cb322a8fd706d4fb91940737b6642aa36998fe130a9bc96c985eff32

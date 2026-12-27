@@ -1,0 +1,5 @@
+# checksums/data-geometry-hgcalmapping.checksum
+# Re-generate with:  bits checksums --write data-Geometry-HGCalMapping
+
+sources:
+  https://github.com/cms-data/Geometry-HGCalMapping/archive/refs/tags/V00-07-00.tar.gz: sha256:6361bd6ed50e27f371d093c7ee2523bcaf78f022156cd142937f695d054af121

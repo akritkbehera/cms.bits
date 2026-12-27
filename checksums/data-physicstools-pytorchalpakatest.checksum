@@ -1,0 +1,5 @@
+# checksums/data-physicstools-pytorchalpakatest.checksum
+# Re-generate with:  bits checksums --write data-PhysicsTools-PyTorchAlpakaTest
+
+sources:
+  https://github.com/cms-data/PhysicsTools-PyTorchAlpakaTest/archive/refs/tags/V00-01-00.tar.gz: sha256:f6c374937457f371d11711d26853cb28eb0f7c46494f34ae5de087057a84f82a

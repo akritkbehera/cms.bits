@@ -1,0 +1,5 @@
+# checksums/py-backports-entry-points-selectable.checksum
+# Re-generate with:  bits checksums --write py-backports-entry-points-selectable
+
+sources:
+  pip://backports-entry-points-selectable/1.3.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/backports-entry-points-selectable-1.3.0.tar.gz: sha256:17a8b44ae700fba548686dd274ddc91c060371565cd63806c20a1d33911746e6

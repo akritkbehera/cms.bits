@@ -1,0 +1,5 @@
+# checksums/py-wrapt.checksum
+# Re-generate with:  bits checksums --write py-wrapt
+
+sources:
+  pip://wrapt/2.5.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/wrapt-2.5.2.tar.gz: sha256:551cb49e88b3722faad780303833bc4fa70685fb1773270fb98b40d39d9fddbf

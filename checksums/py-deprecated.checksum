@@ -1,0 +1,5 @@
+# checksums/py-deprecated.checksum
+# Re-generate with:  bits checksums --write py-deprecated
+
+sources:
+  pip://deprecated/3.0.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/deprecated-3.0.1.tar.gz: sha256:2f5a9fecc9961e26462846cf1e57f73a612b1d0b79c27dceeed8de647beadcee

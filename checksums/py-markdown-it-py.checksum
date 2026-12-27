@@ -1,0 +1,5 @@
+# checksums/py-markdown-it-py.checksum
+# Re-generate with:  bits checksums --write py-markdown-it-py
+
+sources:
+  pip://markdown-it-py/4.3.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/markdown-it-py-4.3.0.tar.gz: sha256:91a58fa5b72c71a40cf7177250fd767480d7a2bb3ac426ccfb76fb90305fdaaa

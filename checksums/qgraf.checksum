@@ -1,0 +1,5 @@
+# checksums/qgraf.checksum
+# Re-generate with:  bits checksums --write qgraf
+
+sources:
+  http://anonymous:anonymous@qgraf.tecnico.ulisboa.pt/v3.4/qgraf-3.4.2.tgz: sha256:cfc029fb871c78943865ef8b51ebcd3cd4428448b8816714b049669dfdeab8aa

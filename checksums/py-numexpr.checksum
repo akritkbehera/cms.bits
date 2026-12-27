@@ -1,0 +1,5 @@
+# checksums/py-numexpr.checksum
+# Re-generate with:  bits checksums --write py-numexpr
+
+sources:
+  pip://numexpr/2.14.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/numexpr-2.14.2.tar.gz: sha256:e7144e83ea9e581f2273e0304f15836736c4e470e2bd2e378ce617662a1ca278

@@ -1,0 +1,5 @@
+# checksums/py-more-itertools.checksum
+# Re-generate with:  bits checksums --write py-more-itertools
+
+sources:
+  pip://more-itertools/11.2.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/more-itertools-11.2.1.tar.gz: sha256:cbf08fd0af284dc69718b9b76a8e6203df624d70209ea511e4219d350c856f63

@@ -1,0 +1,5 @@
+# checksums/data-recobtag-combined.checksum
+# Re-generate with:  bits checksums --write data-RecoBTag-Combined
+
+sources:
+  https://github.com/cms-data/RecoBTag-Combined/archive/refs/tags/V01-33-01.tar.gz: sha256:45ddb90eec35989324d06b05251dbc9fa01c832f801e19b909728ef6b3d68b22

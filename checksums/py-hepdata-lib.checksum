@@ -1,0 +1,5 @@
+# checksums/py-hepdata-lib.checksum
+# Re-generate with:  bits checksums --write py-hepdata-lib
+
+sources:
+  https://github.com/HEPData/hepdata_lib/archive/refs/tags/v0.21.1.tar.gz: sha256:ce28b249791e9d25056c5874fbe5092d3567ef6cb60fd9f8ea36f0f4f19d483b

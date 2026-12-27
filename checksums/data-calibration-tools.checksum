@@ -1,0 +1,5 @@
+# checksums/data-calibration-tools.checksum
+# Re-generate with:  bits checksums --write data-Calibration-Tools
+
+sources:
+  https://github.com/cms-data/Calibration-Tools/archive/refs/tags/V01-00-00.tar.gz: sha256:3bbe64ce8f2a31ce8ec23028a49c5090028a33678fb84b61b19a823d31a3664e

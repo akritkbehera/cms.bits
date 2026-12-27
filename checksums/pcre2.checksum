@@ -1,0 +1,5 @@
+# checksums/pcre2.checksum
+# Re-generate with:  bits checksums --write pcre2
+
+sources:
+  https://github.com/PCRE2Project/pcre2/archive/pcre2-10.36.tar.gz: sha256:4975181fa486a595fc2de1ebce85793412d631e0ac006a7906f854caf62c9745

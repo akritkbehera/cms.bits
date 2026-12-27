@@ -1,0 +1,5 @@
+# checksums/data-geometry-dtgeometrybuilder.checksum
+# Re-generate with:  bits checksums --write data-Geometry-DTGeometryBuilder
+
+sources:
+  https://github.com/cms-data/Geometry-DTGeometryBuilder/archive/refs/tags/V00-01-00.tar.gz: sha256:38f208ebd91047b814ac34734ff64b79f692a6600104adfac63765287b0c3694

@@ -1,0 +1,5 @@
+# checksums/autoconf.checksum
+# Re-generate with:  bits checksums --write autoconf
+
+sources:
+  https://mirror.ibcp.fr/pub/gnu/autoconf/autoconf-2.72.tar.gz: sha256:afb181a76e1ee72832f6581c0eddf8df032b83e2e0239ef79ebedc4467d92d6e

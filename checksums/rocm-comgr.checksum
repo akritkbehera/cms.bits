@@ -1,0 +1,5 @@
+# checksums/rocm-comgr.checksum
+# Re-generate with:  bits checksums --write rocm-comgr
+
+sources:
+  https://github.com/ROCm/llvm-project/archive/refs/tags/therock-10.2.tar.gz: sha256:a1955ec80de8cb48dc6302a88b57e50d6af944e0715afc794d266c7660e321a6

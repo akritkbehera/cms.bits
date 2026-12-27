@@ -1,0 +1,5 @@
+# checksums/py-jax.checksum
+# Re-generate with:  bits checksums --write py-jax
+
+sources:
+  pip://jax/0.12.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/jax-0.12.1.tar.gz: sha256:34b04d0df57f7ce81aacb3ee2c969d7a18e5b729ea5f0bf37969f5c5e010f4a8

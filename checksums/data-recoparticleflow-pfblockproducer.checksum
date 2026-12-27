@@ -1,0 +1,5 @@
+# checksums/data-recoparticleflow-pfblockproducer.checksum
+# Re-generate with:  bits checksums --write data-RecoParticleFlow-PFBlockProducer
+
+sources:
+  https://github.com/cms-data/RecoParticleFlow-PFBlockProducer/archive/refs/tags/V02-04-02.tar.gz: sha256:f4040dac7856489dc0ac088541d337046ace6b092c58bba2eb42532de9cc1f25

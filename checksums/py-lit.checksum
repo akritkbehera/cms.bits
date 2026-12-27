@@ -1,0 +1,5 @@
+# checksums/py-lit.checksum
+# Re-generate with:  bits checksums --write py-lit
+
+sources:
+  pip://lit/23.1.7?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/lit-23.1.7.tar.gz: sha256:05a631e3b5adb1a382847316d5b8ace013913cb07d7d9df6fc216e3ad126ea36

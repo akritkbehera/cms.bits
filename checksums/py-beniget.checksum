@@ -1,0 +1,5 @@
+# checksums/py-beniget.checksum
+# Re-generate with:  bits checksums --write py-beniget
+
+sources:
+  pip://beniget/0.5.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/beniget-0.5.1.tar.gz: sha256:976d40c6f22650d133b00291e6fe3ab8e9850a83ba121d834ea5c74db7f66c0d

@@ -1,0 +1,5 @@
+# checksums/hwloc.checksum
+# Re-generate with:  bits checksums --write hwloc
+
+sources:
+  https://download.open-mpi.org/release/hwloc/v2.16/hwloc-2.16.0.tar.gz: sha256:8afabbec61f25ec0e36a4905803b94aa8e893337bf01195878bdc661729bc928

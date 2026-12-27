@@ -1,0 +1,5 @@
+# checksums/data-slhcupgradesimulations-geometry.checksum
+# Re-generate with:  bits checksums --write data-SLHCUpgradeSimulations-Geometry
+
+sources:
+  https://github.com/cms-data/SLHCUpgradeSimulations-Geometry/archive/refs/tags/V01-00-10.tar.gz: sha256:442179098b0d3be08ba7a6c356530f6348f63b79feb913077987bc656fd03888

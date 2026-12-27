@@ -1,0 +1,5 @@
+# checksums/py-lz4.checksum
+# Re-generate with:  bits checksums --write py-lz4
+
+sources:
+  pip://lz4/4.4.5?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/lz4-4.4.5.tar.gz: sha256:5f0b9e53c1e82e88c10d7c180069363980136b9d7a8306c4dca4f760d60c39f0

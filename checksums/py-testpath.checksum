@@ -1,0 +1,5 @@
+# checksums/py-testpath.checksum
+# Re-generate with:  bits checksums --write py-testpath
+
+sources:
+  pip://testpath/0.6.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/testpath-0.6.0.tar.gz: sha256:2f1b97e6442c02681ebe01bd84f531028a7caea1af3825000f52345c30285e0f

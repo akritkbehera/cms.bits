@@ -1,0 +1,5 @@
+# checksums/py-pyjwt.checksum
+# Re-generate with:  bits checksums --write py-PyJWT
+
+sources:
+  pip://PyJWT/2.15.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/PyJWT-2.15.1.tar.gz: sha256:4f259e80cdfb6b3fc18a7de51fd1ef9ec79652f25019bae68975ca2468a34df8

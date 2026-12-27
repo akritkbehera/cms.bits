@@ -1,0 +1,10 @@
+# checksums/py-sqlalchemy.checksum
+# Re-generate with:  bits checksums --write py-sqlalchemy
+
+sources:
+  pip://sqlalchemy/1.3.24?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/sqlalchemy-1.3.24.tar.gz: sha256:ebbb777cbf9312359b897bf81ba00dae0f5cb69fba2a18265dcc18a6f5ef7519
+
+patches:
+  py-sqlalchemy-1.3.24-add-frontier-dialect.patch: sha256:5bd979756c6ff4d7ce5d2467b3107d3779f470fe69645b24560cff741123234f
+  py-sqlalchemy-1.3.24-fix-sqlite-dialect-timestamp.patch: sha256:6f3d4bffe0ab25738240b0d21bd563ae0c71582b80b512f42bd3512481da51c6
+  py-sqlalchemy-1.3.24-server_version_info.patch: sha256:5faf7f59b6c031536a8b4804ae3f968c16136dcad3db19f5b14c4e2b7d155b85

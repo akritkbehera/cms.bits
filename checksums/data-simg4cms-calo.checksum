@@ -1,0 +1,5 @@
+# checksums/data-simg4cms-calo.checksum
+# Re-generate with:  bits checksums --write data-SimG4CMS-Calo
+
+sources:
+  http://cmsrep.cern.ch/cmssw/download/data/data-SimG4CMS-Calo-V03-05-00.tar.gz: sha256:19f392754fb0aefc29de50296bb89a6c89010f4421d991ab77b4e0899fffdfa5

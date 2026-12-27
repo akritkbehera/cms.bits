@@ -1,0 +1,5 @@
+# checksums/data-dataformats-common.checksum
+# Re-generate with:  bits checksums --write data-DataFormats-Common
+
+sources:
+  https://github.com/cms-data/DataFormats-Common/archive/refs/tags/V00-02-00.tar.gz: sha256:2d7ff559c7a09a662b6ebc79d7cbbe523176cd62779677cf66f98e8ac9beee9c

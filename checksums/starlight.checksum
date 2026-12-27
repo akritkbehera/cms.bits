@@ -1,0 +1,8 @@
+# checksums/starlight.checksum
+# Re-generate with:  bits checksums --write starlight
+
+sources:
+  git+https://github.com/cms-externals/starlight.git?obj=cms/r193/e1a5d073144c199aa97d40ff8cbb570b5dc5ed33&export=starlight-r193&output=/starlight-r193.tgz: sha256tree:ffa6f554c85068f51045040c213494a1bbb6aac3339dcad698c0c7a06518065d
+
+patches:
+  starlight-r193-allow-setting-CMAKE_CXX_FLAGS.patch: sha256:49245ed0a5dac7d9637aa275262fc1f9ad02786ee904976199f81bbc2ba468f3

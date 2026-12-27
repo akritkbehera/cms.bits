@@ -1,0 +1,5 @@
+# checksums/data-dqm-hcaltasks.checksum
+# Re-generate with:  bits checksums --write data-DQM-HcalTasks
+
+sources:
+  https://github.com/cms-data/DQM-HcalTasks/archive/refs/tags/V00-01-00.tar.gz: sha256:37fa3fee9650344470a9a8d2d7350f84dbbfcd1a10584289e48566fe9428bc18

@@ -1,0 +1,5 @@
+# checksums/data-recobtag-softlepton.checksum
+# Re-generate with:  bits checksums --write data-RecoBTag-SoftLepton
+
+sources:
+  https://github.com/cms-data/RecoBTag-SoftLepton/archive/refs/tags/V01-00-01.tar.gz: sha256:c8a29ffd5ab8d923ab27413aec5163ae2417db095c6deff7a119ca595bc2c562

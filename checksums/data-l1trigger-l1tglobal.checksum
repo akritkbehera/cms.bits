@@ -1,0 +1,5 @@
+# checksums/data-l1trigger-l1tglobal.checksum
+# Re-generate with:  bits checksums --write data-L1Trigger-L1TGlobal
+
+sources:
+  https://github.com/cms-data/L1Trigger-L1TGlobal/archive/refs/tags/V00-04-00.tar.gz: sha256:f46c960448e36e93c687bf29d726c88d80cf40de3c89248b68a97a2d1772363a

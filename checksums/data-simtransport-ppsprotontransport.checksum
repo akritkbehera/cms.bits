@@ -1,0 +1,5 @@
+# checksums/data-simtransport-ppsprotontransport.checksum
+# Re-generate with:  bits checksums --write data-SimTransport-PPSProtonTransport
+
+sources:
+  https://github.com/cms-data/SimTransport-PPSProtonTransport/archive/refs/tags/V00-02-00.tar.gz: sha256:767fe6c7c6f960912bb2bd48c8dd563d2e08140e3d28957ea1fcaf8aa0cd5703

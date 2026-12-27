@@ -1,0 +1,5 @@
+# checksums/py-send2trash.checksum
+# Re-generate with:  bits checksums --write py-Send2Trash
+
+sources:
+  pip://Send2Trash/2.2.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/Send2Trash-2.2.0.tar.gz: sha256:e0ac412073f7984288908d9d8b8d13c82be69a615bb513d948fa2f053447970a

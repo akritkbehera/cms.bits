@@ -1,0 +1,5 @@
+# checksums/py-nbformat.checksum
+# Re-generate with:  bits checksums --write py-nbformat
+
+sources:
+  pip://nbformat/5.11.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/nbformat-5.11.1.tar.gz: sha256:32d4521c68c6e7d5b29c76defaeed9f42ea733142b9b19f88277ce10390b9c4d

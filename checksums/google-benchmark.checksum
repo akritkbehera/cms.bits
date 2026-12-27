@@ -1,0 +1,5 @@
+# checksums/google-benchmark.checksum
+# Re-generate with:  bits checksums --write google-benchmark
+
+sources:
+  git+https://github.com/google/benchmark.git?obj=main/eddb0241389718a23a42db6af5f0164b6e0139af&export=benchmark-1.9.4-eddb0241389718a23a42db6af5f0164b6e0139af&output=/benchmark-1.9.4-eddb0241389718a23a42db6af5f0164b6e0139af.tgz: sha256tree:fcd7b873c82a6baf7ce445dcdf8a69988213ca4ebe0fa471d82500b4f4a13e5d

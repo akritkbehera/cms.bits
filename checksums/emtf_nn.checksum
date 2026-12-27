@@ -1,0 +1,5 @@
+# checksums/emtf_nn.checksum
+# Re-generate with:  bits checksums --write EMTF_NN
+
+sources:
+  https://github.com/cms-hls4ml/EMTF_NN/archive/v1.0.2.tar.gz: sha256:fc1ccb2f9e5f53b24b55be49f192dfa9adacbf7fc499e6cd6d8208a50cdb639a

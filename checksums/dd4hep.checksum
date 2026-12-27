@@ -1,0 +1,5 @@
+# checksums/dd4hep.checksum
+# Re-generate with:  bits checksums --write dd4hep
+
+sources:
+  https://github.com/AIDASoft/DD4hep/archive/ed75e7e233b068cbe2cd5eb50a82a80da27ad99b.tar.gz: sha256:122432c7efe13216aedec8207474afeaae87711b19dc77440e866eed8aa1b1da

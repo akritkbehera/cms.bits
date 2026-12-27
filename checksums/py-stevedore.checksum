@@ -1,0 +1,5 @@
+# checksums/py-stevedore.checksum
+# Re-generate with:  bits checksums --write py-stevedore
+
+sources:
+  pip://stevedore/5.10.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/stevedore-5.10.0.tar.gz: sha256:6005f32c09dc3159802a61c04862770e439e32db22f6da78ba56e8a735466882

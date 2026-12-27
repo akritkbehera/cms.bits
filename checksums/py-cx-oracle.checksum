@@ -1,0 +1,8 @@
+# checksums/py-cx-oracle.checksum
+# Re-generate with:  bits checksums --write py-cx-Oracle
+
+sources:
+  pip://cx-Oracle/8.3.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/cx-Oracle-8.3.0.tar.gz: sha256:3b2d215af4441463c97ea469b9cc307460739f89fdfa8ea222ea3518f1a424d9
+
+patches:
+  cx_Oracle-pkg_resources.patch: sha256:469eb5b051f5a5b32f812653ba2a475c9aba861396663114c83205e88f77cc40

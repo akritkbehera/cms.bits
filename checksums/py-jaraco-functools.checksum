@@ -1,0 +1,5 @@
+# checksums/py-jaraco-functools.checksum
+# Re-generate with:  bits checksums --write py-jaraco-functools
+
+sources:
+  pip://jaraco-functools/4.6.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/jaraco-functools-4.6.0.tar.gz: sha256:880c577ec9720b3a052d5bc611fb9f2269b3d87902ef42440df443b88e443280

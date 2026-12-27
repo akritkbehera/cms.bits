@@ -1,0 +1,6 @@
+# checksums/cuda.checksum
+# Re-generate with:  bits checksums --write cuda
+
+sources:
+  https://developer.download.nvidia.com/compute/cuda/13.5.0/local_installers/cuda_13.5.0_linux.run: sha256:1937d4d55633b699b539581dfa7e443f74d83cfe6dde455ba5f0f4f514914236
+  https://developer.download.nvidia.com/compute/nvidia-driver/redist/nvidia_driver/linux-x86_64/nvidia_driver-linux-x86_64-620.70.06-archive.tar.xz: sha256:780b169105c440a91310f7d2c986199237370f4888fc9ed8ff955de6511236e1

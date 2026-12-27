@@ -1,0 +1,9 @@
+# checksums/py-grpcio.checksum
+# Re-generate with:  bits checksums --write py-grpcio
+
+sources:
+  pip://grpcio/1.83.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/grpcio-1.83.1.tar.gz: sha256:9cee6fcbf2eb57c4b49451787bfa87be8efc1ca02a0b327dd4b54d44502e362b
+
+patches:
+  grpcio-absl-path.patch: sha256:92a0bdc100885a1b2b27d9b83cf74c3f28f1fad55cd3e69c4d00560b21007174
+  grpcio-openssl-no-engine.patch: sha256:2fccb49b1a2ff8892d2ae1732fee7ef07ca72db8deb9b9f5eb51de51da309968

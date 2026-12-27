@@ -1,0 +1,5 @@
+# checksums/data-dataformats-scouting.checksum
+# Re-generate with:  bits checksums --write data-DataFormats-Scouting
+
+sources:
+  https://github.com/cms-data/DataFormats-Scouting/archive/refs/tags/V00-06-00.tar.gz: sha256:3a50f92106f25bcedd48ba13e5cd09d745b0a5a2c18b5df6967a4d0456ef751d

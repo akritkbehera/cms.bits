@@ -1,0 +1,5 @@
+# checksums/dasgoclient.checksum
+# Re-generate with:  bits checksums --write dasgoclient
+
+sources:
+  https://github.com/dmwm/dasgoclient/releases/download/v02.04.54/dasgoclient_amd64: sha256:9692c97fe9591d875e387e93877cb804c4d1dcacca051d136cd057e99821d726

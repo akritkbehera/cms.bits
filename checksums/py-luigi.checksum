@@ -1,0 +1,5 @@
+# checksums/py-luigi.checksum
+# Re-generate with:  bits checksums --write py-luigi
+
+sources:
+  pip://luigi/3.8.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/luigi-3.8.1.tar.gz: sha256:2fa5eb5d3474e495de09bd964f502936c08f8b1eb6e0f3ca3c8a69116c38d0c3

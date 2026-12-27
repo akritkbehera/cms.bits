@@ -1,0 +1,5 @@
+# checksums/gperftools.checksum
+# Re-generate with:  bits checksums --write gperftools
+
+sources:
+  https://github.com/gperftools/gperftools/archive/refs/tags/gperftools-2.11.tar.gz: sha256:b0d32b3d82da0ddac2a347412b50f97efddeae66dfbceb49455b7262fb965434

@@ -1,0 +1,5 @@
+# checksums/py-contextlib2.checksum
+# Re-generate with:  bits checksums --write py-contextlib2
+
+sources:
+  pip://contextlib2/21.6.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/contextlib2-21.6.0.tar.gz: sha256:ab1e2bfe1d01d968e1b7e8d9023bc51ef3509bba217bb730cee3827e1ee82869

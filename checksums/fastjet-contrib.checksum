@@ -1,0 +1,5 @@
+# checksums/fastjet-contrib.checksum
+# Re-generate with:  bits checksums --write fastjet-contrib
+
+sources:
+  git+https://github.com/cms-externals/fastjet-contrib.git?obj=cms/v1.105/1ba8a97ad2d64aaf9768f3b0a2dbb4168f11bd40&export=fastjet-contrib-1.105&output=/fastjet-contrib-1.105.tgz: sha256tree:2c29671ab1a82bc25233f735300e440eb749f91d28cbe150748212282ed8b41e

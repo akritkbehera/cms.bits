@@ -1,0 +1,5 @@
+# checksums/data-egammaanalysis-electrontools.checksum
+# Re-generate with:  bits checksums --write data-EgammaAnalysis-ElectronTools
+
+sources:
+  https://github.com/cms-data/EgammaAnalysis-ElectronTools/archive/refs/tags/V00-04-00.tar.gz: sha256:1b6724687d73bb1f646aaf46ad7dd3730b56b9a3dba9796b238828e0aa1e6cf5

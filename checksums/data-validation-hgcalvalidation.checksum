@@ -1,0 +1,5 @@
+# checksums/data-validation-hgcalvalidation.checksum
+# Re-generate with:  bits checksums --write data-Validation-HGCalValidation
+
+sources:
+  https://github.com/cms-data/Validation-HGCalValidation/archive/refs/tags/V00-09-00.tar.gz: sha256:91b4e0a27604d0296db0c1890afa788c39ac987faf57bf5cd6c8857ccc2ca007

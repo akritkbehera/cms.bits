@@ -1,0 +1,5 @@
+# checksums/py-certifi.checksum
+# Re-generate with:  bits checksums --write py-certifi
+
+sources:
+  pip://certifi/2026.11.20?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/certifi-2026.11.20.tar.gz: sha256:af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e

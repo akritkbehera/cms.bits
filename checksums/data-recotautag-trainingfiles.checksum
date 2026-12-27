@@ -1,0 +1,5 @@
+# checksums/data-recotautag-trainingfiles.checksum
+# Re-generate with:  bits checksums --write data-RecoTauTag-TrainingFiles
+
+sources:
+  https://github.com/cms-data/RecoTauTag-TrainingFiles/archive/refs/tags/V00-11-00.tar.gz: sha256:6cfc10ebd0decacfff7b5921ef8bda6e96c1e2fcb4ccfd949e224480f3adb6ac

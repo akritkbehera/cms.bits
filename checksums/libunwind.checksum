@@ -1,0 +1,6 @@
+# checksums/libunwind.checksum
+# Re-generate with:  bits checksums --write libunwind
+
+sources:
+  https://github.com/libunwind/libunwind/archive/refs/tags/v1.8.3.tar.gz: sha256:21b26bc75cd37b548d7952f2794cde711efa6c6151c4147cc3c52cfedbf11df4
+  https://patch-diff.githubusercontent.com/raw/libunwind/libunwind/pull/831.patch: sha256:4562c231f1051bd327cf27b6940445e5c0d83e5d8427a6ca36c9f0853b3e4a6d

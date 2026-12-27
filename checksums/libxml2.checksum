@@ -1,0 +1,5 @@
+# checksums/libxml2.checksum
+# Re-generate with:  bits checksums --write libxml2
+
+sources:
+  https://gitlab.gnome.org/GNOME/libxml2/-/archive/v2.9.10/libxml2-v2.9.10.tar.gz: sha256:f07dab13bf42d2b8db80620cce7419b3b87827cc937c8bb20fe13b8571ee9501

@@ -1,0 +1,6 @@
+# checksums/data-fireworks-geometry.checksum
+# Re-generate with:  bits checksums --write data-Fireworks-Geometry
+
+sources:
+  http://cmsrep.cern.ch/cmssw/download/Fireworks-Geometry/20200401/cmsGeom2026.root?no-cmssdt-cache=1&output=/cmsGeom2026.root: sha256:3077e4d9abd62c57d1d71b30fa968ba52a7c12879a7fc71d90d94c4123e426fa
+  https://github.com/cms-data/Fireworks-Geometry/archive/refs/tags/V07-06-00.tar.gz: sha256:93312e7c60525c66c09c86fdc36db401c281b95ccb2d9195d735f84506f5868b

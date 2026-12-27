@@ -1,0 +1,5 @@
+# checksums/jemalloc.checksum
+# Re-generate with:  bits checksums --write jemalloc
+
+sources:
+  git+https://github.com/cms-externals/jemalloc.git?obj=cms/5.4.0/7a34f18502e7b222724097cdcd499b437d189acc&export=jemalloc-5.4.0&output=/jemalloc-5.4.0-7a34f18502e7b222724097cdcd499b437d189acc.tgz: sha256tree:9e117dcaeefb5072ef078f58cbfa459481226577463e4d94fce1ab4e38a13fcf

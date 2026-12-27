@@ -1,0 +1,5 @@
+# checksums/py-bokeh.checksum
+# Re-generate with:  bits checksums --write py-bokeh
+
+sources:
+  pip://bokeh/3.10.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/bokeh-3.10.2.tar.gz: sha256:d9fba1004fae149c6e6d54ba37410e52b8d4622ed5c6dad2220afa1b61362de0

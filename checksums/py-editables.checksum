@@ -1,0 +1,5 @@
+# checksums/py-editables.checksum
+# Re-generate with:  bits checksums --write py-editables
+
+sources:
+  pip://editables/0.6?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/editables-0.6.tar.gz: sha256:1163834902381c4613787951c5914800fdf155ae08848a373b8ea5006780977c

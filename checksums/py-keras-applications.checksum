@@ -1,0 +1,5 @@
+# checksums/py-keras-applications.checksum
+# Re-generate with:  bits checksums --write py-keras-applications
+
+sources:
+  pip://keras-applications/1.0.8?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/keras-applications-1.0.8.tar.gz: sha256:5579f9a12bcde9748f4a12233925a59b93b73ae6947409ff34aa2ba258189fe5

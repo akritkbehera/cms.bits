@@ -1,0 +1,5 @@
+# checksums/data-validation-geometry.checksum
+# Re-generate with:  bits checksums --write data-Validation-Geometry
+
+sources:
+  https://github.com/cms-data/Validation-Geometry/archive/refs/tags/V00-07-00.tar.gz: sha256:99b5c6517ed5e85573b2cc8eba6afd9886d81bb993f20e3070ea1da47992d6bf

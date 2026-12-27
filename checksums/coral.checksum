@@ -1,0 +1,10 @@
+# checksums/coral.checksum
+# Re-generate with:  bits checksums --write coral
+
+sources:
+  git+https://github.com/cms-externals/coral.git?protocol=https&obj=cms/CORAL_2_3_21py3/4fc6c24175682aff2d4299765b47b603a7b218d2&module=coral&export=src&output=/src.tar.gz: sha256tree:1d42a227bcf3aeea2eb43a1cba9b457f93fa89626f56c7c1507110bec66b9175
+  git+https://github.com/cms-sw/cmssw-config.git?obj=master/V09-08-10&export=config&output=/cmssw-config-V09-08-10.tgz: sha256tree:e6ef3f9446c6bbba38caca125e79ba74e741f5ede74bca8007735b608bf09706
+
+patches:
+  coral-2_3_21-gcc8.patch: sha256:d51343f4428d4b364a893c7bbcb5bd42b2415fe2347d341428c2743f68ad68f7
+  coral-2_3_21-py312.patch: sha256:cf78a636607aad31f14e8c891a75272eb443c4a9d36d09f222e353d21b87ee09

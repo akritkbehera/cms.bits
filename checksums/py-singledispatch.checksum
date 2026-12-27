@@ -1,0 +1,5 @@
+# checksums/py-singledispatch.checksum
+# Re-generate with:  bits checksums --write py-singledispatch
+
+sources:
+  pip://singledispatch/4.1.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/singledispatch-4.1.2.tar.gz: sha256:0ad18e5a55c54a836a695a4e7c12faa05adfe88c7eeb64dcd331a4b13934c3b6

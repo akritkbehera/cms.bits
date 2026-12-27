@@ -1,0 +1,9 @@
+# checksums/gcc.checksum
+# Re-generate with:  bits checksums --write gcc
+
+sources:
+  https://github.com/gcc-mirror/gcc/archive/88440cad0d38b07c2aad1bb4aaf9ebab89a17cb5.tar.gz: sha256:6f071bbe45100f3ce2eea35ffb7e3c23880aa57ffa8d939ab4751bc0d56a70b0
+
+patches:
+  0a1d2ea57722c248777e1130de076e28c443ff8b.diff: sha256:f1114dad1c3ef2f8175e550bb0b8fa4cda9faf770bca1c7056363d21886c0410
+  77d01927bd7c989d431035251a5c196fe39bcec9.diff: sha256:7930fff9c49ebbb820e95b25c59f45953594a9d812ba74933749db780dbbd910

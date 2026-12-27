@@ -1,0 +1,5 @@
+# checksums/py-sympy.checksum
+# Re-generate with:  bits checksums --write py-sympy
+
+sources:
+  pip://sympy/1.14.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/sympy-1.14.0.tar.gz: sha256:d3d3fe8df1e5a0b42f0e7bdf50541697dbe7d23746e894990c030e2b05e72517

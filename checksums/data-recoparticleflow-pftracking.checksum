@@ -1,0 +1,5 @@
+# checksums/data-recoparticleflow-pftracking.checksum
+# Re-generate with:  bits checksums --write data-RecoParticleFlow-PFTracking
+
+sources:
+  https://github.com/cms-data/RecoParticleFlow-PFTracking/archive/refs/tags/V13-01-00.tar.gz: sha256:03d37944268bdfe971ea8489eed3fdb23f00e5464294fa24f56c7b0310bddf2e

@@ -1,0 +1,8 @@
+# checksums/py-backcall.checksum
+# Re-generate with:  bits checksums --write py-backcall
+
+sources:
+  pip://backcall/0.2.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/backcall-0.2.0.tar.gz: sha256:5cbdbf27be5e7cfadb448baf0aa95508f91f2bbc6c6437cd9cd06e2a4c215e1e
+
+patches:
+  backcall-flit-core-4.patch: sha256:7fb779bb1cb78a209ebd5f3283637d6ac887f78d8375f6b70d46d881dc1b843e

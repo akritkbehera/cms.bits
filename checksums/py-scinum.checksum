@@ -1,0 +1,5 @@
+# checksums/py-scinum.checksum
+# Re-generate with:  bits checksums --write py-scinum
+
+sources:
+  pip://scinum/2.2.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/scinum-2.2.2.tar.gz: sha256:810f2f03e51b299e91197e9af8f284f27521bba203237f7424cb1d6bc1c95e72

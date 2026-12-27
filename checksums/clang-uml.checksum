@@ -1,0 +1,9 @@
+# checksums/clang-uml.checksum
+# Re-generate with:  bits checksums --write clang-uml
+
+sources:
+  git+https://github.com/bkryza/clang-uml.git?obj=v0.6.3/a9ec80c0c2b474bfd8c5ec10f5f84bc78931d858&export=clang-uml-0.6.3&output=/clang-uml-0.6.3-a9ec80c0c2b474bfd8c5ec10f5f84bc78931d858.tgz: sha256tree:5c1277894db256de781af09e4d15dbee63370ad9691a1eacdcc2516a4498363f
+
+patches:
+  clang-uml-clang23.patch: sha256:0460c9b24c80cb2aa3b97b98f5ad538d4c5c3d1a6c43b7de08d6a2046c2b9aac
+  clang-uml-yamlcpp.patch: sha256:fd29f49f116f7910a2a6f20bf6760b706935562213b8de9f2ebb1c1fdd888a1a

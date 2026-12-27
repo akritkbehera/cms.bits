@@ -1,0 +1,5 @@
+# checksums/data-recomuon-l3trackfinder.checksum
+# Re-generate with:  bits checksums --write data-RecoMuon-L3TrackFinder
+
+sources:
+  https://github.com/cms-data/RecoMuon-L3TrackFinder/archive/refs/tags/V00-00-01.tar.gz: sha256:b3ba07f14628b84920a6850ac5873a792a9a8d94d0cd14ce887e3dbede4fd80b

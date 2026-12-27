@@ -1,0 +1,5 @@
+# checksums/data-generatorinterface-reggegribovpartonmcinterface.checksum
+# Re-generate with:  bits checksums --write data-GeneratorInterface-ReggeGribovPartonMCInterface
+
+sources:
+  https://github.com/cms-data/GeneratorInterface-ReggeGribovPartonMCInterface/archive/refs/tags/V00-00-02.tar.gz: sha256:33701b0541d4c28c4e73bcf3e17fba2d28b21fa134379fd91e0346ac519f3ec0

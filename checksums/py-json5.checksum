@@ -1,0 +1,5 @@
+# checksums/py-json5.checksum
+# Re-generate with:  bits checksums --write py-json5
+
+sources:
+  pip://json5/0.17.3?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/json5-0.17.3.tar.gz: sha256:8d0278ad34ebaa9c3af76d9519274811830224a2d1cd5af156dbd067f461b8a4

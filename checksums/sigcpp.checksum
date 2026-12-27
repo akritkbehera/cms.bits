@@ -1,0 +1,5 @@
+# checksums/sigcpp.checksum
+# Re-generate with:  bits checksums --write sigcpp
+
+sources:
+  https://github.com/libsigcplusplus/libsigcplusplus/archive/refs/tags/3.2.0.tar.gz: sha256:f9c36331b5d5ac7a1651477288f47eec51394c03ade8bb1a05d1c46eac5f77e7

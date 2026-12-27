@@ -1,0 +1,5 @@
+# checksums/py-astroid.checksum
+# Re-generate with:  bits checksums --write py-astroid
+
+sources:
+  pip://astroid/4.4.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/astroid-4.4.1.tar.gz: sha256:952df3bf8027f232a88cbb723d76add49f3f1a6a6876052489154b835095c82b

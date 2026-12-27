@@ -1,0 +1,8 @@
+# checksums/pacparser.checksum
+# Re-generate with:  bits checksums --write pacparser
+
+sources:
+  https://github.com/manugarg/pacparser/archive/refs/tags/v1.5.0.tar.gz: sha256:2601a0e58e87caba6f4866aebefde2f5a44a277c05f01f17541ba8857c7a566e
+
+patches:
+  pacparser-pymod-install.patch: sha256:59cd2ddb1990b21e73e9170a8a117fba33441e1645c272cbbb45a20e4437bcfa

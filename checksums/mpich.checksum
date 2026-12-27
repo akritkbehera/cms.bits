@@ -1,0 +1,5 @@
+# checksums/mpich.checksum
+# Re-generate with:  bits checksums --write mpich
+
+sources:
+  git+https://github.com/pmodels/mpich.git?obj=4.3.x/15f59ab2b740539472dfd130f7fe01b61c28bba4&export=mpich-v4.3.2&submodules=1&output=/mpich-v4.3.2.tar.gz: sha256tree:3cc5ee8f86551aabb7c09732258a2e5447e94d39596f2cb405eaee77c905744d

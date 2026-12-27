@@ -1,0 +1,5 @@
+# checksums/py-urllib3.checksum
+# Re-generate with:  bits checksums --write py-urllib3
+
+sources:
+  pip://urllib3/2.8.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/urllib3-2.8.0.tar.gz: sha256:63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63

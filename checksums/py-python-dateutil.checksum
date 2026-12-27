@@ -1,0 +1,5 @@
+# checksums/py-python-dateutil.checksum
+# Re-generate with:  bits checksums --write py-python-dateutil
+
+sources:
+  pip://python-dateutil/4.0.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/python-dateutil-4.0.0.tar.gz: sha256:d7295ff14fdc0f92f662100bfb6c551d160ca090f2939f1ec5b9794265c03f06

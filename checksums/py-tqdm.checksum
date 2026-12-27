@@ -1,0 +1,5 @@
+# checksums/py-tqdm.checksum
+# Re-generate with:  bits checksums --write py-tqdm
+
+sources:
+  pip://tqdm/4.70.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/tqdm-4.70.1.tar.gz: sha256:cefd0eca11b2a37a3aee776544d4f4ae913f02688135b5556b8788dfa474afc4

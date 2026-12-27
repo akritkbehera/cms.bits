@@ -1,0 +1,5 @@
+# checksums/py-idna.checksum
+# Re-generate with:  bits checksums --write py-idna
+
+sources:
+  pip://idna/3.21?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/idna-3.21.tar.gz: sha256:13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb

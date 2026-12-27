@@ -1,0 +1,5 @@
+# checksums/py-httpx.checksum
+# Re-generate with:  bits checksums --write py-httpx
+
+sources:
+  pip://httpx/0.29.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/httpx-0.29.0.tar.gz: sha256:700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593

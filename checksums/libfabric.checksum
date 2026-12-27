@@ -1,0 +1,5 @@
+# checksums/libfabric.checksum
+# Re-generate with:  bits checksums --write libfabric
+
+sources:
+  https://github.com/ofiwg/libfabric/archive/v2.7.0.tar.gz: sha256:1195ba555ae5c56b79d1ced20ed59e17a7d4fcb3213a22415368302c9792063f

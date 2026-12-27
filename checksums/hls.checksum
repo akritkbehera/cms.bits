@@ -1,0 +1,5 @@
+# checksums/hls.checksum
+# Re-generate with:  bits checksums --write hls
+
+sources:
+  git+https://github.com/cms-externals/HLS_arbitrary_Precision_Types.git?obj=cms/200a9ae/22a05fb9800df94678e642099c5c8e57fc2edb71&export=hls-2025.05&output=/hls-2025.05-22a05fb9800df94678e642099c5c8e57fc2edb71.tgz: sha256tree:e388d1d6e02b6bcff4c5348b1c0cbe1b7a9932f1beb1fb77129e5dcab295e986

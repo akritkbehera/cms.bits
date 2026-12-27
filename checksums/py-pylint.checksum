@@ -1,0 +1,5 @@
+# checksums/py-pylint.checksum
+# Re-generate with:  bits checksums --write py-pylint
+
+sources:
+  pip://pylint/4.1.5?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/pylint-4.1.5.tar.gz: sha256:e6f1b42eefe7ac926ea0eb50f9528466610e6d77144a3e32357b992aa1adc6d5

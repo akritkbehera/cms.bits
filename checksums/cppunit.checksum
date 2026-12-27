@@ -1,0 +1,5 @@
+# checksums/cppunit.checksum
+# Re-generate with:  bits checksums --write cppunit
+
+sources:
+  git+https://git.libreoffice.org/cppunit?obj=master/2b72f2b3ef94452ae649fc6a44bec049f1acb173&export=cppunit-1.15.x&output=/cppunit-1.15.x.tgz: sha256tree:cc93c8d26d6fd08ffeb4c5961243fca580c82fad4797027972318f59cd7ee679

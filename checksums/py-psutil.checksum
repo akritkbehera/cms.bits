@@ -1,0 +1,5 @@
+# checksums/py-psutil.checksum
+# Re-generate with:  bits checksums --write py-psutil
+
+sources:
+  pip://psutil/7.2.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/psutil-7.2.2.tar.gz: sha256:0746f5f8d406af344fd547f1c8daa5f5c33dbc293bb8d6a16d80b4bb88f59372

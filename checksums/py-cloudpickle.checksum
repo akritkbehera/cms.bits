@@ -1,0 +1,5 @@
+# checksums/py-cloudpickle.checksum
+# Re-generate with:  bits checksums --write py-cloudpickle
+
+sources:
+  pip://cloudpickle/3.1.3?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/cloudpickle-3.1.3.tar.gz: sha256:cbe9fde14429a5db009ea05ce94e5182cf998c97b96918d50c10f73f9c2f4f33

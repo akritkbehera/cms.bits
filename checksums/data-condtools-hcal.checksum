@@ -1,0 +1,5 @@
+# checksums/data-condtools-hcal.checksum
+# Re-generate with:  bits checksums --write data-CondTools-Hcal
+
+sources:
+  https://github.com/cms-data/CondTools-Hcal/archive/refs/tags/V00-02-00.tar.gz: sha256:07e2365eae87cce072098f3f2e59ed1c5397aeada1c145b2d8e2c48f8b5fb872

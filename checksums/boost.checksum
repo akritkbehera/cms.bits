@@ -1,0 +1,8 @@
+# checksums/boost.checksum
+# Re-generate with:  bits checksums --write boost
+
+sources:
+  https://archives.boost.io/release/1.93.0/source/boost_1_93_0.tar.gz: sha256:63439228b95bae035ca1c61c3e30fce9d85ffd1adb3ccb759ef99f017b9aa9c2
+
+patches:
+  boost-cms-fixes.patch: sha256:8942622a6d2de9eb1ad5eaf808adb575a2fa14e426a553321917a29dc4c5966f

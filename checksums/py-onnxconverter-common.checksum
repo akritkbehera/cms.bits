@@ -1,0 +1,5 @@
+# checksums/py-onnxconverter-common.checksum
+# Re-generate with:  bits checksums --write py-onnxconverter-common
+
+sources:
+  pip://onnxconverter-common/1.16.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--only-binary=:all:&pip=pip3&output=/onnxconverter_common-1.16.0-py2.py3-none-any.whl: sha256:df39ee96f17fff119dff10dd245467651b60b9e8a96020eb93402239794852f7

@@ -1,0 +1,9 @@
+# checksums/triton-inference-client.checksum
+# Re-generate with:  bits checksums --write triton-inference-client
+
+sources:
+  git+https://github.com/triton-inference-server/client.git?obj=r22.08/b4f10a4650a6c3acd0065f063fd1b9c258f10b73&export=triton-inference-client-2.25.0&output=/triton-inference-client-2.25.0.tgz: sha256tree:9e7076a843dddfbe39ee9fb667968640638a383257089ce05e97fb2102a6747c
+  git+https://github.com/triton-inference-server/common.git?obj=r22.08/d5c561841e9bd0818c40e5153bdb88e98725ee79&export=common-2.25.0&output=/common-2.25.0.tgz: sha256tree:5f0ec2ac3224c92fff8538bca6b379e3d0a5d09fdd08d0c73e11207fa4ad25de
+
+patches:
+  triton-inference-client-uint8.patch: sha256:a9ec8caccd5e9061f3446e38b197f374062450033337e60b9e076143e003d866

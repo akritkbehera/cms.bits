@@ -1,0 +1,5 @@
+# checksums/py-python-sbom.checksum
+# Re-generate with:  bits checksums --write py-python-sbom
+
+sources:
+  pip://python-sbom/0.5.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/python-sbom-0.5.0.tar.gz: sha256:fc7b2c46fa40f52e587ac59cada775e83dcac231fafa90b7a71c3554527ddfb6

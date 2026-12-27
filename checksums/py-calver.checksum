@@ -1,0 +1,5 @@
+# checksums/py-calver.checksum
+# Re-generate with:  bits checksums --write py-calver
+
+sources:
+  pip://calver/2025.10.20?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/calver-2025.10.20.tar.gz: sha256:c98b376c2424642224d456b2f70c51402343e008c63d204634665e1a2a2835f5

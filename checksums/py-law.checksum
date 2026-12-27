@@ -1,0 +1,5 @@
+# checksums/py-law.checksum
+# Re-generate with:  bits checksums --write py-law
+
+sources:
+  pip://law/0.2.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/law-0.2.1.tar.gz: sha256:fd09eed70cb324db2e170ade8578b18969b7684712b86b7798152a641aa8ff67

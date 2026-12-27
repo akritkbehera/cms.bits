@@ -1,0 +1,5 @@
+# checksums/py-fire.checksum
+# Re-generate with:  bits checksums --write py-fire
+
+sources:
+  pip://fire/0.7.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/fire-0.7.1.tar.gz: sha256:3b208f05c736de98fb343310d090dcc4d8c78b2a89ea4f32b837c586270a9cbf

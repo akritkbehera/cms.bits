@@ -1,0 +1,5 @@
+# checksums/py-uc-micro-py.checksum
+# Re-generate with:  bits checksums --write py-uc-micro-py
+
+sources:
+  pip://uc-micro-py/2.0.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/uc-micro-py-2.0.0.tar.gz: sha256:c53691e495c8db60e16ffc4861a35469b0ba0821fe409a8a7a0a71864d33a811

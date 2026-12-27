@@ -1,0 +1,5 @@
+# checksums/data-dataformats-l1tglobal.checksum
+# Re-generate with:  bits checksums --write data-DataFormats-L1TGlobal
+
+sources:
+  https://github.com/cms-data/DataFormats-L1TGlobal/archive/refs/tags/V00-03-00.tar.gz: sha256:d2446447be88e9e9b7cb7a99177980568557c261b2cc47b153f9ffd3ee6c60be

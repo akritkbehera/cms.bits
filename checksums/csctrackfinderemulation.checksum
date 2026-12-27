@@ -1,0 +1,5 @@
+# checksums/csctrackfinderemulation.checksum
+# Re-generate with:  bits checksums --write CSCTrackFinderEmulation
+
+sources:
+  git+https://github.com/cms-externals/CSCTrackFinderEmulation.git?obj=cms/CMSSW_8_1_X/8c0287fde4739d96fd3fd4a03e5ce5e6b986052e&export=CSCTrackFinderEmulation-1.2&output=/CSCTrackFinderEmulation-1.2.tgz: sha256tree:3d710a7fc5fa2438a2590d4970ff1690902b06872dc9f57973975d599a64426c

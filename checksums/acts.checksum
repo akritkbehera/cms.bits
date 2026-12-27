@@ -1,0 +1,5 @@
+# checksums/acts.checksum
+# Re-generate with:  bits checksums --write acts
+
+sources:
+  git+https://github.com/acts-project/acts.git?obj=main/v46.8.1&export=acts-46.8.1&output=/acts-46.8.1-v46.8.1.tgz: sha256tree:6ff18ce0d5f3676d6e5beebf5ae1d201fa2709a44b997879d7ba3e9143e3761f

@@ -1,0 +1,5 @@
+# checksums/py-google-pasta.checksum
+# Re-generate with:  bits checksums --write py-google-pasta
+
+sources:
+  pip://google-pasta/0.2.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/google-pasta-0.2.0.tar.gz: sha256:c9f2c8dfc8f96d0d5808299920721be30c9eec37f2389f28904f454565c8a16e

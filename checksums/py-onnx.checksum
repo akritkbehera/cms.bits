@@ -1,0 +1,5 @@
+# checksums/py-onnx.checksum
+# Re-generate with:  bits checksums --write py-onnx
+
+sources:
+  pip://onnx/1.23.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/onnx-1.23.2.tar.gz: sha256:008cb0467b2bbee41448acc7da8b6f4e704624cb0d327a2d5adafc7ce19bc5b8

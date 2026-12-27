@@ -1,0 +1,5 @@
+# checksums/py-jupyter-packaging.checksum
+# Re-generate with:  bits checksums --write py-jupyter-packaging
+
+sources:
+  pip://jupyter-packaging/0.12.3?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/jupyter-packaging-0.12.3.tar.gz: sha256:9d9b2b63b97ffd67a8bc5391c32a421bc415b264a32c99e4d8d8dd31daae9cf4

@@ -1,0 +1,8 @@
+# checksums/frontier_client.checksum
+# Re-generate with:  bits checksums --write frontier_client
+
+sources:
+  http://frontier.cern.ch/dist/frontier_client__2.10.2__src.tar.gz: sha256:9354d9a8c71512c8442b1f50b2fd48b67c7536b2f1c5252102f3f14bc1ebc5bf
+
+patches:
+  frontier_client_py312.patch: sha256:95f34b5b4401f273b68003accff5c4c2894a3039a17099964b06b36bfedf976e

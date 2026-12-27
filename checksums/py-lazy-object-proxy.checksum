@@ -1,0 +1,5 @@
+# checksums/py-lazy-object-proxy.checksum
+# Re-generate with:  bits checksums --write py-lazy-object-proxy
+
+sources:
+  pip://lazy-object-proxy/1.13.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/lazy-object-proxy-1.13.0.tar.gz: sha256:ce34046cb021d69c72d05ddb83821ecfd4d2d0a5d43a93c5cd01c9e34779cf14

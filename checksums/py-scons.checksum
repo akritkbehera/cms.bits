@@ -1,0 +1,5 @@
+# checksums/py-scons.checksum
+# Re-generate with:  bits checksums --write py-scons
+
+sources:
+  pip://scons/4.11.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/scons-4.11.1.tar.gz: sha256:4210d1a80a62e986029208117991b6347ccaaaab37b67463a3ff31ee065dc487

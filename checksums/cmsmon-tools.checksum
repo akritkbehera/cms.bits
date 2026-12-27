@@ -1,0 +1,13 @@
+# checksums/cmsmon-tools.checksum
+# Re-generate with:  bits checksums --write cmsmon-tools
+
+sources:
+  https://github.com/aquasecurity/trivy/releases/download/v0.21.1/trivy_0.21.1_Linux-64bit.tar.gz: sha256:4900136f41c713ce8d202e9aa055543a11e56bc280bc864719d4343dc2d3e696
+  https://github.com/dmwm/CMSMonitoring/releases/download/go-0.6.7/cmsmon-tools.tar.gz: sha256:5aaac749c6c36366768d7d1a1dd8653f5cd12bfd4387228214c49f14d1a3abc2
+  https://github.com/prometheus/alertmanager/releases/download/v0.23.0/alertmanager-0.23.0.linux-amd64.tar.gz: sha256:77793c4d9bb92be98f7525f8bc50cb8adb8c5de2e944d5500e90ab13918771fc
+  https://github.com/prometheus/prometheus/releases/download/v2.31.1/prometheus-2.31.1.linux-amd64.tar.gz: sha256:7852dc11cfaa039577c1804fe6f082a07c5eb06be50babcffe29214aedf318b3
+  https://github.com/stern/stern/releases/download/v1.22.0/stern_1.22.0_linux_amd64.tar.gz: sha256:6eff028d104b53c8a53c3af752a52292ddb2024b469ce5ab05aee2f0954bde72
+  https://github.com/vkuznet/auth-proxy-server/releases/download/0.2.15/auth-proxy-tools_amd64.tar.gz: sha256:9c166172c157277b4c5b1a885766985c228b6d4c260c124dd0ab3bab8639feb8
+  https://github.com/vkuznet/gocurl/releases/download/0.0.4/gocurl-tools.tar.gz: sha256:00aba5b67574fc1fdb11c5b5a6e1a0bb2486323d167f50eb8ac11b4b6a6da960
+  https://github.com/vkuznet/hey/releases/download/0.0.2/hey-tools.tar.gz: sha256:fa807b2b52e6a9b5f4396a077ae94d60d5c652e41991537e856b4aa845135540
+  https://github.com/vkuznet/k8s_info/releases/download/0.0.1/k8s_info-tools.tar.gz: sha256:5a5493f3d11fcd0455ec0f2c184ee5b6a65468ead4b3aadd8bded6ef601762cd

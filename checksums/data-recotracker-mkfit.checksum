@@ -1,0 +1,5 @@
+# checksums/data-recotracker-mkfit.checksum
+# Re-generate with:  bits checksums --write data-RecoTracker-MkFit
+
+sources:
+  https://github.com/cms-data/RecoTracker-MkFit/archive/refs/tags/V00-20-03.tar.gz: sha256:e12cdfefd5e410e99ced8dbd3ba56c86a76c5114d02d07c2ff0501f56ca702e8

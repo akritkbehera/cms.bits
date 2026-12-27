@@ -1,0 +1,5 @@
+# checksums/py-locket.checksum
+# Re-generate with:  bits checksums --write py-locket
+
+sources:
+  pip://locket/1.0.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/locket-1.0.0.tar.gz: sha256:5c0d4c052a8bbbf750e056a8e65ccd309086f4f0f18a2eac306a8dfa4112a632

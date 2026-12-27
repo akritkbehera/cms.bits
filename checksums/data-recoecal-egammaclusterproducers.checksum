@@ -1,0 +1,5 @@
+# checksums/data-recoecal-egammaclusterproducers.checksum
+# Re-generate with:  bits checksums --write data-RecoEcal-EgammaClusterProducers
+
+sources:
+  https://github.com/cms-data/RecoEcal-EgammaClusterProducers/archive/refs/tags/V00-04-00.tar.gz: sha256:5b73143ac95603cb061cb983cb96caf9dadab86b5591e3db10aad13d7949cebf

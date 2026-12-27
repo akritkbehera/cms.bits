@@ -1,0 +1,5 @@
+# checksums/py-executing.checksum
+# Re-generate with:  bits checksums --write py-executing
+
+sources:
+  pip://executing/2.3.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/executing-2.3.0.tar.gz: sha256:15919cb5d667e5cb4e099511971d00d659573fff2dd5c4e6cd8b71636c7858d2

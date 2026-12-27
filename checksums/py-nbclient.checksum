@@ -1,0 +1,5 @@
+# checksums/py-nbclient.checksum
+# Re-generate with:  bits checksums --write py-nbclient
+
+sources:
+  pip://nbclient/0.11.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/nbclient-0.11.0.tar.gz: sha256:04a134a5b087f2c5887f228aca155db50169b8cd9334dee6942c8e927e56081a

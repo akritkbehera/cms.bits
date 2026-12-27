@@ -1,0 +1,5 @@
+# checksums/tauolapp.checksum
+# Re-generate with:  bits checksums --write tauolapp
+
+sources:
+  http://tauolapp.web.cern.ch/tauolapp/resources/TAUOLA.1.1.8/TAUOLA.1.1.8-LHC.tar.gz: sha256:3f734e8a967682869cca2c1ffebd3e055562613c40853cc81820d8b666805ed5

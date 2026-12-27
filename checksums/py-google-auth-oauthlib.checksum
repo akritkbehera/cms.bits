@@ -1,0 +1,5 @@
+# checksums/py-google-auth-oauthlib.checksum
+# Re-generate with:  bits checksums --write py-google-auth-oauthlib
+
+sources:
+  pip://google-auth-oauthlib/1.5.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/google-auth-oauthlib-1.5.0.tar.gz: sha256:b351107c7dd9017f426cbb0272ea1bc04f469020fd18f4443c7d40362e0b1510

@@ -1,0 +1,5 @@
+# checksums/py-tblib.checksum
+# Re-generate with:  bits checksums --write py-tblib
+
+sources:
+  pip://tblib/3.2.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/tblib-3.2.2.tar.gz: sha256:e9a652692d91bf4f743d4a15bc174c0b76afc750fe8c7b6d195cc1c1d6d2ccec

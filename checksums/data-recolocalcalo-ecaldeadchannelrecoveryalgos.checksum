@@ -1,0 +1,5 @@
+# checksums/data-recolocalcalo-ecaldeadchannelrecoveryalgos.checksum
+# Re-generate with:  bits checksums --write data-RecoLocalCalo-EcalDeadChannelRecoveryAlgos
+
+sources:
+  https://github.com/cms-data/RecoLocalCalo-EcalDeadChannelRecoveryAlgos/archive/refs/tags/V01-01-00.tar.gz: sha256:917642ab501beaaac4282fb52224e52883094100352875c1e8b3ee10bed6667a

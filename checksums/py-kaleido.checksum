@@ -1,0 +1,5 @@
+# checksums/py-kaleido.checksum
+# Re-generate with:  bits checksums --write py-kaleido
+
+sources:
+  pip://kaleido/1.5.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/kaleido-1.5.2.tar.gz: sha256:a1231ec1219783d7db2a58aeaccc4bee0783500fed0a5f1fe598fb54fbb67670

@@ -1,0 +1,5 @@
+# checksums/py-mplhep-data.checksum
+# Re-generate with:  bits checksums --write py-mplhep-data
+
+sources:
+  pip://mplhep-data/0.1.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/mplhep-data-0.1.0.tar.gz: sha256:bf9cdcc65c3a9ce7d8f0e3078ff659ef3fcfde119e625a0f71f21b06edabc4c9

@@ -1,0 +1,8 @@
+# checksums/py-tensorflow-io-gcs-filesystem.checksum
+# Re-generate with:  bits checksums --write py-tensorflow-io-gcs-filesystem
+
+sources:
+  git+https://github.com/tensorflow/io?obj=master/v0.37.1&export=py-tensorflow-io-gcs-filesystem-0.37.1&output=/source.tar.gz: sha256tree:3501e7961e48f6fd7d1b9fac9357111c2fd4ed1004698c4795f65344e24e71d1
+
+patches:
+  py-tensorflow-io-gcs-filesystem.patch: sha256:a262269b9bbe348f3423913480394611ea3c44fdd6cd6b6ea0ce931ba8ee8c61

@@ -1,0 +1,5 @@
+# checksums/py-multidict.checksum
+# Re-generate with:  bits checksums --write py-multidict
+
+sources:
+  pip://multidict/7.2.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/multidict-7.2.1.tar.gz: sha256:e8af3e6f1bdbc31fd762b094133b478b89988eaebc63cbe82b1d9e3bbd15cede

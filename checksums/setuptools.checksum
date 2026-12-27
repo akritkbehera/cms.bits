@@ -1,0 +1,5 @@
+# checksums/setuptools.checksum
+# Re-generate with:  bits checksums --write setuptools
+
+sources:
+  https://github.com/pypa/setuptools/archive/v84.2.1.tar.gz: sha256:99f6fbe42e4857bf52f43915a9505e2a9d1439f9c7652823a22822fd73d35bb0

@@ -1,0 +1,5 @@
+# checksums/log4cplus.checksum
+# Re-generate with:  bits checksums --write log4cplus
+
+sources:
+  https://github.com/log4cplus/log4cplus/releases/download/REL_2_0_7/log4cplus-2.0.7.tar.gz: sha256:086451c7e7c582862cbd6c60d87bb6d9d63c4b65321dba85fa71766382f7ec6d

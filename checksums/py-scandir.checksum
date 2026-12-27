@@ -1,0 +1,5 @@
+# checksums/py-scandir.checksum
+# Re-generate with:  bits checksums --write py-scandir
+
+sources:
+  pip://scandir/1.10.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/scandir-1.10.0.tar.gz: sha256:4d4631f6062e658e9007ab3149a9b914f3548cb38bfb021c64f39a025ce578ae

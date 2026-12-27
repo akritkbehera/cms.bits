@@ -1,0 +1,5 @@
+# checksums/cluestering.checksum
+# Re-generate with:  bits checksums --write CLUEstering
+
+sources:
+  git+https://gitlab.cern.ch/kalos/CLUEstering.git?obj=main/aebfb526ce00b5dbf678c4df02b3c4ef82f1c0cd&export=CLUEstering-2.14.3-aebfb52&output=/CLUEstering-2.14.3-aebfb52-aebfb526ce00b5dbf678c4df02b3c4ef82f1c0cd.tgz: sha256tree:71de3315e822aecd1e0c413f6cac711f66a13c987f7ab50dbafdfa7516d296fc

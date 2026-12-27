@@ -1,0 +1,5 @@
+# checksums/professor2.checksum
+# Re-generate with:  bits checksums --write professor2
+
+sources:
+  git+https://gitlab.com/hepcedar/professor.git?obj=main/professor-2.4.2&export=professor-2.4.2&output=/professor-2.4.2.tgz: sha256tree:c6bcefb4dbe41e2e51274775a6547a8253c4c5edf939597ee1cf313c5b6152ca

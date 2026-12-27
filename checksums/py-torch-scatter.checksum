@@ -1,0 +1,5 @@
+# checksums/py-torch-scatter.checksum
+# Re-generate with:  bits checksums --write py-torch-scatter
+
+sources:
+  pip://torch-scatter/2.1.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/torch-scatter-2.1.2.tar.gz: sha256:69b3aa435f2424ac6a1bfb6ff702da6eb73b33ca0db38fb26989c74159258e47

@@ -1,0 +1,5 @@
+# checksums/py-appdirs.checksum
+# Re-generate with:  bits checksums --write py-appdirs
+
+sources:
+  pip://appdirs/1.4.4?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/appdirs-1.4.4.tar.gz: sha256:7d5d0167b2b1ba821647616af46a749d1c653740dd0d2415100fe26e27afdf41

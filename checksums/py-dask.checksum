@@ -1,0 +1,5 @@
+# checksums/py-dask.checksum
+# Re-generate with:  bits checksums --write py-dask
+
+sources:
+  pip://dask/2026.11.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/dask-2026.11.0.tar.gz: sha256:75448e361e733aff98a57e2075a2a2398329c60eb6c567a3aa35de91970f1c7e

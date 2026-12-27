@@ -1,0 +1,5 @@
+# checksums/data-recotracker-finaltrackselectors.checksum
+# Re-generate with:  bits checksums --write data-RecoTracker-FinalTrackSelectors
+
+sources:
+  https://github.com/cms-data/RecoTracker-FinalTrackSelectors/archive/refs/tags/V01-06-03.tar.gz: sha256:0a9ce0854ea2507a4ab35ac718709891811284c4f991e2de9d509c9c06c8b859

@@ -1,0 +1,5 @@
+# checksums/gdrcopy.checksum
+# Re-generate with:  bits checksums --write gdrcopy
+
+sources:
+  https://github.com/NVIDIA/gdrcopy/archive/v2.7.tar.gz: sha256:806d6d3a3dabb966cb699ca6f9f035ab333a43ac8c24838f8589f0ad6b1ceae9

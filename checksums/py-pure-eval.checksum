@@ -1,0 +1,5 @@
+# checksums/py-pure-eval.checksum
+# Re-generate with:  bits checksums --write py-pure-eval
+
+sources:
+  pip://pure-eval/0.2.4?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/pure-eval-0.2.4.tar.gz: sha256:260c2774686e651b79f8b8e7fc9d80b3599ea6a66334b47d5f4abb69fc2c0ea1

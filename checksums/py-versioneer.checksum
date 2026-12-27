@@ -1,0 +1,5 @@
+# checksums/py-versioneer.checksum
+# Re-generate with:  bits checksums --write py-versioneer
+
+sources:
+  pip://versioneer/0.30?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/versioneer-0.30.tar.gz: sha256:697506f246140c80859e5ea4b1433fd80eff649a806e7cfc853f64fb3fc056a8

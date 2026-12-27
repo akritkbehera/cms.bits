@@ -1,0 +1,5 @@
+# checksums/py-iminuit.checksum
+# Re-generate with:  bits checksums --write py-iminuit
+
+sources:
+  pip://iminuit/2.33.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/iminuit-2.33.0.tar.gz: sha256:275f3daa1d4f8c33579b96276d7c5fb680a7cfb6fb8bea9a4245a1500d5d328b

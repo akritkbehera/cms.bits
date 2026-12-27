@@ -1,0 +1,5 @@
+# checksums/py-lockfile.checksum
+# Re-generate with:  bits checksums --write py-lockfile
+
+sources:
+  pip://lockfile/0.12.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/lockfile-0.12.2.tar.gz: sha256:6aed02de03cba24efabcd600b30540140634fc06cfa603822d508d5361e9f799

@@ -1,0 +1,5 @@
+# checksums/py-schema.checksum
+# Re-generate with:  bits checksums --write py-schema
+
+sources:
+  pip://schema/0.7.8?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/schema-0.7.8.tar.gz: sha256:e86cc08edd6fe6e2522648f4e47e3a31920a76e82cce8937535422e310862ab5

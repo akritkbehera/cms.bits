@@ -1,0 +1,5 @@
+# checksums/davix.checksum
+# Re-generate with:  bits checksums --write davix
+
+sources:
+  git+https://github.com/cern-fts/davix.git?obj=devel/R_0_8_9&export=davix-0.8.9&submodules=1&output=/davix-0.8.9.tgz: sha256tree:89500a988d222b4dd2215dd95c41973e0b29d288713bde71ab6d781f8dbf52f9

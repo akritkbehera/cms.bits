@@ -1,0 +1,5 @@
+# checksums/data-recoegamma-photonidentification.checksum
+# Re-generate with:  bits checksums --write data-RecoEgamma-PhotonIdentification
+
+sources:
+  https://github.com/cms-data/RecoEgamma-PhotonIdentification/archive/refs/tags/V01-09-00.tar.gz: sha256:7d3be5e4e9dec8e3483a9d885e9331c72635e349fa2be94c22e7f153dea7fc09

@@ -1,0 +1,8 @@
+# checksums/rdma-core.checksum
+# Re-generate with:  bits checksums --write rdma-core
+
+sources:
+  https://github.com/linux-rdma/rdma-core/releases/download/v66.0/rdma-core-66.0.tar.gz: sha256:a03fadbb2b523505743ff00f4e0f86d3bfd6e0beacf330357b1dfa8fbd9d246b
+
+patches:
+  rdma-core-VERBS_CONFIG_DIR.patch: sha256:3fb01ea4b28a22fd5fb45521be33015463a23a8afa2c005c0116c297840ff8b2

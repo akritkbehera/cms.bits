@@ -1,0 +1,5 @@
+# checksums/py-jaraco-context.checksum
+# Re-generate with:  bits checksums --write py-jaraco-context
+
+sources:
+  pip://jaraco-context/6.1.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/jaraco-context-6.1.2.tar.gz: sha256:f1a6c9d391e661cc5b8d39861ff077a7dc24dc23833ccee564b234b81c82dfe3

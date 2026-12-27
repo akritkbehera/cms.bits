@@ -1,0 +1,5 @@
+# checksums/data-dataformats-sistripcluster.checksum
+# Re-generate with:  bits checksums --write data-DataFormats-SiStripCluster
+
+sources:
+  https://github.com/cms-data/DataFormats-SiStripCluster/archive/refs/tags/V00-02-00.tar.gz: sha256:1b00948082169b5b38f00fb29649f76dae76e6ed701aacf4c175715c0dfe7239

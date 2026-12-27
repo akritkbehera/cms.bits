@@ -1,0 +1,8 @@
+# checksums/py-matplotlib.checksum
+# Re-generate with:  bits checksums --write py-matplotlib
+
+sources:
+  pip://matplotlib/3.11.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/matplotlib-3.11.2.tar.gz: sha256:cec596316640f2b394b8f0daa0ea61a8eae82d017b620b9f202befb972a59ea4
+
+patches:
+  matplotlib-freetype-slc7.patch: sha256:75a5ed5d760f49ffdabfe338c92f42ad12f779ef02bd084e00c5f6f4fd418bcc

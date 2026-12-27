@@ -1,0 +1,5 @@
+# checksums/mille.checksum
+# Re-generate with:  bits checksums --write mille
+
+sources:
+  https://gitlab.desy.de/millepede/Mille/-/archive/V01-01-03/mille-V01-01-03.tar.gz: sha256:3e93f8dbe3a4265e4205d9a2a7fe96358b6d7988969b47999ec175a660a9bdee

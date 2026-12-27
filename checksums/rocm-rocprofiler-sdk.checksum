@@ -1,0 +1,6 @@
+# checksums/rocm-rocprofiler-sdk.checksum
+# Re-generate with:  bits checksums --write rocm-rocprofiler-sdk
+
+patches:
+  rocm-rocprofiler-sdk.patch: sha256:833253b0a2845527a9ac1f0e659368714933f3af85bf4d99ff72cba0db6d7305
+  rocprofiler-sdk-use-installed-sha256.patch: sha256:a16595175201652a31b0d341eb32c56761d0f2f4452a967f96cfd13990ed6815

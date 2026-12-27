@@ -1,0 +1,5 @@
+# checksums/py-triton.checksum
+# Re-generate with:  bits checksums --write py-triton
+
+sources:
+  https://github.com/triton-lang/triton/releases/download/v3.9.0/triton-3.9.0.tar.gz: sha256:264f9a476ff0ca6616de06f0580dbb51e6e35709b9fc209ef8ed6fa689dd8d8d

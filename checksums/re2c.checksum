@@ -1,0 +1,5 @@
+# checksums/re2c.checksum
+# Re-generate with:  bits checksums --write re2c
+
+sources:
+  https://github.com/skvadrik/re2c/archive/1.0.1.tar.gz: sha256:45a7d948da0f1f4be5f97769c5bbf7bddd71d6d29bb52f030cbdc77282459a60

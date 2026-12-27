@@ -1,0 +1,5 @@
+# checksums/py-joblib.checksum
+# Re-generate with:  bits checksums --write py-joblib
+
+sources:
+  pip://joblib/1.6.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/joblib-1.6.0.tar.gz: sha256:2ccc96785b12046c08fd6d55839c12857831b54a3c1673ffadd2f04bfc4eda03

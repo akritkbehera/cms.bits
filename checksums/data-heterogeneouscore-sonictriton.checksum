@@ -1,0 +1,5 @@
+# checksums/data-heterogeneouscore-sonictriton.checksum
+# Re-generate with:  bits checksums --write data-HeterogeneousCore-SonicTriton
+
+sources:
+  https://github.com/cms-data/HeterogeneousCore-SonicTriton/archive/refs/tags/V00-03-00.tar.gz: sha256:0f6ea0dee86d29fc550edaeb76ee33a71dff0f6ce95591e5bafb15a5fd4109a0

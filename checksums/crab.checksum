@@ -1,0 +1,10 @@
+# checksums/crab.checksum
+# Re-generate with:  bits checksums --write crab
+
+sources:
+  https://raw.githubusercontent.com/cms-sw/cmsdist/f3861e7f41008a1649d2821eec79388c6eca8e1a/crab/crab-env.csh.file: sha256:addb41297aae40ef430d951a2d9d2200edd90d7e1db93bc232c133f9ae9ab17b
+  https://raw.githubusercontent.com/cms-sw/cmsdist/f3861e7f41008a1649d2821eec79388c6eca8e1a/crab/crab-env.sh.file: sha256:8123979cdc7dfc4743b1e0d279469c231a9462249dce72f65654dbbeda906c4d
+  https://raw.githubusercontent.com/cms-sw/cmsdist/f3861e7f41008a1649d2821eec79388c6eca8e1a/crab/crab-proxy-package.file: sha256:e4744cf291b0860e69c444944625e0c53906b3e279e454e5a68b84ad9f58497e
+  https://raw.githubusercontent.com/cms-sw/cmsdist/f3861e7f41008a1649d2821eec79388c6eca8e1a/crab/crab-setup.csh.file: sha256:ad58e594cb04eba61d0429abff1ad716382ae7fb1d43f26c97b14226119c5022
+  https://raw.githubusercontent.com/cms-sw/cmsdist/f3861e7f41008a1649d2821eec79388c6eca8e1a/crab/crab-setup.sh.file: sha256:c8031547b1ec5ef920e9053d615f4e6c55d90b9ebfc294c80c3130e18e6d740c
+  https://raw.githubusercontent.com/cms-sw/cmsdist/f3861e7f41008a1649d2821eec79388c6eca8e1a/crab/crab.sh.file: sha256:fd22c084c9b9b1aa8263d87ef48dddf6c7fef5ce2a4fc088b0426fa345ce3569

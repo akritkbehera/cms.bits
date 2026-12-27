@@ -1,0 +1,5 @@
+# checksums/py-pyasn1-modules.checksum
+# Re-generate with:  bits checksums --write py-pyasn1-modules
+
+sources:
+  pip://pyasn1-modules/0.4.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/pyasn1-modules-0.4.2.tar.gz: sha256:677091de870a80aae844b1ca6134f54652fa2c8c5a52aa396440ac3106e941e6

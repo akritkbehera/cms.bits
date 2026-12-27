@@ -1,0 +1,5 @@
+# checksums/gosam.checksum
+# Re-generate with:  bits checksums --write gosam
+
+sources:
+  git+https://github.com/gudrunhe/gosam.git?obj=master/2.1.0&export=gosam-2.1.0&output=/gosam-2.1.0.tgz: sha256tree:3b529a8ca732015dd09e28076fdcc6b2491bfcaf65d389ed22f8e6e6f84f65f7

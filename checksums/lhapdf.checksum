@@ -1,0 +1,6 @@
+# checksums/lhapdf.checksum
+# Re-generate with:  bits checksums --write lhapdf
+
+sources:
+  https://gitlab.com/hepcedar/lhapdf/-/archive/lhapdf-6.4.0/lhapdf-lhapdf-6.4.0.tar.gz: sha256:155702c36df46de30c5f7fa249193a9a0eea614191de1606301e06cd8062fc29
+  https://lhapdfsets.web.cern.ch/current/MSTW2008nlo68cl.tar.gz: sha256:98ec0541e80e223785bb6029ebf81e93ca5111da41d6565b3b5c4aa86d59bb5d

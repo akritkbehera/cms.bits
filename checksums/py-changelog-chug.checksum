@@ -1,0 +1,5 @@
+# checksums/py-changelog-chug.checksum
+# Re-generate with:  bits checksums --write py-changelog-chug
+
+sources:
+  pip://changelog-chug/0.0.3?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/changelog-chug-0.0.3.tar.gz: sha256:98ee1e8be75b6e9d512c35292c3c293a124541a4ec2014a6ec3cf33a3d265d2d

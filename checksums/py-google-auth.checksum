@@ -1,0 +1,5 @@
+# checksums/py-google-auth.checksum
+# Re-generate with:  bits checksums --write py-google-auth
+
+sources:
+  pip://google-auth/2.63.3?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/google-auth-2.63.3.tar.gz: sha256:88963208be0f9c55f54dd7901cbad9c99665be28ef8876a943a8fbaa4e540a4c

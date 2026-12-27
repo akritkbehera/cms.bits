@@ -1,0 +1,5 @@
+# checksums/data-recotracker-lstcore.checksum
+# Re-generate with:  bits checksums --write data-RecoTracker-LSTCore
+
+sources:
+  https://github.com/cms-data/RecoTracker-LSTCore/archive/refs/tags/V00-01-00.tar.gz: sha256:5e74e1c98e83e01352b0fb4e8ac45ff3677daab561309153273bd3c44e509280

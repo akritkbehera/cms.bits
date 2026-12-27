@@ -1,0 +1,5 @@
+# checksums/dwz.checksum
+# Re-generate with:  bits checksums --write dwz
+
+sources:
+  https://cmsrep.cern.ch/cmssw/download/dwz-0.16.tar.gz: sha256:475853e1b49e6ed8cc2d0a909c7a4fc1cc571ebccfc66278fd43342dbe27d50e

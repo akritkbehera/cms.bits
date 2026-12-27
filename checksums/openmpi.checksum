@@ -1,0 +1,8 @@
+# checksums/openmpi.checksum
+# Re-generate with:  bits checksums --write openmpi
+
+patches:
+  openmpi-setenv-fix.patch: sha256:699efa0d0a3c770faa7c73302913b45f6530ad3d047d22570aad649a241049cc
+
+sources:
+  git://github.com/open-mpi/ompi.git?obj=v5.0.x/v5.0.11&export=openmpi-5.0.11&submodules=1&output=/openmpi-5.0.11.tgz: sha256tree:09253a1adc35a9fbb24293093737ac3ddbeff069547309119510d4039095e23b

@@ -1,0 +1,5 @@
+# checksums/data-simpps-ppspixeldigiproducer.checksum
+# Re-generate with:  bits checksums --write data-SimPPS-PPSPixelDigiProducer
+
+sources:
+  https://github.com/cms-data/SimPPS-PPSPixelDigiProducer/archive/refs/tags/V00-00-02.tar.gz: sha256:735ab84eb50f0f3afb9f1714766d40384cc855a1bff519383cb8f6f702837e11

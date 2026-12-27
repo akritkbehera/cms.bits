@@ -1,0 +1,5 @@
+# checksums/py-namex.checksum
+# Re-generate with:  bits checksums --write py-namex
+
+sources:
+  pip://namex/0.1.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/namex-0.1.0.tar.gz: sha256:117f03ccd302cc48e3f5c58a296838f6b89c83455ab8683a1e85f2a430aa4306

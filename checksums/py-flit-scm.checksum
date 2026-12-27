@@ -1,0 +1,5 @@
+# checksums/py-flit-scm.checksum
+# Re-generate with:  bits checksums --write py-flit-scm
+
+sources:
+  pip://flit-scm/1.7.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/flit-scm-1.7.0.tar.gz: sha256:961bd6fb24f31bba75333c234145fff88e6de0a90fc0f7e5e7c79deca69f6bb2

@@ -1,0 +1,5 @@
+# checksums/libnl.checksum
+# Re-generate with:  bits checksums --write libnl
+
+sources:
+  git+https://github.com/thom311/libnl.git?obj=main/libnl3_12_0&export=libnl&output=/libnl-3.12.0.tar.gz: sha256tree:a16819105807765fbdb3dc7446e55dcfc5432141b59295edeee262068944cf41

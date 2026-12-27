@@ -1,0 +1,5 @@
+# checksums/xpmem.checksum
+# Re-generate with:  bits checksums --write xpmem
+
+sources:
+  https://github.com/hjelmn/xpmem/archive/8ef21a81de33397352c9d8973b0d3102c84c139a.tar.gz: sha256:1f8e845375c6a14d236f920730451f2f2dc6e173a13885c02055a51b26934e0e

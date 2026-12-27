@@ -1,0 +1,5 @@
+# checksums/py-markupsafe.checksum
+# Re-generate with:  bits checksums --write py-MarkupSafe
+
+sources:
+  https://pypi.io/packages/source/m/markupsafe/markupsafe-3.0.4.tar.gz: sha256:2e9ad7dd851bf45fab9f75cbff4cb493fee9979e8d8c7c9c3ee119022518edd6

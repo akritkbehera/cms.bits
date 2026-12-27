@@ -1,0 +1,5 @@
+# checksums/data-calibtracker-sistripdcs.checksum
+# Re-generate with:  bits checksums --write data-CalibTracker-SiStripDCS
+
+sources:
+  https://github.com/cms-data/CalibTracker-SiStripDCS/archive/refs/tags/V01-01-00.tar.gz: sha256:574c6aca516e1ace3cf6230685e567198c93b11b6e9b1aaa74087a37e9c0b4aa

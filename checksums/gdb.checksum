@@ -1,0 +1,8 @@
+# checksums/gdb.checksum
+# Re-generate with:  bits checksums --write gdb
+
+sources:
+  https://ftp.gnu.org/gnu/gdb/gdb-17.2.tar.gz: sha256:cb891b9a9f554cac972eea5368176b240640ae90b681aae84bf873a9501f0063
+
+patches:
+  gdb-disable-makeinfo.patch: sha256:e2c4137c235e61033b878dc66f56574d1add2464be030788dc11b759b377e313

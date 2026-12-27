@@ -1,0 +1,8 @@
+# checksums/pyquen.checksum
+# Re-generate with:  bits checksums --write pyquen
+
+sources:
+  https://github.com/akritkbehera/pyquen/archive/refs/tags/v1.5.4.tar.gz: sha256:5dbeb395f3f1a3211d3aa9a2c5ce5006d4bb384c89ca16fa90c5c8083c2558a8
+
+patches:
+  pyquen-gcc15.patch: sha256:559c680efcfa3526d364011c9823456971295dda0793b471a405505035a46500

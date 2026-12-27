@@ -1,0 +1,5 @@
+# checksums/py-flit.checksum
+# Re-generate with:  bits checksums --write py-flit
+
+sources:
+  pip://flit/4.2.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/flit-4.2.0.tar.gz: sha256:4ab00f544721a241b15e634648f1bfac7268a0ec637f106ce3150939c2e2f4d9

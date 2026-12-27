@@ -1,0 +1,5 @@
+# checksums/py-setuptools-rust.checksum
+# Re-generate with:  bits checksums --write py-setuptools-rust
+
+sources:
+  pip://setuptools-rust/1.14.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/setuptools-rust-1.14.0.tar.gz: sha256:506bcfa4431dfdc864b669e254c5573e309adce30802b2c41a736804d0450135

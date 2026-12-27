@@ -1,0 +1,5 @@
+# checksums/py-cmsml.checksum
+# Re-generate with:  bits checksums --write py-cmsml
+
+sources:
+  pip://cmsml/0.2.7?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/cmsml-0.2.7.tar.gz: sha256:d02d46e46119f4c1f21e476c034e80cc39671bf73766f4ea20087eaec1605b82

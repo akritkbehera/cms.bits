@@ -1,0 +1,5 @@
+# checksums/data-simtracker-sistripdigitizer.checksum
+# Re-generate with:  bits checksums --write data-SimTracker-SiStripDigitizer
+
+sources:
+  https://github.com/cms-data/SimTracker-SiStripDigitizer/archive/refs/tags/V01-01-00.tar.gz: sha256:c7ef8e89268399492d2adad15ae2a3beb79d2f0b4de9541736577ef395aa0108

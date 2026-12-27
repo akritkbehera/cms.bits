@@ -1,0 +1,5 @@
+# checksums/py-traitlets.checksum
+# Re-generate with:  bits checksums --write py-traitlets
+
+sources:
+  pip://traitlets/5.16.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/traitlets-5.16.1.tar.gz: sha256:ed900c2b631aa3a112811139fa97b8d2c3bad5e989656bba4b7e52c7852c18c1

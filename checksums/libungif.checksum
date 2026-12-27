@@ -1,0 +1,5 @@
+# checksums/libungif.checksum
+# Re-generate with:  bits checksums --write libungif
+
+sources:
+  https://sourceforge.net/projects/giflib/files/libungif-4.x/libungif-4.1.4/libungif-4.1.4.tar.gz/download: sha256:5e65e1e5deacd0cde489900dbf54c6c2ee2ebc818199e720dbad685d87abda3d

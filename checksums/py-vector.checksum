@@ -1,0 +1,5 @@
+# checksums/py-vector.checksum
+# Re-generate with:  bits checksums --write py-vector
+
+sources:
+  pip://vector/1.9.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/vector-1.9.0.tar.gz: sha256:72128b48b6a72af965babd63dccc5a110f0729e6404dcd8c5c75eaac31b80d84

@@ -1,0 +1,5 @@
+# checksums/py-scikit-build-core.checksum
+# Re-generate with:  bits checksums --write py-scikit-build-core
+
+sources:
+  pip://scikit-build-core/1.1.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/scikit-build-core-1.1.2.tar.gz: sha256:7893709119c5ab1be75cd10442383132c9433b9f104dacef5185949efbea7974

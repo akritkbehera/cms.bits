@@ -1,0 +1,5 @@
+# checksums/data-simtransport-hectorproducer.checksum
+# Re-generate with:  bits checksums --write data-SimTransport-HectorProducer
+
+sources:
+  https://github.com/cms-data/SimTransport-HectorProducer/archive/refs/tags/V01-00-01.tar.gz: sha256:d8fde77891f66a03904f255e630f8b361fd2407502d016d1b82255b5f02b6964

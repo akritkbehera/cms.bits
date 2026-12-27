@@ -1,0 +1,5 @@
+# checksums/data-iomc-input.checksum
+# Re-generate with:  bits checksums --write data-IOMC-Input
+
+sources:
+  https://github.com/cms-data/IOMC-Input/archive/refs/tags/V00-00-02.tar.gz: sha256:1cc653783ae3232841ad2d7c921168a68b8b8e4341de21fec7fbc26729ff7bb4

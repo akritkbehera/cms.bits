@@ -1,0 +1,8 @@
+# checksums/py-pyg-lib-cuda.checksum
+# Re-generate with:  bits checksums --write py-pyg-lib-cuda
+
+sources:
+  git+https://github.com/pyg-team/pyg-lib?obj=main/0.9.0&export=pyg-lib-0.9.0&submodules=1&output=/source.tar.gz: sha256tree:6aabdabf7194cfceead4ce9d88a45b6a4f157e84b17f9f06b830acb0d0745c19
+
+patches:
+  pyg-lib.patch: sha256:94d6832f29fd0602606b02c6412e164649a2b2bc4302eefdd4cdeb20fd827081

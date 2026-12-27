@@ -1,0 +1,5 @@
+# checksums/py-jupyter-events.checksum
+# Re-generate with:  bits checksums --write py-jupyter-events
+
+sources:
+  pip://jupyter-events/0.12.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/jupyter-events-0.12.1.tar.gz: sha256:faff25f77218335752f35f23c5fe6e4a392a7bd99a5939ccb9b8fbf594636cf3

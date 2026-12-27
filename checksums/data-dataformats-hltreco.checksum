@@ -1,0 +1,5 @@
+# checksums/data-dataformats-hltreco.checksum
+# Re-generate with:  bits checksums --write data-DataFormats-HLTReco
+
+sources:
+  https://github.com/cms-data/DataFormats-HLTReco/archive/refs/tags/V00-02-00.tar.gz: sha256:6238f28141303df7e6a608ae5e50f7f95f1535f9c2efd9c6b0a42430d2adf6d5

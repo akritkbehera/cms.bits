@@ -1,0 +1,5 @@
+# checksums/py-httpcore.checksum
+# Re-generate with:  bits checksums --write py-httpcore
+
+sources:
+  pip://httpcore/1.0.9?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/httpcore-1.0.9.tar.gz: sha256:6e34463af53fd2ab5d807f399a9b45ea31c3dfa2276f15a2c3f00afff6e176e8

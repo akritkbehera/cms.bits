@@ -1,0 +1,5 @@
+# checksums/scramv1.checksum
+# Re-generate with:  bits checksums --write SCRAMV1
+
+sources:
+  https://github.com/cms-sw/SCRAM/archive/e2896ac078bea7ab22ca2091f4c5839f29280667.tar.gz: sha256:6ec140768d48792ef910995ca405e1daf9c713b265e1a568357d818a3588c603

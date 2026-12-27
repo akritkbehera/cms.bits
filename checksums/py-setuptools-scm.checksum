@@ -1,0 +1,5 @@
+# checksums/py-setuptools-scm.checksum
+# Re-generate with:  bits checksums --write py-setuptools-scm
+
+sources:
+  pip://setuptools-scm/10.3.4?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/setuptools-scm-10.3.4.tar.gz: sha256:a69f28bfc245608781205e912faae437c2b2165773afa4e7b979d77447a69dd2

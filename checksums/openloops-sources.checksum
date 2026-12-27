@@ -1,0 +1,9 @@
+# checksums/openloops-sources.checksum
+# Re-generate with:  bits checksums --write openloops-sources
+
+sources:
+  git+https://github.com/cms-externals/openloops.git?obj=cms/v2.1.2/4247179369144b0134c7b8014a5d38a90dc9b6ba&export=openloops-2.1.2&output=/openloops-2.1.2-4247179369144b0134c7b8014a5d38a90dc9b6ba.tar.gz: sha256tree:0d767c475eb86e0d926f03cf5fbb242247ad145be64f2713943a39cf58c56588
+  https://raw.githubusercontent.com/cms-sw/cmsdist/refs/heads/IB/CMSSW_20_1_X/master/openloops-user.coll.file: sha256:ad84441b47bc01ea74487d153943d6bf9c6f2a1c40e6c158f9d0ce886ef29e4b
+
+patches:
+  openloops-urlopen2curl.patch: sha256:fb0d4b47c39d538cef17b7ce9c39c2fab5dea28ad03d3bbf55156e22663c5274

@@ -1,0 +1,5 @@
+# checksums/py-distlib.checksum
+# Re-generate with:  bits checksums --write py-distlib
+
+sources:
+  pip://distlib/0.4.4?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/distlib-0.4.4.tar.gz: sha256:ca4175b4ac7f71223cc30ed7248c45d2b38c2439d8ee6e498ab67ed63cf3508d

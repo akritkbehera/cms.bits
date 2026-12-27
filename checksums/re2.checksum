@@ -1,0 +1,5 @@
+# checksums/re2.checksum
+# Re-generate with:  bits checksums --write re2
+
+sources:
+  https://github.com/google/re2/archive/2021-06-01.tar.gz: sha256:26155e050b10b5969e986dab35654247a3b1b295e0532880b5a9c13c0a700ceb

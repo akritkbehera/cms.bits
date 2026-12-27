@@ -1,0 +1,5 @@
+# checksums/dyninst.checksum
+# Re-generate with:  bits checksums --write dyninst
+
+sources:
+  git+https://github.com/ROCm/dyninst.git?obj=dyninst_13/f6adfaf155ab0de83f912efb5b8b3a44b14d20c7&export=dyninst&output=/dyninst-13.0.0x.tgz: sha256tree:5292d826e63fc9b6ac4cb3faf15c06139fbdb9579e52b96337830eec6232517b

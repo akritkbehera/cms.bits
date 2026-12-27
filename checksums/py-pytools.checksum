@@ -1,0 +1,5 @@
+# checksums/py-pytools.checksum
+# Re-generate with:  bits checksums --write py-pytools
+
+sources:
+  pip://pytools/2026.1.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/pytools-2026.1.1.tar.gz: sha256:260e0d88c9a903c65cfe34fbe818764f44a3f96e722e1a3645ce4d596add22b1

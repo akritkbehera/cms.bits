@@ -1,0 +1,5 @@
+# checksums/py-colorama.checksum
+# Re-generate with:  bits checksums --write py-colorama
+
+sources:
+  pip://colorama/0.4.6?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/colorama-0.4.6.tar.gz: sha256:08695f5cb7ed6e0531a20572697297273c47b8cae5a63ffc6d6ed5c201be6e44

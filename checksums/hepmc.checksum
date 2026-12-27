@@ -1,0 +1,5 @@
+# checksums/hepmc.checksum
+# Re-generate with:  bits checksums --write hepmc
+
+sources:
+  https://github.com/cms-externals/hepmc/archive/97620c648f31c9129b42c0b38fe4bd1ddfee9cab.tar.gz: sha256:3b4aec0e3567bdd06c9bc78138f3833a4efebfc1ec03e631e65524ff51665639

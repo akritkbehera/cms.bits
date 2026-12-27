@@ -1,0 +1,5 @@
+# checksums/py-smmap.checksum
+# Re-generate with:  bits checksums --write py-smmap
+
+sources:
+  pip://smmap/5.0.3?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/smmap-5.0.3.tar.gz: sha256:4d9debb8b99007ae47165abc08670bd74cb74b5227dda7f643eccc4e9eb5642c

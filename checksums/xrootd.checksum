@@ -1,0 +1,5 @@
+# checksums/xrootd.checksum
+# Re-generate with:  bits checksums --write XRootD
+
+sources:
+  https://github.com/xrootd/xrootd/releases/download/v6.2.1/xrootd-6.2.1.tar.gz: sha256:43b974c4d2afb6a37687c2d81f0e61c1213fa46470c1da4b2b58e5d6319a6f26

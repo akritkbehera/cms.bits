@@ -1,0 +1,5 @@
+# checksums/py-requests-oauthlib.checksum
+# Re-generate with:  bits checksums --write py-requests-oauthlib
+
+sources:
+  pip://requests-oauthlib/2.0.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/requests-oauthlib-2.0.0.tar.gz: sha256:b3dffaebd884d8cd778494369603a9e7b58d29111bf6b41bdc2dcd87203af4e9

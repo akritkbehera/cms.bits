@@ -1,0 +1,5 @@
+# checksums/data-recomet-metpusubtraction.checksum
+# Re-generate with:  bits checksums --write data-RecoMET-METPUSubtraction
+
+sources:
+  https://github.com/cms-data/RecoMET-METPUSubtraction/archive/refs/tags/V01-03-00.tar.gz: sha256:b26c4a63d2e0d250591ef347d2a9f523e714f97262932516508d86ae15a3b2fa

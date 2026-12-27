@@ -1,0 +1,5 @@
+# checksums/py-rfc3339-validator.checksum
+# Re-generate with:  bits checksums --write py-rfc3339-validator
+
+sources:
+  pip://rfc3339-validator/0.1.4?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/rfc3339-validator-0.1.4.tar.gz: sha256:138a2abdf93304ad60530167e51d2dfb9549521a836871b88d7f4695d0022f6b

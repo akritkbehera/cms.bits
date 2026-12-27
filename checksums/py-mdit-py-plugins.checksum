@@ -1,0 +1,5 @@
+# checksums/py-mdit-py-plugins.checksum
+# Re-generate with:  bits checksums --write py-mdit-py-plugins
+
+sources:
+  pip://mdit-py-plugins/0.7.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/mdit-py-plugins-0.7.0.tar.gz: sha256:26d2179227aaf4d1dc7acffe7a738cbd15cade6b5a61cff0a2cbf9fed93efede

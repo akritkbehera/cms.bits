@@ -1,0 +1,5 @@
+# checksums/py-repoze-lru.checksum
+# Re-generate with:  bits checksums --write py-repoze-lru
+
+sources:
+  pip://repoze.lru/0.8?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/repoze.lru-0.8.tar.gz: sha256:a252408cd93fe670c88d6665b96fe5d42e071dba2507a1f21a1e609ae4fa891a

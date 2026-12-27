@@ -1,0 +1,5 @@
+# checksums/py-keras-preprocessing.checksum
+# Re-generate with:  bits checksums --write py-keras-preprocessing
+
+sources:
+  pip://keras-preprocessing/1.1.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/keras-preprocessing-1.1.2.tar.gz: sha256:add82567c50c8bc648c14195bf544a5ce7c1f76761536956c3d2978970179ef3

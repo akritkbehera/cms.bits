@@ -1,0 +1,5 @@
+# checksums/py-cffi.checksum
+# Re-generate with:  bits checksums --write py-cffi
+
+sources:
+  pip://cffi/2.1.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/cffi-2.1.1.tar.gz: sha256:dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be

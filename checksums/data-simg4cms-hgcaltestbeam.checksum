@@ -1,0 +1,5 @@
+# checksums/data-simg4cms-hgcaltestbeam.checksum
+# Re-generate with:  bits checksums --write data-SimG4CMS-HGCalTestBeam
+
+sources:
+  https://github.com/cms-data/SimG4CMS-HGCalTestBeam/archive/refs/tags/V01-00-00.tar.gz: sha256:2d367faac430f33cdc8247766ee517783fbf3a025dfb8cb92bea8183e875b5ef

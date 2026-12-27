@@ -1,0 +1,5 @@
+# checksums/py-platformdirs.checksum
+# Re-generate with:  bits checksums --write py-platformdirs
+
+sources:
+  pip://platformdirs/4.14.9?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/platformdirs-4.14.9.tar.gz: sha256:c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d

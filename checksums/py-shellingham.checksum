@@ -1,0 +1,5 @@
+# checksums/py-shellingham.checksum
+# Re-generate with:  bits checksums --write py-shellingham
+
+sources:
+  pip://shellingham/1.5.4?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/shellingham-1.5.4.tar.gz: sha256:8dbca0739d487e5bd35ab3ca4b36e11c4078f3a234bfce294b0a0291363404de

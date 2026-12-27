@@ -1,0 +1,5 @@
+# checksums/tinyxml2.checksum
+# Re-generate with:  bits checksums --write tinyxml2
+
+sources:
+  https://github.com/leethomason/tinyxml2/archive/11.0.0.tar.gz: sha256:5556deb5081fb246ee92afae73efd943c889cef0cafea92b0b82422d6a18f289

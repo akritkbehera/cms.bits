@@ -1,0 +1,5 @@
+# checksums/hipify.checksum
+# Re-generate with:  bits checksums --write hipify
+
+sources:
+  git+https://github.com/ROCm/HIPIFY.git?obj=amd-develop/therock-10.2&export=hipify&submodules=1&output=/hipify.tar.gz: sha256tree:c10e49c049a6155e9cd8410fd8871f0a4bb511799f018e12d8571228f9015b2d

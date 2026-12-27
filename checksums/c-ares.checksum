@@ -1,0 +1,5 @@
+# checksums/c-ares.checksum
+# Re-generate with:  bits checksums --write c-ares
+
+sources:
+  https://github.com/c-ares/c-ares/archive/cares-1_15_0.tar.gz: sha256:7deb7872cbd876c29036d5f37e30c4cbc3cc068d59d8b749ef85bb0736649f04

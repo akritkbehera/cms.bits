@@ -1,0 +1,5 @@
+# checksums/py-optree.checksum
+# Re-generate with:  bits checksums --write py-optree
+
+sources:
+  pip://optree/0.20.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/optree-0.20.0.tar.gz: sha256:c7403eb0f2b2a060a97803a8f52904212df85ed6cff4b0eeed9cc6e38c2cf88d

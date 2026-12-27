@@ -1,0 +1,5 @@
+# checksums/gbl_x86-64-v3.checksum
+# Re-generate with:  bits checksums --write gbl_x86-64-v3
+
+sources:
+  https://gitlab.desy.de/millepede/general-broken-lines/-/archive/V04-00-08/general-broken-lines-V04-00-08.tar.gz: sha256:e70c0ce60f2b7c14568a6598b3b6d6fff263de4dfa37ec4422e8f3b970081437

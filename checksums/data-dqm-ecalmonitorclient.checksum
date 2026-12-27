@@ -1,0 +1,5 @@
+# checksums/data-dqm-ecalmonitorclient.checksum
+# Re-generate with:  bits checksums --write data-DQM-EcalMonitorClient
+
+sources:
+  https://github.com/cms-data/DQM-EcalMonitorClient/archive/refs/tags/V00-03-00.tar.gz: sha256:1b14f58c158146c35e3c653811b3a67aee3a4f69d4dd19fac451f90c29c33d47

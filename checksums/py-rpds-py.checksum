@@ -1,0 +1,5 @@
+# checksums/py-rpds-py.checksum
+# Re-generate with:  bits checksums --write py-rpds-py
+
+sources:
+  pip://rpds-py/2026.9.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/rpds-py-2026.9.1.tar.gz: sha256:4793ef7f78268b124b73fa933440f01d258bbae01de9fa53e9080c9ab0425a12

@@ -1,0 +1,5 @@
+# checksums/py-cython.checksum
+# Re-generate with:  bits checksums --write py-cython
+
+sources:
+  pip://cython/3.3.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/cython-3.3.2.tar.gz: sha256:e789d9fd939b74fb8c572fc2b689e3b14bd141ba95243693a546064c8179a1d3

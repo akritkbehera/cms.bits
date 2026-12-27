@@ -1,0 +1,5 @@
+# checksums/nnpuppitaumodel.checksum
+# Re-generate with:  bits checksums --write NNPuppiTauModel
+
+sources:
+  https://github.com/cms-hls4ml/NNPuppiTauModel/archive/refs/tags/v1.0.1.tar.gz: sha256:806d02786e036fbd0a4181b9bf341e217196ca2a9caab66f1e0b1eafde7e789a

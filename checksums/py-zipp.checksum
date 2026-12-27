@@ -1,0 +1,5 @@
+# checksums/py-zipp.checksum
+# Re-generate with:  bits checksums --write py-zipp
+
+sources:
+  pip://zipp/4.1.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/zipp-4.1.2.tar.gz: sha256:cf474b90b07ea932637e17c6b9479de2b2882900b0d311bdaf4f5c000a15a97f

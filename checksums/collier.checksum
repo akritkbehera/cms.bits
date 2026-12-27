@@ -1,0 +1,5 @@
+# checksums/collier.checksum
+# Re-generate with:  bits checksums --write collier
+
+sources:
+  https://cmsrep.cern.ch/cmssw/download/collier/1.2.8/collier-1.2.8.tar.gz: sha256:5cb24ce24ba1f62b7a96c655b31e9fddccc603eff31e60f9033b16354a6afd89

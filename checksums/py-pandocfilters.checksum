@@ -1,0 +1,5 @@
+# checksums/py-pandocfilters.checksum
+# Re-generate with:  bits checksums --write py-pandocfilters
+
+sources:
+  pip://pandocfilters/1.5.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/pandocfilters-1.5.1.tar.gz: sha256:002b4a555ee4ebc03f8b66307e287fa492e4a77b4ea14d3f934328297bb4939e

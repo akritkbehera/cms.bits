@@ -1,0 +1,5 @@
+# checksums/py-rsa.checksum
+# Re-generate with:  bits checksums --write py-rsa
+
+sources:
+  pip://rsa/4.9.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/rsa-4.9.1.tar.gz: sha256:e7bdbfdb5497da4c07dfd35530e1a902659db6ff241e39d9953cad06ebd0ae75

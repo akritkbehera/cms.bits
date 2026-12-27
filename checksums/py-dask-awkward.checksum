@@ -1,0 +1,5 @@
+# checksums/py-dask-awkward.checksum
+# Re-generate with:  bits checksums --write py-dask-awkward
+
+sources:
+  pip://dask-awkward/2026.2.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/dask-awkward-2026.2.1.tar.gz: sha256:958e2eee6ba575bab3aecfb5c4f90fce9bbeaccb427b3740646844f0aa9b2610

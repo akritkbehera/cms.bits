@@ -1,0 +1,8 @@
+# checksums/utm.checksum
+# Re-generate with:  bits checksums --write utm
+
+sources:
+  https://gitlab.cern.ch/cms-l1t-utm/utm/-/archive/utm_0.14.1/utm-utm_0.14.1.tar.gz: sha256:25db7023b8ce19d9fb23e2644d21c26900079498b8bac60aad3ae7e2b6a0d629
+
+patches:
+  utm-boost190.patch: sha256:6db3f38bccd9060ec40f411fafbdbe1a488c651e2b7b0543c6fd976450b4b6f4

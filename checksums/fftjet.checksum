@@ -1,0 +1,5 @@
+# checksums/fftjet.checksum
+# Re-generate with:  bits checksums --write fftjet
+
+sources:
+  https://s3.cern.ch/bitsrep/SOURCES/cache/cf/cf9cdca29d3ef7eb931e26a7f21e014d/fftjet-1.5.0.tar.gz: sha256:a6bc6e864822932e4220d95aff3711a62ba3710a0cfc5a80a195f87c87263f53

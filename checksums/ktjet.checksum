@@ -1,0 +1,8 @@
+# checksums/ktjet.checksum
+# Re-generate with:  bits checksums --write ktjet
+
+sources:
+  https://s3.cern.ch/bitsrep/SOURCES/cache/99/99e7f1ac0b1a43f57a6d07b0797f3288/KtJet-1.06.tar.gz: sha256:e972ae739d2f373d9b1148bba6c4f97bb5dd74d417526388813ced6e991e3a92
+
+patches:
+  ktjet-1.0.6-nobanner.patch: sha256:85c1f47284fa85be11a4232e37e55ac09b5d4b40cc56828435f06fff3fa3f32f

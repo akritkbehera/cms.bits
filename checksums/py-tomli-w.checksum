@@ -1,0 +1,5 @@
+# checksums/py-tomli-w.checksum
+# Re-generate with:  bits checksums --write py-tomli-w
+
+sources:
+  pip://tomli-w/1.2.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/tomli-w-1.2.0.tar.gz: sha256:2dd14fac5a47c27be9cd4c976af5a12d87fb1f0b4512f81d69cce3b35ae25021

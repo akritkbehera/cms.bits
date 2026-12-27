@@ -1,0 +1,5 @@
+# checksums/py-grpcio-tools.checksum
+# Re-generate with:  bits checksums --write py-grpcio-tools
+
+sources:
+  pip://grpcio-tools/1.83.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/grpcio-tools-1.83.1.tar.gz: sha256:a8148eece396f8a349097958bc00f14882003331f3b7c2ae8079c1c632d17d6f

@@ -1,0 +1,8 @@
+# checksums/hydjet.checksum
+# Re-generate with:  bits checksums --write hydjet
+
+sources:
+  https://github.com/akritkbehera/hydjet/archive/refs/tags/v1.9.3.tar.gz: sha256:6785d7053847651a080128822b81a1aed502d9e881cc35cd9848b30f44a62b48
+
+patches:
+  hydjet-gcc15.patch: sha256:c3f91280e4ad704752283a2d1c08cacf34fbe12e9614a7b86d1da23609e6fd06

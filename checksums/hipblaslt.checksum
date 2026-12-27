@@ -1,0 +1,5 @@
+# checksums/hipblaslt.checksum
+# Re-generate with:  bits checksums --write hipblaslt
+
+patches:
+  hipsparselt-use-installed-stinkytofu.patch: sha256:9428a1bc90afe30449be10cb083149107e9ffbb9f9711c7faedc76b7504db348

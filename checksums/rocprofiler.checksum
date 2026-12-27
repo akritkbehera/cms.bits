@@ -1,0 +1,5 @@
+# checksums/rocprofiler.checksum
+# Re-generate with:  bits checksums --write rocprofiler
+
+patches:
+  rocprofiler-enum-expressions.patch: sha256:3805d5c092433290524c0f6328210a1209435400e882a9b023974b88c2565a2f

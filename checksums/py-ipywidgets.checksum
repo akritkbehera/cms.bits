@@ -1,0 +1,5 @@
+# checksums/py-ipywidgets.checksum
+# Re-generate with:  bits checksums --write py-ipywidgets
+
+sources:
+  pip://ipywidgets/8.1.9?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/ipywidgets-8.1.9.tar.gz: sha256:bcccba38a6ec3253f7a39c943cea5b9ad01999ce071396171adbc51c6a6a8613

@@ -1,0 +1,5 @@
+# checksums/py-kiwisolver.checksum
+# Re-generate with:  bits checksums --write py-kiwisolver
+
+sources:
+  pip://kiwisolver/1.5.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/kiwisolver-1.5.1.tar.gz: sha256:f1303ef2eec81262a4b708c3e858afe58d7c75ad91c1c05266eda7673369859a

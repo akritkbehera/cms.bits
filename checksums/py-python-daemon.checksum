@@ -1,0 +1,5 @@
+# checksums/py-python-daemon.checksum
+# Re-generate with:  bits checksums --write py-python-daemon
+
+sources:
+  pip://python-daemon/3.1.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/python-daemon-3.1.2.tar.gz: sha256:f7b04335adc473de877f5117e26d5f1142f4c9f7cd765408f0877757be5afbf4

@@ -1,0 +1,5 @@
+# checksums/g4vg.checksum
+# Re-generate with:  bits checksums --write g4vg
+
+sources:
+  https://github.com/celeritas-project/g4vg/releases/download/v1.0.6/g4vg-1.0.6.tar.gz: sha256:81d6b2e79dcf32e4d3886966da2996924efe06f8e36ad5a6200b0bd153f690f5

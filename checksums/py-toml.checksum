@@ -1,0 +1,5 @@
+# checksums/py-toml.checksum
+# Re-generate with:  bits checksums --write py-toml
+
+sources:
+  pip://toml/0.10.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/toml-0.10.2.tar.gz: sha256:b3bda1d108d5dd99f4a20d24d9c348e91c4db7ab1b749200bded2f839ccbe68f

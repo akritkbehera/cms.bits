@@ -1,0 +1,5 @@
+# checksums/data-simcalorimetry-ecalebtrigprimproducers.checksum
+# Re-generate with:  bits checksums --write data-SimCalorimetry-EcalEBTrigPrimProducers
+
+sources:
+  https://github.com/cms-data/SimCalorimetry-EcalEBTrigPrimProducers/archive/refs/tags/V00-02-00.tar.gz: sha256:d0329397645297855f9010282e03d467c9e77e7b2cdbab3c282d6b307ae9463b

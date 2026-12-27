@@ -1,0 +1,5 @@
+# checksums/tensorflow-xla-runtime_x86-64-v3.checksum
+# Re-generate with:  bits checksums --write tensorflow-xla-runtime_x86-64-v3
+
+patches:
+  tensorflow-xla-runtime-absl.patch: sha256:273362e67a575958cb4be0468478919f713e44ebd850290e742ffdd881b73087

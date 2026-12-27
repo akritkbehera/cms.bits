@@ -1,0 +1,8 @@
+# checksums/cmake.checksum
+# Re-generate with:  bits checksums --write CMake
+
+sources:
+  https://github.com/Kitware/CMake/releases/download/v3.31.12/cmake-3.31.12.tar.gz: sha256:5f3fd5a54dfa65602bdbed64f981a72673cc19f2d304cc2955cf0dfa0cfd8272
+
+patches:
+  cmake_cuda_std_23.patch: sha256:7552748e75c1c6dc330032ca2f3934db8bd97d9be139cc2c4bb4bd63be033a60

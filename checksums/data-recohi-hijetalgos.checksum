@@ -1,0 +1,5 @@
+# checksums/data-recohi-hijetalgos.checksum
+# Re-generate with:  bits checksums --write data-RecoHI-HiJetAlgos
+
+sources:
+  https://github.com/cms-data/RecoHI-HiJetAlgos/archive/refs/tags/V01-00-01.tar.gz: sha256:8105409156f367a9dc9270d0a66ebb66d4a31860cf5724064173b1cd3301847d

@@ -1,0 +1,5 @@
+# checksums/py-entrypoints.checksum
+# Re-generate with:  bits checksums --write py-entrypoints
+
+sources:
+  pip://entrypoints/0.4.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/entrypoints-0.4.2.tar.gz: sha256:3bebd9a2cd05e08b123be74c277b36de4a38e899dba6a84ac9962ebe0c22ece6

@@ -1,0 +1,5 @@
+# checksums/data-fwcore-modules.checksum
+# Re-generate with:  bits checksums --write data-FWCore-Modules
+
+sources:
+  https://github.com/cms-data/FWCore-Modules/archive/refs/tags/V00-01-00.tar.gz: sha256:7731b04c238272c136ef9f73c190db4afebd63ba37d12029d25ac63862781605

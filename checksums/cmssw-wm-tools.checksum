@@ -1,0 +1,5 @@
+# checksums/cmssw-wm-tools.checksum
+# Re-generate with:  bits checksums --write cmssw-wm-tools
+
+sources:
+  https://github.com/cms-sw/cmssw-wm-tools/archive/da0764e408308fdce128c437bfb143ab6941f61f.tar.gz: sha256:e5d92efe14ee98677cc442169b8adeaa3b8935c86e8bd393a980e7b7327cd27a

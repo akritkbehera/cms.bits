@@ -1,0 +1,5 @@
+# checksums/py-importlib-metadata.checksum
+# Re-generate with:  bits checksums --write py-importlib-metadata
+
+sources:
+  pip://importlib-metadata/10.2.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/importlib-metadata-10.2.0.tar.gz: sha256:9413a2029fd9ca5669d27f1386071bbfe3c7ebca0545692ec975088241fe1d79

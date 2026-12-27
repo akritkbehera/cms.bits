@@ -1,0 +1,5 @@
+# checksums/py-webencodings.checksum
+# Re-generate with:  bits checksums --write py-webencodings
+
+sources:
+  pip://webencodings/0.6.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/webencodings-0.6.1.tar.gz: sha256:565f9ad031c702dae404e27a099e3e09186a3ab1b9520f06d215502b651fd910

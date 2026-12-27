@@ -1,0 +1,5 @@
+# checksums/py-requests.checksum
+# Re-generate with:  bits checksums --write py-requests
+
+sources:
+  pip://requests/2.34.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/requests-2.34.2.tar.gz: sha256:f288924cae4e29463698d6d60bc6a4da69c89185ad1e0bcc4104f584e960b9ed

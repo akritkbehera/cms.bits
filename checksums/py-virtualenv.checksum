@@ -1,0 +1,5 @@
+# checksums/py-virtualenv.checksum
+# Re-generate with:  bits checksums --write py-virtualenv
+
+sources:
+  pip://virtualenv/21.16.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/virtualenv-21.16.0.tar.gz: sha256:7a8d8b57159e6db1079a22a0e18fde320ff542a007dabe14737eb9e3d3d232fc

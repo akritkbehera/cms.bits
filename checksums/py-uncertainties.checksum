@@ -1,0 +1,5 @@
+# checksums/py-uncertainties.checksum
+# Re-generate with:  bits checksums --write py-uncertainties
+
+sources:
+  pip://uncertainties/3.2.3?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/uncertainties-3.2.3.tar.gz: sha256:76a5653e686f617a42922d546a239e9efce72e6b35411b7750a1d12dcba03031

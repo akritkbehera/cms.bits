@@ -1,0 +1,5 @@
+# checksums/data-generatorinterface-evtgeninterface.checksum
+# Re-generate with:  bits checksums --write data-GeneratorInterface-EvtGenInterface
+
+sources:
+  https://github.com/cms-data/GeneratorInterface-EvtGenInterface/archive/refs/tags/V02-12-00.tar.gz: sha256:2c1e5f59de79277e1004ed9f23ad9623381b4cb5e09f2a69c3ce9358fe0e9ac0

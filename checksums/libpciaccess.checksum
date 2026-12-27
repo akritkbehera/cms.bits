@@ -1,0 +1,5 @@
+# checksums/libpciaccess.checksum
+# Re-generate with:  bits checksums --write libpciaccess
+
+sources:
+  http://deb.debian.org/debian/pool/main/libp/libpciaccess/libpciaccess_0.16.orig.tar.gz: sha256:84413553994aef0070cf420050aa5c0a51b1956b404920e21b81e96db6a61a27

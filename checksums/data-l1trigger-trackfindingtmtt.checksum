@@ -1,0 +1,5 @@
+# checksums/data-l1trigger-trackfindingtmtt.checksum
+# Re-generate with:  bits checksums --write data-L1Trigger-TrackFindingTMTT
+
+sources:
+  https://github.com/cms-data/L1Trigger-TrackFindingTMTT/archive/refs/tags/V00-02-00.tar.gz: sha256:1938de881287c099594340d64b81e10a9d0c8e0ef748f88fc19231bceaa5a836

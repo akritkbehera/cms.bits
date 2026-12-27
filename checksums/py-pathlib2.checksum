@@ -1,0 +1,5 @@
+# checksums/py-pathlib2.checksum
+# Re-generate with:  bits checksums --write py-pathlib2
+
+sources:
+  pip://pathlib2/2.3.7.post1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/pathlib2-2.3.7.post1.tar.gz: sha256:9fe0edad898b83c0c3e199c842b27ed216645d2e177757b2dd67384d4113c641

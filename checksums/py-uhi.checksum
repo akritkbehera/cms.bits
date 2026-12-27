@@ -1,0 +1,5 @@
+# checksums/py-uhi.checksum
+# Re-generate with:  bits checksums --write py-uhi
+
+sources:
+  pip://uhi/1.2.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/uhi-1.2.1.tar.gz: sha256:fc6ee5b2457af544d89804ef5f5530ca5fc948a52e3168cd5c4539b03a742dce

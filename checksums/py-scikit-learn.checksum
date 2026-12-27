@@ -1,0 +1,5 @@
+# checksums/py-scikit-learn.checksum
+# Re-generate with:  bits checksums --write py-scikit-learn
+
+sources:
+  pip://scikit-learn/1.9.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/scikit-learn-1.9.1.tar.gz: sha256:629cada3e33e2b9bf376cdc7614a47a4140b8aedc1d836579e359736fbd82977

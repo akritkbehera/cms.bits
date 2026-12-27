@@ -1,0 +1,5 @@
+# checksums/py-pytest-xdist.checksum
+# Re-generate with:  bits checksums --write py-pytest-xdist
+
+sources:
+  pip://pytest-xdist/3.8.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/pytest-xdist-3.8.0.tar.gz: sha256:7e578125ec9bc6050861aa93f2d59f1d8d085595d6551c2c90b6f4fad8d3a9f1

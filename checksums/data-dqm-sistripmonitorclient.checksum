@@ -1,0 +1,5 @@
+# checksums/data-dqm-sistripmonitorclient.checksum
+# Re-generate with:  bits checksums --write data-DQM-SiStripMonitorClient
+
+sources:
+  https://github.com/cms-data/DQM-SiStripMonitorClient/archive/refs/tags/V01-01-00.tar.gz: sha256:799aa3e3e02d144dd389b38622d1b9ca7849953a61c240e1e18bdbc3433f48a9

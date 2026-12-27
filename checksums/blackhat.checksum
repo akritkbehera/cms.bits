@@ -1,0 +1,8 @@
+# checksums/blackhat.checksum
+# Re-generate with:  bits checksums --write blackhat
+
+sources:
+  git+https://github.com/cms-externals/blackhat.git?obj=cms/v0.9.9/3e8ac1f06ef3612088505de448c8e127157076a7&export=blackhat-0.9.9&output=/blackhat-0.9.9-3e8ac1f06ef3612088505de448c8e127157076a7.tgz: sha256tree:84baa716d2567523b4d2a1b58c0f2e6a6acbb1f3f58f1f28131fcf56b63efa94
+
+patches:
+  blackhat.patch: sha256:ef2da8e0acfd3bd8167c8a5e089f03b5780f9c8f85fe98f51dca8aa0874c8fd8

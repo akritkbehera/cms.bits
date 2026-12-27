@@ -1,0 +1,5 @@
+# checksums/data-l1trigger-l1tmuonendcapphase2.checksum
+# Re-generate with:  bits checksums --write data-L1Trigger-L1TMuonEndCapPhase2
+
+sources:
+  https://github.com/cms-data/L1Trigger-L1TMuonEndCapPhase2/archive/refs/tags/V00-01-00.tar.gz: sha256:46d03cd9f15e354a63fa998c09f217f2fe717d4d50145c2e27394700b3c65873

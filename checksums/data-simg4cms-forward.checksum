@@ -1,0 +1,5 @@
+# checksums/data-simg4cms-forward.checksum
+# Re-generate with:  bits checksums --write data-SimG4CMS-Forward
+
+sources:
+  http://cmsrep.cern.ch/cmssw/download/data/SimG4CMS-Forward.tar.gz?no-cmssdt-cache=1&output=/SimG4CMS-Forward.tar.gz: sha256:d37c14b80eff463da59250b72524eaf87e47d0534150e6861346b7fd7302b239

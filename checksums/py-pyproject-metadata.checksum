@@ -1,0 +1,5 @@
+# checksums/py-pyproject-metadata.checksum
+# Re-generate with:  bits checksums --write py-pyproject-metadata
+
+sources:
+  pip://pyproject-metadata/0.12.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/pyproject-metadata-0.12.1.tar.gz: sha256:8809a4df6fe08279b39a8890669506ed3158e0617855ac9aff098fcbe772ae4c

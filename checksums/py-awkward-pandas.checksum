@@ -1,0 +1,5 @@
+# checksums/py-awkward-pandas.checksum
+# Re-generate with:  bits checksums --write py-awkward-pandas
+
+sources:
+  pip://awkward-pandas/2023.8.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/awkward-pandas-2023.8.0.tar.gz: sha256:56b7b735241502423ac9afb49db0dd3bb5905a51a53cdfe476e9d4316a975fde

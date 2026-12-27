@@ -1,0 +1,5 @@
+# checksums/perfetto.checksum
+# Re-generate with:  bits checksums --write perfetto
+
+sources:
+  https://github.com/google/perfetto/releases/download/v56.1/perfetto-cpp-sdk-src.zip: sha256:9138dad1ab39048a61d3333e0c2ebf32a7497ed45e3b7daa5f3a02c14748af38

@@ -1,0 +1,5 @@
+# checksums/data-eventfilter-l1trawtodigi.checksum
+# Re-generate with:  bits checksums --write data-EventFilter-L1TRawToDigi
+
+sources:
+  https://github.com/cms-data/EventFilter-L1TRawToDigi/archive/refs/tags/V01-00-00.tar.gz: sha256:8cadf961a08fe62bbf3f8bec30c507987027f46fa47120dd8c5448b279cc5128

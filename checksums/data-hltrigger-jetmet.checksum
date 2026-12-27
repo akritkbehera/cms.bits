@@ -1,0 +1,5 @@
+# checksums/data-hltrigger-jetmet.checksum
+# Re-generate with:  bits checksums --write data-HLTrigger-JetMET
+
+sources:
+  https://github.com/cms-data/HLTrigger-JetMET/archive/refs/tags/V01-00-00.tar.gz: sha256:6f67298771ca1c402316ae0d767bd68099a798da1fc1b0aa9d22b59ed17124f8

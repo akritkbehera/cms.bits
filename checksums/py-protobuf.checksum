@@ -1,0 +1,5 @@
+# checksums/py-protobuf.checksum
+# Re-generate with:  bits checksums --write py-protobuf
+
+sources:
+  pip://protobuf/7.36.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/protobuf-7.36.2.tar.gz: sha256:497d0463ff3316681da6c0b9e8d06cb465d61abce00b613ab42226175644d1bb

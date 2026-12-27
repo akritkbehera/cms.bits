@@ -1,0 +1,5 @@
+# checksums/py-isort.checksum
+# Re-generate with:  bits checksums --write py-isort
+
+sources:
+  pip://isort/9.0.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/isort-9.0.2.tar.gz: sha256:d2298980ce44350f11d9d24c8150eaef1883431ec203dddbb4e9b5c3ceb54c70

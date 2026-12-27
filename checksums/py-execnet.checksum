@@ -1,0 +1,5 @@
+# checksums/py-execnet.checksum
+# Re-generate with:  bits checksums --write py-execnet
+
+sources:
+  pip://execnet/2.1.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/execnet-2.1.2.tar.gz: sha256:63d83bfdd9a23e35b9c6a3261412324f964c2ec8dcd8d3c6916ee9373e0befcd

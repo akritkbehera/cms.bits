@@ -1,0 +1,5 @@
+# checksums/py-typing-inspection.checksum
+# Re-generate with:  bits checksums --write py-typing-inspection
+
+sources:
+  pip://typing-inspection/0.4.5?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/typing-inspection-0.4.5.tar.gz: sha256:7f16c411e7930dc79596d42ab44672a3fe5f60eb34b781a1647e7872363120c7

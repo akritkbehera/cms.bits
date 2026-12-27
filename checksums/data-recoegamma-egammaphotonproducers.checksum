@@ -1,0 +1,5 @@
+# checksums/data-recoegamma-egammaphotonproducers.checksum
+# Re-generate with:  bits checksums --write data-RecoEgamma-EgammaPhotonProducers
+
+sources:
+  https://github.com/cms-data/RecoEgamma-EgammaPhotonProducers/archive/refs/tags/V00-06-00.tar.gz: sha256:06d5818bcd4cfe260e48e8ba9c4ba48e29a3823d4d62cd4a964d07f1a66b8d93

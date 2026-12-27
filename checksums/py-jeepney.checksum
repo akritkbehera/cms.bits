@@ -1,0 +1,5 @@
+# checksums/py-jeepney.checksum
+# Re-generate with:  bits checksums --write py-jeepney
+
+sources:
+  pip://jeepney/0.9.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/jeepney-0.9.0.tar.gz: sha256:cf0e9e845622b81e4a28df94c40345400256ec608d0e55bb8a3feaa9163f5732

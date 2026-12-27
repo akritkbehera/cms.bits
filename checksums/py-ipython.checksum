@@ -1,0 +1,5 @@
+# checksums/py-ipython.checksum
+# Re-generate with:  bits checksums --write py-ipython
+
+sources:
+  pip://ipython/9.19.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/ipython-9.19.1.tar.gz: sha256:8d717edbe293adcb1b9fdeaad7ccfb1573f62d91bc10f0ae62604dbf31e6acac

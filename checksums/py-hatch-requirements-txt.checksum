@@ -1,0 +1,5 @@
+# checksums/py-hatch-requirements-txt.checksum
+# Re-generate with:  bits checksums --write py-hatch-requirements-txt
+
+sources:
+  pip://hatch-requirements-txt/0.4.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/hatch-requirements-txt-0.4.1.tar.gz: sha256:2c686e5758fd05bb55fa7d0c198fdd481f8d3aaa3c693260f5c0d74ce3547d20

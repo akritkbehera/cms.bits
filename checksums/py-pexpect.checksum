@@ -1,0 +1,5 @@
+# checksums/py-pexpect.checksum
+# Re-generate with:  bits checksums --write py-pexpect
+
+sources:
+  pip://pexpect/4.9.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/pexpect-4.9.0.tar.gz: sha256:ee7d41123f3c9911050ea2c2dac107568dc43b2d3b0c7557a33212c398ead30f

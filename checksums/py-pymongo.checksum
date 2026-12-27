@@ -1,0 +1,5 @@
+# checksums/py-pymongo.checksum
+# Re-generate with:  bits checksums --write py-pymongo
+
+sources:
+  pip://pymongo/4.20.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/pymongo-4.20.2.tar.gz: sha256:b6407c115176d9aef64594630b8f79ea10d8a272dc2df586b158534d7e152e16

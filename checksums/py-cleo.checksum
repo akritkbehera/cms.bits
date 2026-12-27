@@ -1,0 +1,5 @@
+# checksums/py-cleo.checksum
+# Re-generate with:  bits checksums --write py-cleo
+
+sources:
+  pip://cleo/2.1.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/cleo-2.1.0.tar.gz: sha256:0b2c880b5d13660a7ea651001fb4acb527696c01f15c9ee650f377aa543fd523

@@ -1,0 +1,5 @@
+# checksums/data-physicstools-pytorch.checksum
+# Re-generate with:  bits checksums --write data-PhysicsTools-PyTorch
+
+sources:
+  https://github.com/cms-data/PhysicsTools-PyTorch/archive/refs/tags/V00-01-00.tar.gz: sha256:dce0b67c1acec523a7f7ab98f57df6fd5c20f85ff8597a7f78a349be5de053a2

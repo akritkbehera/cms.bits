@@ -1,0 +1,5 @@
+# checksums/openloops.checksum
+# Re-generate with:  bits checksums --write openloops
+
+patches:
+  openloops-py3.patch: sha256:d062138068df623e14ef4d48226ad41ade03cb386e97c2e6c9cc7b8dcc8e50dd

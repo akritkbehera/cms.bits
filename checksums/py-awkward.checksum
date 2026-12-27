@@ -1,0 +1,5 @@
+# checksums/py-awkward.checksum
+# Re-generate with:  bits checksums --write py-awkward
+
+sources:
+  git+https://github.com/scikit-hep/awkward?obj=main/v2.15.1&export=awkward-2.15.1&submodules=1&output=/source.tar.gz: sha256tree:34d8a5127c20dc952345d20545f9b7379f34d2849813ccfa936b079a0be88125

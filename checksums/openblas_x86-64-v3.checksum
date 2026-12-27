@@ -1,0 +1,5 @@
+# checksums/openblas_x86-64-v3.checksum
+# Re-generate with:  bits checksums --write openblas_x86-64-v3
+
+sources:
+  https://github.com/OpenMathLib/OpenBLAS/archive/v0.3.27.tar.gz: sha256:aa2d68b1564fe2b13bc292672608e9cdeeeb6dc34995512e65c3b10f4599e897

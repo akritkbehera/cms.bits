@@ -1,0 +1,5 @@
+# checksums/data-dqm-integration.checksum
+# Re-generate with:  bits checksums --write data-DQM-Integration
+
+sources:
+  https://github.com/cms-data/DQM-Integration/archive/refs/tags/V00-18-00.tar.gz: sha256:9e6a4fb4caf69e09cd133e0f019a7632225edd6c99cdcd628003de21670189d5

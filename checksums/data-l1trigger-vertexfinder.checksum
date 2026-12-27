@@ -1,0 +1,5 @@
+# checksums/data-l1trigger-vertexfinder.checksum
+# Re-generate with:  bits checksums --write data-L1Trigger-VertexFinder
+
+sources:
+  https://github.com/cms-data/L1Trigger-VertexFinder/archive/refs/tags/V00-02-00.tar.gz: sha256:78cbfcb48bbf0be868fb81d1b730df298373f9af6a29e13f63757994ffa8183d

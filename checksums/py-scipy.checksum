@@ -1,0 +1,5 @@
+# checksums/py-scipy.checksum
+# Re-generate with:  bits checksums --write py-scipy
+
+sources:
+  pip://scipy/1.18.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/scipy-1.18.1.tar.gz: sha256:52c4b7422442aba924d03ad4019852b08a92e64ea187b933135687bfe2747307

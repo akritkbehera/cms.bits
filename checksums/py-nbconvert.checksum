@@ -1,0 +1,5 @@
+# checksums/py-nbconvert.checksum
+# Re-generate with:  bits checksums --write py-nbconvert
+
+sources:
+  pip://nbconvert/7.17.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/nbconvert-7.17.2.tar.gz: sha256:344a218e8595117ce37396ed025d994f146d076226ebac59255a2fa085ab24d8

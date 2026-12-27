@@ -1,0 +1,5 @@
+# checksums/py-tensorboard-data-server.checksum
+# Re-generate with:  bits checksums --write py-tensorboard-data-server
+
+sources:
+  https://github.com/tensorflow/tensorboard/archive/refs/tags/data-server-v0.7.2.tar.gz: sha256:02a510803df83cc66564964a0087adc6e2aabcb0b7617b7258b80e3115624bdd

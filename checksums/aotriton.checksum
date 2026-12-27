@@ -1,0 +1,8 @@
+# checksums/aotriton.checksum
+# Re-generate with:  bits checksums --write aotriton
+
+sources:
+  git+https://github.com/ROCm/aotriton?obj=main/0.13b&export=aotriton-0.13b&submodules=1&output=/aotriton-0.13b.tgz: sha256tree:3414b02f3898745dd46aca2324d912ecbd48b7255313021c01fab1bd4578e6fd
+
+patches:
+  aotriton-cms.patch: sha256:4c1e14b25bfbe41c746cd55fbc151c78186beb654a0b1869b218f30fd2995add

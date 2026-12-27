@@ -1,0 +1,5 @@
+# checksums/opencv_x86-64-v2.checksum
+# Re-generate with:  bits checksums --write opencv_x86-64-v2
+
+sources:
+  https://github.com/opencv/opencv/archive/refs/tags/5.0.0.tar.gz: sha256:b0528f5a1d379d59d4701cb28c36e22214cc51cf64594e5b56f2d3e6c0233095

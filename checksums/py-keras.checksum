@@ -1,0 +1,5 @@
+# checksums/py-keras.checksum
+# Re-generate with:  bits checksums --write py-keras
+
+sources:
+  pip://keras/3.16.0?pip_options=--no-deps%20--no-binary%3D:none,arch%3Dx86_64:&output=/keras-3.16.0.tar.gz: sha256:508d8d8ac8a98f5929b7dcca6612337605e04a81e51ded3418ae19e463ab02c0

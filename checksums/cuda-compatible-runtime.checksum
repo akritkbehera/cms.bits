@@ -1,0 +1,5 @@
+# checksums/cuda-compatible-runtime.checksum
+# Re-generate with:  bits checksums --write cuda-compatible-runtime
+
+sources:
+  git+https://github.com/cms-patatrack/cuda-compatible-runtime.git?obj=master/8069d15b0979cd4ec5c821960feb066a1e03f8ce&export=cuda-compatible-runtime&filter=./test.cu&output=/cuda-compatible-runtime-2.0.tgz: sha256tree:9cea070aae59398ea3937eb0e29194dd3f219336695b9198578722b25152835a

@@ -1,0 +1,5 @@
+# checksums/data-iopool-input.checksum
+# Re-generate with:  bits checksums --write data-IOPool-Input
+
+sources:
+  https://github.com/cms-data/IOPool-Input/archive/refs/tags/V00-05-00.tar.gz: sha256:ae324803d16b73bc10840291c61d0bb7ea0006fec45511e7cc4885a812d4c0b4

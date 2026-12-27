@@ -1,0 +1,9 @@
+# checksums/ucx.checksum
+# Re-generate with:  bits checksums --write ucx
+
+sources:
+  git+https://github.com/openucx/ucx.git?obj=v1.23.x/v1.23.0&export=ucx-1.23.0&submodules=1&output=/ucx.tar.gz: sha256tree:d93110c55751cddaac97c86dff6be1bdbdd87df6892ad23f05465d6f56dbe611
+
+patches:
+  ucx-device-impl-cuda-rocm.patch: sha256:004570fd2f6478ad00fcdbe950db83fd18b9c4a97d415775a50dd954458de427
+  ucx-nvcc-verbs-include.patch: sha256:1205fa67420da91c7ccd12f962e14a6801b1002fb7d5f5d7283f3befa2597e5a

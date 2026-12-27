@@ -1,0 +1,5 @@
+# checksums/py-mdurl.checksum
+# Re-generate with:  bits checksums --write py-mdurl
+
+sources:
+  pip://mdurl/0.1.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/mdurl-0.1.2.tar.gz: sha256:bb413d29f5eea38f31dd4754dd7377d4465116fb207585f97bf925588687c1ba

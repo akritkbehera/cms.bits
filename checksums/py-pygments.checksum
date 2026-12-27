@@ -1,0 +1,5 @@
+# checksums/py-pygments.checksum
+# Re-generate with:  bits checksums --write py-Pygments
+
+sources:
+  https://pypi.io/packages/source/p/pygments/pygments-2.21.0.tar.gz: sha256:610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c

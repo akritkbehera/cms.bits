@@ -1,0 +1,5 @@
+# checksums/xtd.checksum
+# Re-generate with:  bits checksums --write xtd
+
+sources:
+  https://github.com/cms-patatrack/xtd/archive/1c7b7f98eb9975dbdf06de4f0cf36142fbcbc501.tar.gz: sha256:80df0d4b6ed84443d3579778fcf63261ea47389d5093e424f98584b10a7f5e20

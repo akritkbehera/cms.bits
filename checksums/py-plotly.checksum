@@ -1,0 +1,5 @@
+# checksums/py-plotly.checksum
+# Re-generate with:  bits checksums --write py-plotly
+
+sources:
+  pip://plotly/7.2.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/plotly-7.2.0.tar.gz: sha256:0c8299da0556ba9bf18d157f23982d189b627492a6c3cafba9d010b1b6ccb746

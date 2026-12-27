@@ -1,0 +1,5 @@
+# checksums/py-jedi.checksum
+# Re-generate with:  bits checksums --write py-jedi
+
+sources:
+  pip://jedi/0.20.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/jedi-0.20.1.tar.gz: sha256:2f71208c3f9c1bca057c0e90d3f272aba44ace88fc4067d7587e9e069331b7e5

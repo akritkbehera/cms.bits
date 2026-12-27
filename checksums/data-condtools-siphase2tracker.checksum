@@ -1,0 +1,5 @@
+# checksums/data-condtools-siphase2tracker.checksum
+# Re-generate with:  bits checksums --write data-CondTools-SiPhase2Tracker
+
+sources:
+  https://github.com/cms-data/CondTools-SiPhase2Tracker/archive/refs/tags/V00-02-00.tar.gz: sha256:9527655b7b71f561d9ebe3a4cbe4a975e92079609b62e00f8f6b3b33acc017df

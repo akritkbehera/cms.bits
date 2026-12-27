@@ -1,0 +1,5 @@
+# checksums/clhep.checksum
+# Re-generate with:  bits checksums --write clhep
+
+sources:
+  git+https://github.com/cms-externals/clhep.git?obj=cms/v2.4.7.2/fa41009631cf8ec83eb4f2de65af461f5818a52f&export=clhep-2.4.7.2&output=/clhep-2.4.7.2.tgz: sha256tree:9c13b201d444b54f596b21320ae9a5326084de81eb8468c560f759a890438eed

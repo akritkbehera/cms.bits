@@ -1,0 +1,5 @@
+# checksums/py-hatch-jupyter-builder.checksum
+# Re-generate with:  bits checksums --write py-hatch-jupyter-builder
+
+sources:
+  pip://hatch-jupyter-builder/0.10.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/hatch-jupyter-builder-0.10.0.tar.gz: sha256:144f6a7afd7f837071eca81141313d736643be4f6734b45f30661bcb922bd80a

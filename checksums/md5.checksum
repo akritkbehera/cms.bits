@@ -1,0 +1,5 @@
+# checksums/md5.checksum
+# Re-generate with:  bits checksums --write md5
+
+sources:
+  git+https://github.com/cms-externals/md5.git?obj=cms/2.0.0/1ed14d187d793216fb8345363f590bf3effd95e2&export=md5-2.0.0&output=/md5-2.0.0-1ed14d187d793216fb8345363f590bf3effd95e2.tgz: sha256tree:c2b301b56d07ac24b9e2f223ac7ab4920d8580ff78fd4e5583a832b2595b050e

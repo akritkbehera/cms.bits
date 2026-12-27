@@ -1,0 +1,5 @@
+# checksums/freetype.checksum
+# Re-generate with:  bits checksums --write FreeType
+
+sources:
+  https://github.com/freetype/freetype/archive/refs/tags/VER-2-14-3.tar.gz: sha256:dc49de6b01a266eef4876a4dd34d9842c475d3e28ff2eff63bd2fb760ab56261

@@ -1,0 +1,5 @@
+# checksums/py-werkzeug.checksum
+# Re-generate with:  bits checksums --write py-Werkzeug
+
+sources:
+  pip://Werkzeug/3.1.9?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/Werkzeug-3.1.9.tar.gz: sha256:55ca7c70a75689be937aa27f8ff4b018f06ff4838fc73045560bf0f5a1291060

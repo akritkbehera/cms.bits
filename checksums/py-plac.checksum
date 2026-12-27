@@ -1,0 +1,5 @@
+# checksums/py-plac.checksum
+# Re-generate with:  bits checksums --write py-plac
+
+sources:
+  pip://plac/1.4.7?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/plac-1.4.7.tar.gz: sha256:957ffbab8ea8ab8c0b9f2694daa2a95f3560151cd162bcbc91e97ff94d45c4f9

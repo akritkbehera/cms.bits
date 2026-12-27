@@ -1,0 +1,5 @@
+# checksums/data-dataformats-detid.checksum
+# Re-generate with:  bits checksums --write data-DataFormats-DetId
+
+sources:
+  https://github.com/cms-data/DataFormats-DetId/archive/refs/tags/V00-02-00.tar.gz: sha256:fce4e1426181b42ca525d39b4dc4dac350d27446cf311afd1dadff8c696e1bc0

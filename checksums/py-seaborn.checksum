@@ -1,0 +1,5 @@
+# checksums/py-seaborn.checksum
+# Re-generate with:  bits checksums --write py-seaborn
+
+sources:
+  pip://seaborn/0.13.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/seaborn-0.13.2.tar.gz: sha256:93e60a40988f4d65e9f4885df477e2fdaff6b73a9ded434c1ab356dd57eefff7

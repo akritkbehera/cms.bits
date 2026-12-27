@@ -1,0 +1,5 @@
+# checksums/py-retrying.checksum
+# Re-generate with:  bits checksums --write py-retrying
+
+sources:
+  pip://retrying/1.4.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/retrying-1.4.2.tar.gz: sha256:d102e75d53d8d30b88562d45361d6c6c934da06fab31bd81c0420acb97a8ba39

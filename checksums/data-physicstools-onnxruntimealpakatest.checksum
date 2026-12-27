@@ -1,0 +1,5 @@
+# checksums/data-physicstools-onnxruntimealpakatest.checksum
+# Re-generate with:  bits checksums --write data-PhysicsTools-ONNXRuntimeAlpakaTest
+
+sources:
+  https://github.com/cms-data/PhysicsTools-ONNXRuntimeAlpakaTest/archive/refs/tags/V00-00-01.tar.gz: sha256:518dbbc61d1665b44fa1181324087e385653f620f5b9243df5c67eaa9f2c2507

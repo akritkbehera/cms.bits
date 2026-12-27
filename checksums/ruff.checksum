@@ -1,0 +1,5 @@
+# checksums/ruff.checksum
+# Re-generate with:  bits checksums --write ruff
+
+sources:
+  https://github.com/astral-sh/ruff/releases/download/0.5.6/ruff-x86_64-unknown-linux-gnu.tar.gz: sha256:cbd59da00880a888f4f56dac3bbf14db5a4077d857a9675461753331cbdca207

@@ -1,0 +1,5 @@
+# checksums/actsdata.checksum
+# Re-generate with:  bits checksums --write actsdata
+
+sources:
+  https://acts.web.cern.ch/traccc/data/traccc-data-v10.tar.gz: sha256:a53f5affc21e042eba2341ea8682e6b7110c3f9f4d8a7865cf29b9e10a30c0f7

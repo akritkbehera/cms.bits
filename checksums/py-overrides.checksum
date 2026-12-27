@@ -1,0 +1,5 @@
+# checksums/py-overrides.checksum
+# Re-generate with:  bits checksums --write py-overrides
+
+sources:
+  pip://overrides/7.7.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/overrides-7.7.0.tar.gz: sha256:55158fa3d93b98cc75299b1e67078ad9003ca27945c76162c1c0766d6f91820a

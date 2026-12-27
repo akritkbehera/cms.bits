@@ -1,0 +1,8 @@
+# checksums/mcfm.checksum
+# Re-generate with:  bits checksums --write mcfm
+
+sources:
+  git+https://github.com/cms-externals/mcfm.git?obj=cms/6.3/d2e025ce8044976b95811b1a92e802f5e4eeb5ae&export=mcfm-6.3&output=/mcfm-6.3: sha256tree:2b75b44974e43ea5c58ac5f59b17c2f8a03fee80079a20038c0ede32c4d6ef4c
+
+patches:
+  mcfm-6.3-opt-for-size.patch: sha256:bad84fb7f5ba801f7fc6ba1f57541094acb85b5cf27391f3cd2031aa283ec260

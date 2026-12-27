@@ -1,0 +1,5 @@
+# checksums/data-fastsimulation-trackingrechitproducer.checksum
+# Re-generate with:  bits checksums --write data-FastSimulation-TrackingRecHitProducer
+
+sources:
+  https://github.com/cms-data/FastSimulation-TrackingRecHitProducer/archive/refs/tags/V01-01-00.tar.gz: sha256:bc599ecf5dfae2a2324f4547fb052fc35801c8e17629c7e11e7f1f8493a28955

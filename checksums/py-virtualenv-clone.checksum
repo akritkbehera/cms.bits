@@ -1,0 +1,5 @@
+# checksums/py-virtualenv-clone.checksum
+# Re-generate with:  bits checksums --write py-virtualenv-clone
+
+sources:
+  pip://virtualenv-clone/0.5.7?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/virtualenv-clone-0.5.7.tar.gz: sha256:418ee935c36152f8f153c79824bb93eaf6f0f7984bae31d3f48f350b9183501a

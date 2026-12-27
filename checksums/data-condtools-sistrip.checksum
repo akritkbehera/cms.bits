@@ -1,0 +1,5 @@
+# checksums/data-condtools-sistrip.checksum
+# Re-generate with:  bits checksums --write data-CondTools-SiStrip
+
+sources:
+  https://github.com/cms-data/CondTools-SiStrip/archive/refs/tags/V00-02-00.tar.gz: sha256:9c170af8139f4c55776922adbbc64ff3e0d064e616f42ab5e957a440089ff337

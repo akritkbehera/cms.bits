@@ -1,0 +1,5 @@
+# checksums/bazel.checksum
+# Re-generate with:  bits checksums --write bazel
+
+sources:
+  https://github.com/bazelbuild/bazel/releases/download/7.7.0/bazel-7.7.0-linux-x86_64: sha256:fe7e799cbc9140f986b063e06800a3d4c790525075c877d00a7112669824acbf

@@ -1,0 +1,5 @@
+# checksums/py-pkginfo.checksum
+# Re-generate with:  bits checksums --write py-pkginfo
+
+sources:
+  pip://pkginfo/2.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/pkginfo-2.0.tar.gz: sha256:f7b4f267881785582c923631a0fa7e275b0d390a5cbab54aa4ec0ecc7eddb375

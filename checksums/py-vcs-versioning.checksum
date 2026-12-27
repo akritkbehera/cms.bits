@@ -1,0 +1,5 @@
+# checksums/py-vcs-versioning.checksum
+# Re-generate with:  bits checksums --write py-vcs-versioning
+
+sources:
+  pip://vcs-versioning/2.6.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/vcs-versioning-2.6.0.tar.gz: sha256:22e9159288e2d8bca2fa6f6c31c34c9c66aec157f60e9e526f5d160d2516d60f

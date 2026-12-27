@@ -1,0 +1,5 @@
+# checksums/py-networkx.checksum
+# Re-generate with:  bits checksums --write py-networkx
+
+sources:
+  pip://networkx/3.7?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/networkx-3.7.tar.gz: sha256:fd77a511bd90f39f3d016351345b52cf5319b813bdca01de3f755d3cca62e96a

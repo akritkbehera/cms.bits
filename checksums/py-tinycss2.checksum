@@ -1,0 +1,5 @@
+# checksums/py-tinycss2.checksum
+# Re-generate with:  bits checksums --write py-tinycss2
+
+sources:
+  pip://tinycss2/1.5.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/tinycss2-1.5.1.tar.gz: sha256:d339d2b616ba90ccce58da8495a78f46e55d4d25f9fd71dfd526f07e7d53f957

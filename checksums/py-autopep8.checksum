@@ -1,0 +1,5 @@
+# checksums/py-autopep8.checksum
+# Re-generate with:  bits checksums --write py-autopep8
+
+sources:
+  pip://autopep8/2.3.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/autopep8-2.3.2.tar.gz: sha256:89440a4f969197b69a995e4ce0661b031f455a9f776d2c5ba3dbd83466931758

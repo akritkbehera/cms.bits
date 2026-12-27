@@ -1,0 +1,5 @@
+# checksums/py-python-json-logger.checksum
+# Re-generate with:  bits checksums --write py-python-json-logger
+
+sources:
+  pip://python-json-logger/4.2.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/python-json-logger-4.2.0.tar.gz: sha256:e371ebe22ec01e289850102091a2b1f6fc9e655c7f1f5f29073936756c290afa

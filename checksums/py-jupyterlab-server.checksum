@@ -1,0 +1,5 @@
+# checksums/py-jupyterlab-server.checksum
+# Re-generate with:  bits checksums --write py-jupyterlab-server
+
+sources:
+  pip://jupyterlab-server/2.28.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/jupyterlab-server-2.28.1.tar.gz: sha256:0c3c2418d51021ce280916e63dfe4cba8386b4e2787be5c25433c98f560ddb31

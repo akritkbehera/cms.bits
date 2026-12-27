@@ -1,0 +1,8 @@
+# checksums/tensorflow-llvm.checksum
+# Re-generate with:  bits checksums --write tensorflow-llvm
+
+sources:
+  git+https://github.com/cms-externals/tensorflow.git?obj=cms/v2.22.0-xla-tf/148ba4b41a108a9278cbf985bbe16dd305cd95f8&export=tensorflow-2.22.0&output=/tensorflow-2.22.0.tgz: sha256tree:5b5a12a393beca7744cc7709c86f0c04d773da8284275a09b8644a552015084d
+
+patches:
+  tensorflow-tf2xla-return-type.patch: sha256:fe1b727ce9ef114920a421c15f783964a52d71654c5a2e622d44a66a97867d6c

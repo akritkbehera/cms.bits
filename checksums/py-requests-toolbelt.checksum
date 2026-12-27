@@ -1,0 +1,5 @@
+# checksums/py-requests-toolbelt.checksum
+# Re-generate with:  bits checksums --write py-requests-toolbelt
+
+sources:
+  pip://requests-toolbelt/1.0.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/requests-toolbelt-1.0.0.tar.gz: sha256:7681a0a3d047012b5bdc0ee37d7f8f07ebe76ab08caeccfc3921ce23c88d5bc6

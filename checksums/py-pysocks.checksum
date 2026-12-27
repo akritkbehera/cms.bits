@@ -1,0 +1,5 @@
+# checksums/py-pysocks.checksum
+# Re-generate with:  bits checksums --write py-pysocks
+
+sources:
+  pip://pysocks/1.7.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/pysocks-1.7.1.tar.gz: sha256:3f8804571ebe159c380ac6de37643bb4685970655d3bba243530d6558b799aa0

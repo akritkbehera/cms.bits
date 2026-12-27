@@ -1,0 +1,5 @@
+# checksums/data-recoticl-inference.checksum
+# Re-generate with:  bits checksums --write data-RecoTICL-Inference
+
+sources:
+  https://github.com/cms-data/RecoTICL-Inference/archive/refs/tags/V00-00-01.tar.gz: sha256:4e5c16531ea5abc2969050743889e35a220a38fd286983d0f775d9fde3336a0a

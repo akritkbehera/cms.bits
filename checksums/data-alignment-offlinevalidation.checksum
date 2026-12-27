@@ -1,0 +1,5 @@
+# checksums/data-alignment-offlinevalidation.checksum
+# Re-generate with:  bits checksums --write data-Alignment-OfflineValidation
+
+sources:
+  https://github.com/cms-data/Alignment-OfflineValidation/archive/refs/tags/V00-03-00.tar.gz: sha256:348faa0ca66f12bbb664802de890033cf16763c0235cf2346de4499261f7aea0

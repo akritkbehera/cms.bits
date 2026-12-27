@@ -1,0 +1,5 @@
+# checksums/py-ipaddress.checksum
+# Re-generate with:  bits checksums --write py-ipaddress
+
+sources:
+  pip://ipaddress/1.0.23?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/ipaddress-1.0.23.tar.gz: sha256:b7f8e0369580bb4a24d5ba1d7cc29660a4a6987763faf1d8a8046830e020e7e2

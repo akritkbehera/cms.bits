@@ -1,0 +1,12 @@
+# checksums/oracle.checksum
+# Re-generate with:  bits checksums --write oracle
+
+sources:
+  http://cmsrep.cern.ch/cmssw/download/oracle-mirror/x64/libocci.so.19.1.zip: sha256:f5c9031944a12543f2c61e0f65b00a4cb2b62cd152579679d37c780b93653718
+  https://download.oracle.com/otn_software/linux/instantclient/1911000/instantclient-basic-linux.x64-19.11.0.0.0dbru.zip: sha256:d3b477b9618ee06ccbc983557597c98fd3085856ccdbe091e86dd9d6b9dcfd2b
+  https://download.oracle.com/otn_software/linux/instantclient/1911000/instantclient-basiclite-linux.x64-19.11.0.0.0dbru.zip: sha256:0af19376e56469dd6209a7281e96207db419bb7453292b42f74aaf1a168dc4bf
+  https://download.oracle.com/otn_software/linux/instantclient/1911000/instantclient-jdbc-linux.x64-19.11.0.0.0dbru.zip: sha256:008e907449e7dc0dcf41f8a0d78658bb3dfbdcc996d69f8ddda635456ab3df21
+  https://download.oracle.com/otn_software/linux/instantclient/1911000/instantclient-odbc-linux.x64-19.11.0.0.0dbru.zip: sha256:0a16d0ccae54fccec830a1137c6566b4569448c655435b9e6b656fcae69e716b
+  https://download.oracle.com/otn_software/linux/instantclient/1911000/instantclient-sdk-linux.x64-19.11.0.0.0dbru.zip: sha256:e854e7f51e7ca2958153f6c8fee416afa5b3f3baecdfa88ed2ecea2daf012a4a
+  https://download.oracle.com/otn_software/linux/instantclient/1911000/instantclient-sqlplus-linux.x64-19.11.0.0.0dbru.zip: sha256:84e528530ede8c00fd24266a51a9a3593e4ca9e87cb86808c99685766e5b10ab
+  https://download.oracle.com/otn_software/linux/instantclient/1911000/instantclient-tools-linux.x64-19.11.0.0.0dbru.zip: sha256:6a1c4a71b23da3ffb6c93e2ea07e28ecd67790c4b4446cf90524911b9beb2dc2

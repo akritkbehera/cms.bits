@@ -1,0 +1,5 @@
+# checksums/hector.checksum
+# Re-generate with:  bits checksums --write hector
+
+sources:
+  https://github.com/cms-externals/hector/archive/566e76718059fde2bf044579a2010a482b52a04a.tar.gz: sha256:558d6210c4c72deda4a6d83fcad78bc9533e9e01d327f8e4bd697adc55910a36

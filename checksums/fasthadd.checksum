@@ -1,0 +1,6 @@
+# checksums/fasthadd.checksum
+# Re-generate with:  bits checksums --write fasthadd
+
+sources:
+  https://raw.githubusercontent.com/cms-sw/cmssw/972d35c43d210761a9fa31ff6c53490a615a383b/DQMServices/Components/bin/fastHadd.cc: sha256:a17685f95efe746ba3f9a1b20e08c8eb63966851c4d6d03eec2fcfc5c80abef2
+  https://raw.githubusercontent.com/cms-sw/cmssw/972d35c43d210761a9fa31ff6c53490a615a383b/DQMServices/Core/src/ROOTFilePB.proto: sha256:52c020ceec5252b9eb57d88f8c1b535844f7e24704fb0c4741cce84818b4484c

@@ -1,0 +1,5 @@
+# checksums/openldap.checksum
+# Re-generate with:  bits checksums --write openldap
+
+sources:
+  ftp://ftp.openldap.org/pub/OpenLDAP/openldap-release/openldap-2.5.19.tgz: sha256:56e2936c7169aa7547cfc93d5c87db46aa05e98dee6321590c3ada92e1fbb66c

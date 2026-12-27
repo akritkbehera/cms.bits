@@ -1,0 +1,5 @@
+# checksums/data-simtransport-totemrpprotontransportparametrization.checksum
+# Re-generate with:  bits checksums --write data-SimTransport-TotemRPProtonTransportParametrization
+
+sources:
+  https://github.com/cms-data/SimTransport-TotemRPProtonTransportParametrization/archive/refs/tags/V00-01-00.tar.gz: sha256:fe0d607f6037edfc33e00aa1071d755c45ed469de9be61a7940b860adff38232

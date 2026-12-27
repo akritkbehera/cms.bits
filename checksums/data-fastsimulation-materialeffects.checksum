@@ -1,0 +1,5 @@
+# checksums/data-fastsimulation-materialeffects.checksum
+# Re-generate with:  bits checksums --write data-FastSimulation-MaterialEffects
+
+sources:
+  http://cmsrep.cern.ch/cmssw/download/data/data-FastSimulation-MaterialEffects-V05-00-00.tar.gz: sha256:d77dddbd4309034191d7f73e0006de130af3023e4a17b56befc4825394cd5606

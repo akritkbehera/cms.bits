@@ -1,0 +1,5 @@
+# checksums/py-textual.checksum
+# Re-generate with:  bits checksums --write py-textual
+
+sources:
+  pip://textual/8.2.8?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/textual-8.2.8.tar.gz: sha256:3f106a9fbc73e39dd266c9712432087de78a6d644084c7c241d6a25c3169115b

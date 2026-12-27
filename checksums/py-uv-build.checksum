@@ -1,0 +1,5 @@
+# checksums/py-uv-build.checksum
+# Re-generate with:  bits checksums --write py-uv-build
+
+sources:
+  pip://uv-build/0.13.13?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/uv-build-0.13.13.tar.gz: sha256:4336d47a34f6162f907af241091bbb3b38db7d612436b861de5c931ad9727838

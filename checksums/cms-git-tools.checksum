@@ -1,0 +1,5 @@
+# checksums/cms-git-tools.checksum
+# Re-generate with:  bits checksums --write cms-git-tools
+
+sources:
+  https://github.com/cms-sw/cms-git-tools/archive/f186ca3356049697b6e8f43018d96dc0221a5354.tar.gz: sha256:369f716e3602282309799960247d6d557d20b5f8d93c7b70460fecabfb2595b2

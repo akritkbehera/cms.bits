@@ -1,0 +1,5 @@
+# checksums/py-jupyter-server-terminals.checksum
+# Re-generate with:  bits checksums --write py-jupyter-server-terminals
+
+sources:
+  pip://jupyter-server-terminals/0.5.4?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/jupyter-server-terminals-0.5.4.tar.gz: sha256:bbda128ed41d0be9020349f9f1f2a4ab9952a73ed5f5ac9f1419794761fb87f5

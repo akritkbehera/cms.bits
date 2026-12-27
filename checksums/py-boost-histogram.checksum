@@ -1,0 +1,5 @@
+# checksums/py-boost-histogram.checksum
+# Re-generate with:  bits checksums --write py-boost-histogram
+
+sources:
+  pip://boost-histogram/1.8.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/boost-histogram-1.8.1.tar.gz: sha256:d1738fbb8b014fe3a4643005978299d6de267bcd4468852a84d42027df700ffd

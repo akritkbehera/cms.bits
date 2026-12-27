@@ -1,0 +1,5 @@
+# checksums/py-onnxmltools.checksum
+# Re-generate with:  bits checksums --write py-onnxmltools
+
+sources:
+  https://github.com/onnx/onnxmltools/archive/refs/tags/1.16.0.tar.gz: sha256:abd9e957ef97a85aa4920bee2d6f2ad46cd42e067a9971469190650641404765

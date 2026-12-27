@@ -1,0 +1,8 @@
+# checksums/fastjet_x86-64-v2.checksum
+# Re-generate with:  bits checksums --write fastjet_x86-64-v2
+
+sources:
+  git+https://github.com/cms-externals/fastjet.git?obj=cms/v3.4.1/e843c303828cd0b882d386decc35ad8c1b19df3d&export=fastjet_x86-64-v2-3.4.1&output=/fastjet_x86-64-v2-3.4.1.tgz: sha256tree:169bcd7d9ca1aec409244403785b03fe572efa9dca66a2b83224cee976d70f23
+
+patches:
+  fastjet-deprecated-warn.patch: sha256:e170f00563f517ff67800b15e0aebcbe3f1c439312c396062ca3f4414412ea0b

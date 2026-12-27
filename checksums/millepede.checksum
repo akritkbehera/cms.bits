@@ -1,0 +1,5 @@
+# checksums/millepede.checksum
+# Re-generate with:  bits checksums --write millepede
+
+sources:
+  https://gitlab.desy.de/millepede/millepede-ii/-/archive/V05-01-08/millepede-ii-V05-01-08.tar.gz: sha256:bea24620df1aafae1513bec6f7ea77f51de4dab542abfeb0cab078b6c170d65e

@@ -1,0 +1,5 @@
+# checksums/ittnotify.checksum
+# Re-generate with:  bits checksums --write ittnotify
+
+sources:
+  https://github.com/intel/ittapi/archive/refs/tags/v3.28.4.tar.gz: sha256:70572732cdf41c2625fe18c8f3d4f71533b114cb6889fba18495422973560ca3

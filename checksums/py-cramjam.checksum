@@ -1,0 +1,5 @@
+# checksums/py-cramjam.checksum
+# Re-generate with:  bits checksums --write py-cramjam
+
+sources:
+  pip://cramjam/2.15.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/cramjam-2.15.0.tar.gz: sha256:75bcb85550199b3cb8bf514aa3cf2bea846da0ffd55a1eec3db5d278d8578098

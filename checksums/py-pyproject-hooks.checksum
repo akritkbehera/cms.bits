@@ -1,0 +1,5 @@
+# checksums/py-pyproject-hooks.checksum
+# Re-generate with:  bits checksums --write py-pyproject-hooks
+
+sources:
+  pip://pyproject-hooks/1.3.3?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/pyproject-hooks-1.3.3.tar.gz: sha256:defda19b854fa0d3bd4f76ea4ddcba8abd7dcfcdd585a6690ade050744fc5f43

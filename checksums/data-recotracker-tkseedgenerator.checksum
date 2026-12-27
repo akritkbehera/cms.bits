@@ -1,0 +1,5 @@
+# checksums/data-recotracker-tkseedgenerator.checksum
+# Re-generate with:  bits checksums --write data-RecoTracker-TkSeedGenerator
+
+sources:
+  https://github.com/cms-data/RecoTracker-TkSeedGenerator/archive/refs/tags/V00-03-00.tar.gz: sha256:183209b2732a98e6c37a334886c42ecbe3dbc555303db087ec5b1ace8b7f0b15

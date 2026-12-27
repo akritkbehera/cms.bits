@@ -1,0 +1,13 @@
+# checksums/onnxruntime.checksum
+# Re-generate with:  bits checksums --write onnxruntime
+
+sources:
+  git+https://github.com/microsoft/onnxruntime.git?obj=main/v1.30.0&export=onnxruntime-1.30.0&submodules=1&output=/onnxruntime-1.30.0.tgz: sha256tree:65dd23e1303badbb24571aee5476a5bacad984db95eff142880b3606bd354b0a
+
+patches:
+  onnxruntime-ciso646.patch: sha256:48922ad8016d3bf584472d5a16ec21b1c757816552297126f433fa89f1687dfd
+  onnxruntime-cms-changes.patch: sha256:36066bc1e494b6aadaac1c7e4bc013ef553c71a4595c56069c7e2e26e0f21f6a
+  onnxruntime-cuda-remove-const-ones.patch: sha256:fe497fc882ae8aa3c5e52bed4de127fb2567a4a75255583e7a847d4a1f98fe36
+  onnxruntime-migraphx-cxx20.patch: sha256:40e64e365a86f23a859ff21ee38586dcda43b66a89ef0c76d58308ad2291bb59
+  onnxruntime-migraphx-plugin-exports.patch: sha256:3747a2bbdb7e8806efc1764acff105e869fc371be8aecb6f47be3e52d0253e35
+  onnxruntime-migraphx-user-compute-stream.patch: sha256:2604fff8ea489f2261d5010f12af88e8904c23d19ef98c84bb4e76ea3ed24b0e

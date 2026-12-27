@@ -1,5 +1,6 @@
 package: rocm-llvm
 version: "10.2"
+checksum_mode: "off"
 sources:
   - git+https://github.com/ROCm/llvm-project?obj=release/therock-%(version)s/HEAD&export=rocm-llvm-%(version)s&output=/source.tar.gz
 build_requires:

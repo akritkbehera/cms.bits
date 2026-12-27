@@ -1,0 +1,5 @@
+# checksums/yoda.checksum
+# Re-generate with:  bits checksums --write yoda
+
+sources:
+  https://gitlab.com/hepcedar/yoda/-/archive/yoda-2.1.2/yoda-yoda-2.1.2.tar.gz: sha256:b261929a4d4ba5731f2690f7d6ff65f892fcd9a72a4674f48e8e3ca7248fc850

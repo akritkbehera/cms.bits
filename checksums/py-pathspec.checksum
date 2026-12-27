@@ -1,0 +1,5 @@
+# checksums/py-pathspec.checksum
+# Re-generate with:  bits checksums --write py-pathspec
+
+sources:
+  pip://pathspec/1.1.1?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/pathspec-1.1.1.tar.gz: sha256:17db5ecd524104a120e173814c90367a96a98d07c45b2e10c2f3919fff91bf5a

@@ -1,0 +1,5 @@
+# checksums/data-configuration-generator.checksum
+# Re-generate with:  bits checksums --write data-Configuration-Generator
+
+sources:
+  https://github.com/cms-data/Configuration-Generator/archive/refs/tags/V01-14-02.tar.gz: sha256:cc6694a1315478258afdb8ff41e40c11a265b260f16cf1b140cf7525a8935ebb

@@ -1,0 +1,5 @@
+# checksums/py-debugpy.checksum
+# Re-generate with:  bits checksums --write py-debugpy
+
+sources:
+  pip://debugpy/1.8.22?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/debugpy-1.8.22.tar.gz: sha256:e489c7268e1c7b41e13b438d9c533d2a7af73fb59bf8cd30fead8286c1c39c4e

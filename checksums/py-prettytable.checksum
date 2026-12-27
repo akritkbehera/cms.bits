@@ -1,0 +1,5 @@
+# checksums/py-prettytable.checksum
+# Re-generate with:  bits checksums --write py-prettytable
+
+sources:
+  pip://prettytable/3.19.0?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/prettytable-3.19.0.tar.gz: sha256:0ecedd6d9a560b330503bef15791b77954fa46b7123203d91e463330b61959ba

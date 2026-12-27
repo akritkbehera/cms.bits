@@ -1,0 +1,5 @@
+# checksums/pythia8.checksum
+# Re-generate with:  bits checksums --write pythia8
+
+sources:
+  https://pythia.org/releases/pythia83/pythia8317.tgz: sha256:1ae551d14dac495ddfe6b344792035ebe410fe6c6004d44a335e0ece0e745adf

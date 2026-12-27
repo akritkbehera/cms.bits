@@ -1,0 +1,5 @@
+# checksums/l1metml.checksum
+# Re-generate with:  bits checksums --write L1METML
+
+sources:
+  https://github.com/cms-hls4ml/L1METML/archive/refs/tags/v1.0.1.tar.gz: sha256:f9c09809c24417ebfc1d9f9d1db6cd578afdf7a6455e22a9b84f0640db4b05e6

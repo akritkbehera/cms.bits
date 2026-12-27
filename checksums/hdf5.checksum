@@ -1,0 +1,5 @@
+# checksums/hdf5.checksum
+# Re-generate with:  bits checksums --write hdf5
+
+sources:
+  https://github.com/HDFGroup/hdf5/archive/refs/tags/hdf5_1.14.6.tar.gz: sha256:09ee1c671a87401a5201c06106650f62badeea5a3b3941e9b1e2e1e08317357f

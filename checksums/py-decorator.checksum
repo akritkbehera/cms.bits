@@ -1,0 +1,5 @@
+# checksums/py-decorator.checksum
+# Re-generate with:  bits checksums --write py-decorator
+
+sources:
+  pip://decorator/5.3.2?pip_options=--python-version=314+--abi=cp314+--no-deps+--no-binary=:all:&pip=pip3&output=/decorator-5.3.2.tar.gz: sha256:d9883f1b8259e3bfc42565d0bc6fdc760012008552aa449f75efd2d48319b82b

@@ -1,0 +1,11 @@
+# checksums/herwig7.checksum
+# Re-generate with:  bits checksums --write herwig7
+
+sources:
+  https://s3.cern.ch/bitsrep/SOURCES/cache/2c/2cf82ee4573ba2e291cbba16b72cdef7/Herwig-7.2.2.tar.bz2: sha256:53e06b386df5bc20fe268b6c8ba50f1e62b6744e577d383ec836ea3fc672c383
+
+patches:
+  LHEEventNumFxFx.patch: sha256:56ba3b0c422a2ad37bfeb2d061bba73a543c6905d7db6dc5a3c979383b4f8e57
+  herwig7-fxfx-fix.patch: sha256:53e90209c3f7ebe7fc0703a400aafc765eb5a692ec0585a7834368724db3c975
+  herwig_MB.patch: sha256:0fe2506059dc6b2e956b9e411b844c8b5b666e98071a4a8558a8e3ad1b1be862
+  herwig_Matchbox_mg_py3.patch: sha256:99b46509c51ac4abd6bc7165da052271cc206d387e250f8a947f358d4e55b7bc

@@ -1,0 +1,6 @@
+# checksums/crab-pre.checksum
+# Re-generate with:  bits checksums --write crab-pre
+
+sources:
+  git://github.com/dmwm/CRABClient.git?obj=master/v3.251020&export=CRABClient&output=/CRABClient-v3.251020.tar.gz: sha256tree:e48defcaa82da3b6f93d3318744677c95cc1e0abd84739cdf80c6d6e40935950
+  git://github.com/dmwm/CRABServer.git?obj=master/v3.251015&export=CRABServer&output=/CRABServer-v3.251015.tar.gz: sha256tree:b97c0439b550eda0a3c2d5a3a71773d80f5b213eaa9926b37564662784d77e1f

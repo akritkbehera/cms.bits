@@ -1,8 +1,8 @@
 package: gcc
 version: "15.3.1"
-tag: 86d54fabcff9f14350c26ad90f420b87c1e08c72
+tag: 4619c404502224412822831dad0d5d5c244cd4b6
 variables:
- gccTag: "86d54fabcff9f14350c26ad90f420b87c1e08c72"
+ gccTag: "4619c404502224412822831dad0d5d5c244cd4b6"
  gccBranch: "releases/gcc-15"
 sources:
  - https://github.com/gcc-mirror/gcc/archive/%(gccTag)s.tar.gz

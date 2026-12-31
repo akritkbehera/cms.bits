@@ -6,7 +6,9 @@ The cmsdist master checkout and its local CUDA-flags edit were preserved.
 
 ## Ported
 
-- GCC 15.3.1 at `86d54fabcff9f14350c26ad90f420b87c1e08c72`, without the two GCC14 backports.
+- GCC 15.3.1, without the two GCC14 backports. The initial g15 commit was
+  `86d54fabcff9f14350c26ad90f420b87c1e08c72`; the subsequent g15_el10 comparison
+  updates it to `4619c404502224412822831dad0d5d5c244cd4b6`.
 - GCC prerequisites: MPFR 4.2.2, zlib 1.3.2, zstd 1.5.7, binutils 2.46.0,
   elfutils 0.194 and m4 1.4.20; `_DEFAULT_SOURCE` for zlib.
 - gRPC 1.83.1 and the common OpenSSL-no-engine patch, shared with py-grpcio.

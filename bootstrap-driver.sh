@@ -1,5 +1,5 @@
 package: bootstrap-driver
-version: "42.0"
+version: "43.0"
 requires:
  - rpm
  - gcc

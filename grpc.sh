@@ -1,7 +1,9 @@
 package: grpc
-version: "1.82.0"
+version: "1.83.1"
 sources:
  - git+https://github.com/grpc/grpc.git?obj=master/v%(version)s&export=%(package)s-%(version)s&submodules=1&output=/%(package)s-%(version)s.tgz
+patches:
+ - grpc-openssl-no-engine.patch
 build_requires:
  - CMake
  - ninja
@@ -18,6 +20,7 @@ requires:
 tar -xzf "$SOURCEDIR/${SOURCE0}" \
     --strip-components=1 \
     -C "$BUILDDIR"
+patch -p1 -d "$BUILDDIR" < "$SOURCEDIR/grpc-openssl-no-engine.patch"
 
 CMAKE_ARGS=(
     -G Ninja

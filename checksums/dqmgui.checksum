@@ -1,0 +1,5 @@
+# checksums/dqmgui.checksum
+# Re-generate with:  bits checksums --write dqmgui
+
+sources:
+  https://github.com/cms-sw/dqmgui/archive/b2eea088cd6db258da391db3fecd916ace6ac0c9.tar.gz: sha256:cfaa43eea0ec882f9d7bc2f92181366db6121ca3f638416fcf8b16456c5d1d18

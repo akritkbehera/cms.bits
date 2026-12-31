@@ -2,22 +2,22 @@ package: gcc-prerequisites
 version: "1.0"
 variables:
   gmpVersion:      "6.3.0"
-  mpfrVersion:     "4.2.1"
+  mpfrVersion:     "4.2.2"
   mpcVersion:      "1.3.1"
   islVersion:      "0.27"
-  zlibVersion:     "1.2.13"
-  zstdVersion:     "1.5.4"
+  zlibVersion:     "1.3.2"
+  zstdVersion:     "1.5.7"
   bisonVersion:    "3.8.2"
   flexVersion:     "2.6.4"
-  binutilsVersion: "2.43.1"
-  elfutilsVersion: "0.192"
-  m4Version:       "1.4.19"
+  binutilsVersion: "2.46.0"
+  elfutilsVersion: "0.194"
+  m4Version:       "1.4.20"
 sources:
   - https://ftp.gnu.org/gnu/gmp/gmp-%(gmpVersion)s.tar.gz
   - https://ftp.gnu.org/gnu/mpfr/mpfr-%(mpfrVersion)s.tar.gz
   - https://ftp.gnu.org/gnu/mpc/mpc-%(mpcVersion)s.tar.gz
   - https://libisl.sourceforge.io/isl-%(islVersion)s.tar.gz
-  - https://github.com/madler/zlib/releases/download/v%(zlibVersion)s/zlib-%(zlibVersion)s.tar.gz
+  - https://github.com/madler/zlib/archive/refs/tags/v%(zlibVersion)s.tar.gz
   - https://github.com/facebook/zstd/releases/download/v%(zstdVersion)s/zstd-%(zstdVersion)s.tar.gz
   - https://ftp.gnu.org/gnu/bison/bison-%(bisonVersion)s.tar.gz
   - https://github.com/westes/flex/releases/download/v%(flexVersion)s/flex-%(flexVersion)s.tar.gz
@@ -71,7 +71,7 @@ export PATH=${INSTALLROOT}/tmp/sw/bin:$PATH
 # Build zlib with architecture-specific optimizations
 # -msse3 enabled only on x86_64 for SIMD performance boost
 pushd "$BUILDDIR/zlib-%(zlibVersion)s"
-  CONF_FLAGS="-fPIC -O3 -DUSE_MMAP -DUNALIGNED_OK -D_LARGEFILE64_SOURCE=1"
+  CONF_FLAGS="-fPIC -O3 -DUSE_MMAP -DUNALIGNED_OK -D_LARGEFILE64_SOURCE=1 -D_DEFAULT_SOURCE"
   if [ "$ARCH" = "x86_64" ]; then
     CONF_FLAGS+=" -msse3"
   fi

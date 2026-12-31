@@ -11,7 +11,7 @@ tar -xzf "$SOURCEDIR/${SOURCE0}" \
     -C "$BUILDDIR"
 
 ./configure --build="$CMS_BITS_MARCH" --host="$CMS_BITS_MARCH" --prefix=$INSTALLROOT \
-            --disable-static --disable-dependency-tracking
+            --disable-static --disable-dependency-tracking CC=gcc
 
 make install
 rm -rf $INSTALLROOT/lib/pkgconfig

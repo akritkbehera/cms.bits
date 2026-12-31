@@ -7,3 +7,4 @@ sources:
 patches:
   grpcio-absl-path.patch: sha256:92a0bdc100885a1b2b27d9b83cf74c3f28f1fad55cd3e69c4d00560b21007174
   grpcio-openssl-no-engine.patch: sha256:2fccb49b1a2ff8892d2ae1732fee7ef07ca72db8deb9b9f5eb51de51da309968
+  grpc-openssl-no-engine.patch: sha256:3a43691067fe6c148013a57dcadefbdb5c0d505565dc16ceae04821b36b24767

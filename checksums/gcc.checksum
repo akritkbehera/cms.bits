@@ -3,6 +3,7 @@
 
 sources:
   https://github.com/gcc-mirror/gcc/archive/88440cad0d38b07c2aad1bb4aaf9ebab89a17cb5.tar.gz: sha256:6f071bbe45100f3ce2eea35ffb7e3c23880aa57ffa8d939ab4751bc0d56a70b0
+  https://github.com/gcc-mirror/gcc/archive/86d54fabcff9f14350c26ad90f420b87c1e08c72.tar.gz: sha256:0c1dfd792ebc9176e0c471ed1945ebe2aad0641e072f6fa1bf130ad5b62049b7
 
 patches:
   0a1d2ea57722c248777e1130de076e28c443ff8b.diff: sha256:f1114dad1c3ef2f8175e550bb0b8fa4cda9faf770bca1c7056363d21886c0410

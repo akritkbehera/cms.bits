@@ -13,6 +13,12 @@ sources:
   https://github.com/westes/flex/releases/download/v2.6.4/flex-2.6.4.tar.gz: sha256:e87aae032bf07c26f85ac0ed3250998c37621d95f8bd748b31f15b33c45ee995
   https://libisl.sourceforge.io/isl-0.27.tar.gz: sha256:7a1a3f04d57c7c72fee5a6148cd3b02b05db6a6dd9a58def7bdc00972a6301c3
   https://sourceware.org/elfutils/ftp/0.192/elfutils-0.192.tar.bz2: sha256:616099beae24aba11f9b63d86ca6cc8d566d968b802391334c91df54eab416b4
+  https://ftp.gnu.org/gnu/binutils/binutils-2.46.0.tar.gz: sha256:8608fe44ab7de645f6ad0a898313b75338842490d609adb85c9fb2827c376af2
+  https://ftp.gnu.org/gnu/m4/m4-1.4.20.tar.gz: sha256:6ac4fc31ce440debe63987c2ebbf9d7b6634e67a7c3279257dc7361de8bdb3ef
+  https://ftp.gnu.org/gnu/mpfr/mpfr-4.2.2.tar.gz: sha256:826cbb24610bd193f36fde172233fb8c009f3f5c2ad99f644d0dea2e16a20e42
+  https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz: sha256:eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3
+  https://github.com/madler/zlib/archive/refs/tags/v1.3.2.tar.gz: sha256:b99a0b86c0ba9360ec7e78c4f1e43b1cbdf1e6936c8fa0f6835c0cd694a495a1
+  https://sourceware.org/elfutils/ftp/0.194/elfutils-0.194.tar.bz2: sha256:09e2ff033d39baa8b388a2d7fbc5390bfde99ae3b7c67c7daaf7433fbcf0f01e
 
 patches:
   gcc-flex-disable-doc.patch: sha256:d857618ac0e0d1a533a011acd6188292dae63ff2c63296e359c6c65abe278e41

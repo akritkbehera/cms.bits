@@ -1,21 +1,27 @@
 package: rpm
-version: 4.18.0
+version: 4.20.1
 variables:
- tag: 10c1f38c4c5e4c62a879801e34a0aa042207cd53
+ tag: 3bc2619996a4c2842d7b9c034e0b4be0866331b8
  branch: cms/rpm-%(version)s-release
  github_user: cms-externals
  github_repo: rpm-upstream
 sources:
     - git://github.com/%(github_user)s/%(github_repo)s.git?obj=%(branch)s/%(tag)s&export=%(package)s-%(version)s&output=/%(package)s-%(version)s.tgz
-    - https://raw.githubusercontent.com/cms-sw/cmsdist/refs/heads/IB/CMSSW_16_0_X/g14/rpm-set_runpath.file
+    - https://raw.githubusercontent.com/cms-sw/cmsdist/a54393e7b3ee06a6885aefb747163e5583bad013/rpm-set_runpath.file
 build_requires:
     - bootstrap-bundle
     - patchelf-bootstrap
-    - autotools
+    - CMake
+    - gmake
+    - gcc
+    - zstd-bootstrap
+    - xz-bootstrap
+    - libarchive-bootstrap
 env:
     RPM_CONFIGDIR: "%(root_dir)s/libx/rpm"
     RPM_POPTEXEC_PATH: "%(root_dir)s/bin"
     MAGIC: "%(root_dir)s/share/misc/magic.mgc"
+    CMSPKG_RPM_OPTS: "--noplugins"
 ---
 CMS_BITS_MARCH=$(gcc -dumpmachine)
 export disable_rpm="yes"
@@ -24,64 +30,27 @@ tar -xzf "$SOURCEDIR/${SOURCE0}" \
     --strip-components=1 \
     -C "$BUILDDIR"
 
-autoreconf -fiv
-
-CFLAGS_PLATF="-fPIC"
-if [[ $(uname) == "darwin"* ]]; then
-    export CFLAGS_PLATF="-arch x86_64 -fPIC -D_FORTIFY_SOURCE=0"
-    export LIBS_PLATF="-liconv"
-else
-    case "$(uname -m)" in
-        aarch64)
-            export LIBS_PLATF="-ldl -lrt -pthread"
-            ;;
-        x86_64)
-            export LIBS_PLATF="-ldl"
-            ;;
-    esac
-fi
-
-export USER_CFLAGS="-ggdb -O0"
-export USER_CXXFLAGS="-ggdb -O0"
-
-if [[ -n "$GCC_ROOT" && $(uname) == "Linux" ]]; then
-    export OS_CFLAGS="-I$GCC_ROOT/include"
-    export OS_CXXFLAGS="-I$GCC_ROOT/include"
-    export OS_CPPFLAGS="-I$GCC_ROOT/include"
-    export OS_LDFLAGS="-L$GCC_ROOT/lib"
-fi
-
-
-perl -p -i -e's|-O2|-O0|' ./configure
-./configure \
-  --prefix="$INSTALLROOT" \
-  --build="$CMS_BITS_MARCH" \
-  --host="$CMS_BITS_MARCH" \
-  --disable-python \
-  --disable-nls \
-  --with-archive \
-  --disable-rpath \
-  --with-crypto=openssl \
-  --enable-zstd \
-  --enable-ndb=yes \
-  --enable-sqlite=yes \
-  --localstatedir="$INSTALLROOT/var" \
-  --with-lua-lib="$BOOTSTRAP_BUNDLE_ROOT/lib" \
-  CXXFLAGS="$USER_CXXFLAGS $OS_CXXFLAGS" \
-  CFLAGS="$CFLAGS_PLATF $USER_CFLAGS -I$BOOTSTRAP_BUNDLE_ROOT/include \
-          $OS_CFLAGS -I/usr/include/nspr4 -I/usr/include/nss3" \
-  LDFLAGS="-L$BOOTSTRAP_BUNDLE_ROOT/lib $OS_LDFLAGS" \
-  CPPFLAGS="-I$BOOTSTRAP_BUNDLE_ROOT/include \
-            $OS_CPPFLAGS -I/usr/include/nspr4 -I/usr/include/nss3" \
-  LIBS="-lnspr4 -lnss3 -lnssutil3 -lplds4 -lbz2 -lplc4 -lz -lpopt \
-        -llzma -lsqlite3 -llua -larchive $LIBS_PLATF" \
-  ZSTD_CFLAGS="-I$BOOTSTRAP_BUNDLE_ROOT/include" \
-  ZSTD_LIBS="-lzstd"
-
-find . -type f -exec sed -i '1s|^#!.*perl\(.*\)|#!/usr/bin/env perl\1|' {} +
-find . -type f -exec sed -i '1s|^#!.*python\(.*\)|#!/usr/bin/env python\1|' {} +
-
-make install
+export PKG_CONFIG_PATH="$BOOTSTRAP_BUNDLE_ROOT/pkgconfig:/usr/share/pkgconfig:/usr/lib/pkgconfig:/usr/lib64/pkgconfig"
+cmake -S "$BUILDDIR" -B "$BUILDDIR/build" \
+  -DCMAKE_INSTALL_PREFIX="$INSTALLROOT" \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DRPM_VENDOR=redhat \
+  -DLUA_Debug=ON \
+  -DCMAKE_SKIP_RPATH=ON \
+  -DENABLE_CUTF8=OFF -DENABLE_NLS=ON -DENABLE_OPENMP=OFF \
+  -DENABLE_PYTHON=OFF -DENABLE_WERROR=OFF \
+  -DENABLE_SQLITE=ON -DENABLE_NDB=ON -DENABLE_BDB_RO=OFF \
+  -DENABLE_TESTSUITE=OFF -DENABLE_ASAN=OFF -DENABLE_UBSAN=OFF \
+  -DWITH_CAP=OFF -DWITH_ACL=OFF -DWITH_AUDIT=OFF \
+  -DWITH_SEQUOIA=OFF -DWITH_SELINUX=OFF -DWITH_DBUS=OFF \
+  -DWITH_OPENSSL=ON -DWITH_READLINE=ON -DWITH_ICONV=OFF \
+  -DWITH_BZIP2=ON -DWITH_LIBDW=ON -DWITH_LIBELF=ON \
+  -DWITH_ZSTD=ON -DWITH_LIBLZMA=ON -DWITH_DOXYGEN=OFF \
+  -DBUILD_SHARED_LIBS=OFF \
+  -DCMAKE_EXE_LINKER_FLAGS="-static-libgcc -static-libstdc++ -lbz2 -lz -llzma" \
+  -DCMAKE_PREFIX_PATH="$BOOTSTRAP_BUNDLE_ROOT"
+cmake --build "$BUILDDIR/build" ${JOBS:+--parallel "$JOBS"} -- VERBOSE=1
+cmake --install "$BUILDDIR/build"
 
 rm -rf $INSTALLROOT/share
 rm -rf $INSTALLROOT/lib/pkgconfig
@@ -93,6 +62,7 @@ perl -p -i -e "s!:/etc/[^:]*!!g;
 perl -p -i -e '
   s!^.buildroot!#%%buildroot!;
   s!^%%_dbpath.*lib/rpm!%%_dbpath '"$BITS_WORK_DIR"'/'"$ARCHITECTURE"'/'"$PKG_NAME"'/'"$PKG_VERSION-$PKG_REVISION"'/var/lib/rpm!;
+  s!^(%%_host\s+.*-linux)$!$1-gnu!;
   s!^%%_repackage_dir.*/var/spool/repackage!%%_repackage_dir '"$BITS_WORK_DIR"'/'"$ARCHITECTURE"'/'"$PKG_NAME"'/'"$PKG_VERSION-$PKG_REVISION"'/var/spool/repackage!' "$INSTALLROOT/lib/rpm/macros"
 
 # Removes any reference to /usr/lib/rpm in lib/rpm
@@ -112,7 +82,7 @@ perl -p -i -e 's|^#[!]/usr/bin/perl(.*)|#!/usr/bin/env perl$1|' \
     $INSTALLROOT/lib/rpm/tcl.req \
     $INSTALLROOT/lib/rpm/osgideps.pl
 
-mkdir -p "$BITS_WORK_DIR"'/'"$ARCHITECTURE"'/'"$PKG_NAME"'/'"$PKG_VERSION-$PKG_REVISION"/var/spool/repackage
+mkdir -p "$INSTALLROOT/var/spool/repackage"
 perl -p -i -e "s|.[{]prefix[}]|$INSTALLROOT|g" $INSTALLROOT/lib/rpm/macros
 
 #Disabled pythondist requirement checks; we use pip checks to make sure the dependencies are satisfied
@@ -148,14 +118,20 @@ else
     dynamic_lib_ext="so"
 fi
 MAGIC=$INSTALLROOT/share/misc/magic.mgc \
+LD_LIBRARY_PATH="$INSTALLROOT/libx" \
 PATH="$INSTALLROOT/bin:${PATH}" \
 $INSTALLROOT/bin/set_runpath \
-  --prefix "$BITS_WORK_DIR/$ARCHITECTURE/$PKG_NAME/$PKG_VERSION-$PKG_REVISION/" \
+  --prefix "$WORK_DIR/$ARCHITECTURE" \
   --package "$INSTALLROOT" \
-  -m libx \
   --force-rpath \
-  --rpath '$ORIGIN:$ORIGIN/..:$ORIGIN/../libx' \
-  --jobs "${JOBS:+-j$JOBS}"
+  --rpath '$ORIGIN:$ORIGIN/..:$ORIGIN/../lib64:$ORIGIN/../libx' \
+  --jobs "${JOBS:-1}"
+
+MAGIC="$INSTALLROOT/share/misc/magic.mgc" \
+LD_LIBRARY_PATH="$INSTALLROOT/libx" PATH="$INSTALLROOT/bin:$PATH" \
+  "$INSTALLROOT/bin/set_runpath" --prefix "$WORK_DIR/$ARCHITECTURE" \
+  --package "$INSTALLROOT" -M libx/rpm --force-rpath \
+  --rpath '$ORIGIN:$ORIGIN/../../lib64:$ORIGIN/../../libx' --jobs "${JOBS:-1}"
 
 #Create lib/rpm
 mkdir -p $INSTALLROOT/lib

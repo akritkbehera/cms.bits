@@ -1,14 +1,11 @@
 package: gcc
-version: "14.4.1"
-tag: 88440cad0d38b07c2aad1bb4aaf9ebab89a17cb5
+version: "15.3.1"
+tag: 86d54fabcff9f14350c26ad90f420b87c1e08c72
 variables:
- gccTag: "88440cad0d38b07c2aad1bb4aaf9ebab89a17cb5"
- gccBranch: "releases/gcc-14"
+ gccTag: "86d54fabcff9f14350c26ad90f420b87c1e08c72"
+ gccBranch: "releases/gcc-15"
 sources:
  - https://github.com/gcc-mirror/gcc/archive/%(gccTag)s.tar.gz
-patches:
- - 0a1d2ea57722c248777e1130de076e28c443ff8b.diff
- - 77d01927bd7c989d431035251a5c196fe39bcec9.diff
 build_requires:
  - gcc-prerequisites
 prepend_path:
@@ -17,9 +14,6 @@ prepend_path:
 tar -xzf "$SOURCEDIR/${SOURCE0}" \
     --strip-components=1 \
     -C "$BUILDDIR"
-
-patch -p1 < "$SOURCEDIR/$PATCH0"
-patch -p1 < "$SOURCEDIR/$PATCH1"
 
 # x86_64: align sections to 4096 bytes rather than 2MB to reduce the address
 # space wasted relocating many libraries (CMS linker spec patch).

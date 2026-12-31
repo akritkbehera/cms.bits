@@ -21,7 +21,7 @@ cd "$BUILDDIR"
 protoc -I ./ --cpp_out=./ ROOTFilePB.proto
 perl -p -i -e 's|DQMServices/Core/interface/||' ROOTFilePB.pb.cc fastHadd.cc
 
-g++ -O2 -o "$INSTALLROOT/bin/fastHadd" ROOTFilePB.pb.cc fastHadd.cc \
+g++ -O2 -std=c++%(cms_cxx_std)s -o "$INSTALLROOT/bin/fastHadd" ROOTFilePB.pb.cc fastHadd.cc \
     -I${PROTOBUF_ROOT}/include -I${ABSEIL_CPP_ROOT}/include \
     -Wl,--copy-dt-needed-entries \
     -L${PROTOBUF_ROOT}/lib -lprotobuf \

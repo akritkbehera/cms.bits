@@ -1,7 +1,7 @@
 package: file-bootstrap
-version: "5.46"
+version: "5.45"
 variables:
-  tag: FILE5_46
+  tag: FILE5_45
 sources:
   - https://github.com/file/file/archive/%(tag)s.tar.gz
 requires:
@@ -12,6 +12,7 @@ tar -xzf "$SOURCEDIR/${SOURCE0}" \
     -C "$BUILDDIR"
 
 autoreconf -fiv
-./configure --prefix=$INSTALLROOT
-make
+./configure --prefix="$INSTALLROOT" \
+  --disable-shared --enable-static --disable-xzlib --disable-zstdlib
+make ${JOBS:+-j$JOBS}
 make install

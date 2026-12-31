@@ -1,0 +1,6 @@
+# checksums/rpm.checksum
+# Re-generate with:  bits checksums --write rpm
+
+sources:
+  git://github.com/cms-externals/rpm-upstream.git?obj=cms/rpm-4.20.1-release/3bc2619996a4c2842d7b9c034e0b4be0866331b8&export=rpm-4.20.1&output=/rpm-4.20.1.tgz: sha256tree:2e9376b37620095d142f2bdea1a45378d89c1d84d9bde882cf85a220d4dde161
+  https://raw.githubusercontent.com/cms-sw/cmsdist/a54393e7b3ee06a6885aefb747163e5583bad013/rpm-set_runpath.file: sha256:ed3e4dbda6ef7896268aa6ce3e3868cc91d2da0e8a01f860a3b3ab618408643f

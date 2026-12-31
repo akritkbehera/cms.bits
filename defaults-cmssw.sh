@@ -3,7 +3,7 @@ version: vCMS
 valid_defaults_exempt: true
 variables:
   cmssw_release: "CMSSW_20_1_X"
-  scram_tools_tag: "a2cdd366e9632d29f407b420ffb1f87b9acf0793"
+  scram_tools_tag: "2a624e7f8b686aafd6994f9c4c7a26bbc206d602"
   srctree:       src
   bootstrapfile: config/bootsrc.xml
   scram_compiler:   gcc

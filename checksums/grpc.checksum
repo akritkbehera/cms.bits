@@ -3,3 +3,7 @@
 
 sources:
   git+https://github.com/grpc/grpc.git?obj=master/v1.82.0&export=grpc-1.82.0&submodules=1&output=/grpc-1.82.0.tgz: sha256tree:11eb6d0178e8f7330090bcde851b1e9211aa9df418777343638036000a147aec
+  git+https://github.com/grpc/grpc.git?obj=master/v1.83.1&export=grpc-1.83.1&submodules=1&output=/grpc-1.83.1.tgz: sha256tree:8e3225c6ddfe28c4cbb168b39f201a6d1bd506013f1366085afc1e4982fd3b26
+
+patches:
+  grpc-openssl-no-engine.patch: sha256:3a43691067fe6c148013a57dcadefbdb5c0d505565dc16ceae04821b36b24767

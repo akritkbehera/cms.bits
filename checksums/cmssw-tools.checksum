@@ -3,7 +3,4 @@
 
 sources:
   https://github.com/akritkbehera/scram-tools.file/archive/6266dfe2f8a88ff5f1f836dac167a8ab16d20659.tar.gz: sha256:2b173da0f984df9ceda83c4f9b526d0b4390c84216490bdfa1e1a11ff0ba1844
-
-patches:
-  scram-tools-20261214.patch: sha256:dc38d2b559c30540cdb01accea2d12eaeff4f95fb36f05b6a3c5a76232bfb794
-  scram-tools-openzl.patch: sha256:b4d044d2ef47d2fd60b1760d81a289811a15547dabfbbfecdc59d7f475cbf989
+  https://github.com/akritkbehera/scram-tools.file/archive/a2cdd366e9632d29f407b420ffb1f87b9acf0793.tar.gz: sha256:c1f813aa9bf7071f0b7979256ec611f0693a96965181f9cf39b11d60f1e9555f

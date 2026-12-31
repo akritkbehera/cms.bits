@@ -1,6 +1,9 @@
 package: rocm-llvm
 version: "10.2"
 checksum_mode: "off"
+auto_patch: false
+patches:
+  - rocm-llvm-structurizecfg-zero-cost-else.patch
 sources:
   - git+https://github.com/ROCm/llvm-project?obj=release/therock-%(version)s/HEAD&export=rocm-llvm-%(version)s&output=/source.tar.gz
 build_requires:
@@ -23,6 +26,7 @@ env:
   HIP_CLANG_PATH: "$ROCM_LLVM_ROOT/lib/llvm/bin"
 ---
 tar -xzf "$SOURCEDIR/${SOURCE0}" --strip-components=1 -C "$BUILDDIR"
+patch -p1 -d "$BUILDDIR" < "$SOURCEDIR/rocm-llvm-structurizecfg-zero-cost-else.patch"
 
 # Only the ROCr hsa-runtime headers are needed here (for LIBOMPTARGET_HSA_INCLUDE_DIRS);
 # untar the shared rocm-systems tarball instead of cloning it again.

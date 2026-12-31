@@ -1,8 +1,5 @@
 sources:
   -  https://github.com/akritkbehera/scram-tools.file/archive/%(scram_tools_tag)s.tar.gz
-patches:
-  - scram-tools-20261214.patch
-  - scram-tools-openzl.patch
 hook:
   POST_INSTALL: generate_module
 requires:

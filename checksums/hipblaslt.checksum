@@ -3,3 +3,4 @@
 
 patches:
   hipsparselt-use-installed-stinkytofu.patch: sha256:9428a1bc90afe30449be10cb083149107e9ffbb9f9711c7faedc76b7504db348
+  hipblaslt-create-return-status.patch: sha256:2f29ed1444177d2bb92e446fc8e0afcc597b04104b9d0d6b6fa0787f6325fc91

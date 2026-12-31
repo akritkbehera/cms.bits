@@ -1,0 +1,5 @@
+# checksums/rocm-llvm.checksum
+# Re-generate with:  bits checksums --write rocm-llvm
+
+patches:
+  rocm-llvm-structurizecfg-zero-cost-else.patch: sha256:27658093af5b5633690b1d1b09c3a74034eb634c49cbb5366e57c7eec4717be8

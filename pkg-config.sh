@@ -3,12 +3,15 @@ version: "%(tag_basename)s"
 tag: "0.29.2"
 sources:
 - https://pkgconfig.freedesktop.org/releases/pkg-config-%(tag_basename)s.tar.gz
+patches:
+- autotools-pkg-config-gcc15.patch
 requires:
 - gcc
 ---
 tar -xzf "$SOURCEDIR/${SOURCE0}" \
     --strip-components=1 \
     -C "$BUILDDIR" 
+patch -p1 -d "$BUILDDIR" < "$SOURCEDIR/autotools-pkg-config-gcc15.patch"
 
 CONFIG_BASE_URL="http://cmsrep.cern.ch/cmssw/download/config"
 CONFIG_GUESS_URL="${CONFIG_BASE_URL}/config.guess"

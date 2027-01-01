@@ -1,6 +1,6 @@
 # SCRAM configures the external dependency environment.
 package: cmssw
-version: "%(cmssw_release)s_%(year)s-%(month)s-30-2300"
+version: "%(cmssw_release)s_%(year)s-%(month)s-%(day)s-%(hour)s"
 variables:
   cmssw_release: "CMSSW_20_1_X"
 build_requires:

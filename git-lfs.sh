@@ -14,5 +14,6 @@ tar -xzf "$SOURCEDIR/${SOURCE0}" \
     --strip-components=1 \
     -C "$BUILDDIR"
 
-cd "$BUILDDIR"
-PREFIX="$INSTALLROOT" ./install.sh
+# Install the binary without modifying Git configuration or repository hooks.
+mkdir -p "$INSTALLROOT/bin"
+install -m 0755 "$BUILDDIR/git-lfs" "$INSTALLROOT/bin/git-lfs"

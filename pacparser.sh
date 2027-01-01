@@ -16,6 +16,10 @@ tar -xzf "$SOURCEDIR/${SOURCE0}" \
 
 patch -p1 -s -i "$SOURCEDIR/$PATCH0"
 
+# The release archive must not inherit a version from the enclosing Git checkout.
+export GIT_CEILING_DIRECTORIES="$BUILDDIR"
+printf 'VERSION=%s\n' "$PKGVERSION" > src/version.mk
+
 CFLAGS='-pthread' make -C src all pymod \
   PREFIX=$INSTALLROOT \
   PYTHON=$(which python3)

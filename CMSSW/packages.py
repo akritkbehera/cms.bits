@@ -19,7 +19,10 @@ def getPackagesWithDefaults(virtual_packages, configDir, default_vars):
     vectorization_env = helper['command_config'](helper['load_config'](default_vars))
 
   cmssw_spec = ConfigLoader(pkg_dir).load_spec('cmssw')
-  ib_name = default_vars.get('cmssw_release') or cmssw_spec['variables']['cmssw_release']
+  ib_name = default_vars.get('cmssw_release')
+  if not ib_name:
+    raise ValueError("cmssw_release is required; select --defaults release::cmssw "
+                     "or another defaults profile that defines it")
   match = re.fullmatch(r'CMSSW_(\d+(?:_\d+)?)(_[A-Za-z][A-Za-z0-9_]*)', ib_name, re.IGNORECASE)
   if not match:
     raise ValueError("Invalid cmssw_release: %s" % ib_name)

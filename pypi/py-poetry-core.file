@@ -1,3 +1,19 @@
 requires:
 - py-packaging
 ---
+# Preserve package initializers even when the wheel builder omits them.
+function PipPostInstall() {
+  python3 - "$PYPI_SRC/src/poetry" "$INSTALLROOT/$PYTHON3_LIB_SITE_PACKAGES/poetry" <<'PY'
+from pathlib import Path
+import shutil
+import sys
+
+source, destination = map(Path, sys.argv[1:])
+for initializer in source.rglob("__init__.py"):
+    target = destination / initializer.relative_to(source)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(initializer, target)
+PY
+  PYTHONPATH="$INSTALLROOT/$PYTHON3_LIB_SITE_PACKAGES${PYTHONPATH:+:$PYTHONPATH}" \
+    python3 -c 'from poetry.core.constraints.generic import parse_constraint; import poetry.core.masonry.api'
+}

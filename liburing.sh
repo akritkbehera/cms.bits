@@ -15,6 +15,13 @@ mkdir -p "$INSTALLROOT"
   --libdevdir="$INSTALLROOT/lib" \
   --includedir="$INSTALLROOT/include" \
   --mandir="$INSTALLROOT/share/man"
+# Keep installed headers usable on hosts with older kernel headers too.
+# Use configure's own fallback instead of baking in the build host's blkdev.h.
+sed -i '/^#include <linux\/blkdev.h>$/c\
+#include <linux/ioctl.h>\
+#ifndef BLOCK_URING_CMD_DISCARD\
+#define BLOCK_URING_CMD_DISCARD _IO(0x12, 0)\
+#endif' src/include/liburing/compat.h
 make -C src ${JOBS:+-j$JOBS}
 make -C src install prefix="$INSTALLROOT" libdir="$INSTALLROOT/lib" \
   libdevdir="$INSTALLROOT/lib" includedir="$INSTALLROOT/include"

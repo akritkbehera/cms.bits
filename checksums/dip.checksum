@@ -2,4 +2,4 @@
 # Re-generate with:  bits checksums --write dip
 
 sources:
-  http://cmsrep.cern.ch/cmssw/download/dip-v6.6.2.tar.gz: sha256:24be76c8dbf21c295c5d1db1d51b05c9b7f9de680202afaf824b8535c7faeabe
+  https://cmsrep.s3.cern.ch/SOURCES/cache/16/160080fd9bd2dcf0ece5460ff75e9c88/dip-v6.6.2.tgz: sha256:a2ebd55ea7cf4594e735c21a2f10214e920ffcb413ad4b2b2aadc5fe45cf779a

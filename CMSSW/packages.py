@@ -10,8 +10,13 @@ def getPackagesWithDefaults(virtual_packages, configDir, default_vars):
 
   pkg_dir = dirname(__file__)
   lto_env = ""
-  if "enable_lto" in default_vars:
-    lto_env = "CMS_BITS_ENABLE_LTO=" + quote(str(default_vars["enable_lto"])) + " "
+  for variable in ("enable_lto", "lto_build_flags"):
+    if variable in default_vars:
+      lto_env += "CMS_BITS_" + variable.upper() + "=" + quote(str(default_vars[variable])) + " "
+  cmssw_env = lto_env
+  for variable in ('scram_compiler', 'extra_tools'):
+    if variable in default_vars:
+      cmssw_env += "CMS_BITS_" + variable.upper() + "=" + quote(str(default_vars[variable])) + " "
   vectorization_env = "CMS_BITS_VECTORIZATION='{}' "
   if default_vars.get('vectorization_enabled'):
     from runpy import run_path
@@ -35,7 +40,7 @@ def getPackagesWithDefaults(virtual_packages, configDir, default_vars):
       'version': version_override or cmssw_spec['version'],
       'pkgdir': configDir,
       'url': 'cmssw.sh',
-      'command': lto_env + vectorization_env + 'PYTHONPATH=%s %s %s' % (
+      'command': cmssw_env + vectorization_env + 'PYTHONPATH=%s %s %s' % (
         quote(dirname(sys.argv[0])),
         quote(join(pkg_dir, 'package.py')),
         ' '.join(quote(arg) for arg in ('cmssw', ib_name, release_queue, branch, version_override)),
@@ -49,7 +54,7 @@ def getPackagesWithDefaults(virtual_packages, configDir, default_vars):
       "version": version,
       "pkgdir":  configDir,
       "url":     "cmssw-tools.sh",
-      "command": vectorization_env + 'PYTHONPATH=%s %s/package.py "cmssw-tools" "%s"' % (
+      "command": lto_env + vectorization_env + 'PYTHONPATH=%s %s/package.py "cmssw-tools" "%s"' % (
         dirname(sys.argv[0]), pkg_dir, release_queue,
       ),
     }

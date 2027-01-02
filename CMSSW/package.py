@@ -192,10 +192,20 @@ if pkg_type in ('cmssw', 'cmssw-tools'):
                     if dependency not in spec['requires']:
                         spec['requires'].append(dependency)
 
-if pkg_type in ('cmssw', 'coral'):
+if pkg_type in ('cmssw', 'cmssw-tools', 'coral'):
     from os import environ
-    if 'CMS_BITS_ENABLE_LTO' in environ:
-        spec['variables']['enable_lto'] = environ['CMS_BITS_ENABLE_LTO']
+    for variable in ('enable_lto', 'lto_build_flags'):
+        key = 'CMS_BITS_' + variable.upper()
+        if key in environ:
+            spec['variables'][variable] = environ[key]
+
+# Compiler selection belongs to the CMSSW release, not the shared CORAL build.
+if pkg_type == 'cmssw':
+    from os import environ
+    for variable in ('scram_compiler', 'extra_tools'):
+        key = 'CMS_BITS_' + variable.upper()
+        if key in environ:
+            spec['variables'][variable] = environ[key]
 
 # Output the recipe
 print(yamlDump(spec).strip())

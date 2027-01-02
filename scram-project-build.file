@@ -384,7 +384,7 @@ ADDITIONAL_BUILD_TARGET="%(additionalBuildTarget0)s"
 POSTBUILDTARGET="%(postbuildtarget)s"
 IGNORE_COMPILE_ERRORS="%(ignore_compile_errors)s"
 
-[ "$NOLIBCHECKS" != "0" ] && { export SCRAM_NOLOADCHECK=true; export SCRAM_NOSYMCHECK=true; log_info "Library load/symbol checks disabled"; }
+[ -n "$NOLIBCHECKS" ] && [ "$NOLIBCHECKS" != "0" ] && { export SCRAM_NOLOADCHECK=true; export SCRAM_NOSYMCHECK=true; log_info "Library load/symbol checks disabled"; }
 
 # Set up SCRAM runtime environment (LD_LIBRARY_PATH, PATH, etc.) before build
 eval "$($SCRAMCMD runtime -sh)"
@@ -462,7 +462,7 @@ log_section "Block 7: saveDeps + edmPluginRefresh"
 
 SAVEDEPS="%(saveDeps)s"
 
-if [ "$SAVEDEPS" != "0" ]; then
+if [ -n "$SAVEDEPS" ] && [ "$SAVEDEPS" != "0" ]; then
   log_info "Computing dependencies (findDependencies.py)"
   mkdir -p "$INSTALLROOT/etc/dependencies"
   SCRAM_TOOL_HOME="$SCRAMV1_ROOT" \
@@ -522,7 +522,7 @@ log_info "Linking externals"
 SCRAM_TOOL_HOME="$SCRAMV1_ROOT" \
   ./config/SCRAM/linkexternal${SCRAM_SCRIPT_PREFIX} --arch "$ARCHITECTURE"
 
-[ "$RUNGLIMPSE" != "0" ] && { log_info "Building glimpse indices"; run_scram_build gindices --verbose -f -k -j "$NPROC" gindices; }
+[ -n "$RUNGLIMPSE" ] && [ "$RUNGLIMPSE" != "0" ] && { log_info "Building glimpse indices"; run_scram_build gindices --verbose -f -k -j "$NPROC" gindices; }
 
 log_info "Compressing $SRCTREE → ${SRCTREE}.tar.gz ($COMPRESS_PROG)"
 tar cf "${SRCTREE}.tar.gz" --use-compress-program="$COMPRESS_PROG" "$SRCTREE"

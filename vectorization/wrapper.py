@@ -3,7 +3,6 @@ import sys
 import re 
 from pathlib import Path
 from bits_helpers.utilities import yamlLoad, yamlDump
-from vectorization_config import read_command_config
 
 def pkg_to_shell_id(name):
   return re.sub(r"[^A-Za-z0-9_]", "_", name).upper()
@@ -17,10 +16,8 @@ wrapper['version'] = spec['version']
 # Untracked consumers record this install path in their init.sh.
 wrapper['force_revision'] = ''
 wrapper['hook'] = {'POST_INSTALL': 'check_dependencies,generate_module'}
-config = read_command_config()
-wrapper['requires'] = [package_name.lower() + '_' + target for target in config.get('build_targets', [])]
-if target_package not in wrapper['requires']:
-  wrapper['requires'].append(target_package)
+# Extra targets belong to cmssw-tools, not the ordinary package identity.
+wrapper['requires'] = [target_package]
 wrapper['variables'] = {
   'wrapper_package': wrapper['package'],
   'wrapper_id': pkg_to_shell_id(wrapper['package']),

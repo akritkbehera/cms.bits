@@ -14,7 +14,7 @@ def getPackagesWithDefaults(virtual_packages, configDir, default_vars):
     if variable in default_vars:
       lto_env += "CMS_BITS_" + variable.upper() + "=" + quote(str(default_vars[variable])) + " "
   cmssw_env = lto_env
-  for variable in ('scram_compiler', 'extra_tools'):
+  for variable in ('scram_compiler', 'extra_tools', 'release_usercxxflags'):
     if variable in default_vars:
       cmssw_env += "CMS_BITS_" + variable.upper() + "=" + quote(str(default_vars[variable])) + " "
   vectorization_env = "CMS_BITS_VECTORIZATION='{}' "

@@ -202,7 +202,7 @@ if pkg_type in ('cmssw', 'cmssw-tools', 'coral'):
 # Compiler selection belongs to the CMSSW release, not the shared CORAL build.
 if pkg_type == 'cmssw':
     from os import environ
-    for variable in ('scram_compiler', 'extra_tools'):
+    for variable in ('scram_compiler', 'extra_tools', 'release_usercxxflags'):
         key = 'CMS_BITS_' + variable.upper()
         if key in environ:
             spec['variables'][variable] = environ[key]

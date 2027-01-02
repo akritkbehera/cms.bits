@@ -5,8 +5,9 @@ import re
 from shlex import quote
 
 
-def load_config(variables):
-    if str(variables.get('vectorization_enabled', '')).lower() not in ('true', 'yes', 'on', '1'):
+def load_config(variables, baseline=False):
+    enabled = str(variables.get('vectorization_enabled', '')).lower() in ('true', 'yes', 'on', '1')
+    if not enabled and not baseline:
         return {}
     keys = ('supported_packages', 'enabled_packages', 'supported_targets', 'build_targets', 'default_target')
     config = {}
@@ -20,7 +21,11 @@ def load_config(variables):
         config[key] = [re.sub(r'%\(([^)]+)\)s', lambda m: str(variables[m.group(1)]), value)
                        for value in values]
 
+    if not enabled:
+        config['build_targets'] = []
     config['build_targets'] = list(dict.fromkeys(config['build_targets']))
+    if config['default_target'] == [] or config['default_target'] == ['']:
+        config['default_target'] = [variables.get('default_microarch_name', '')]
     supported = set(config['supported_targets'])
     default = config['default_target']
     if len(default) != 1 or default[0] not in supported:

@@ -59,7 +59,7 @@ class ScramBuildTest(unittest.TestCase):
         mock.chmod(0o755)
         defaults = (ROOT / 'defaults-cmssw.sh').read_text().split('---', 1)[0]
         variables = yaml.safe_load(defaults)['variables']
-        variables.update(default_microarch_name='', enable_lto='0',
+        variables.update(default_microarch_name='', override_microarch_name='', enable_lto='0',
                          package_vectorization='0', runGlimpse='0', saveDeps='0',
                          scram_target_default='auto', subpackageDebug='0')
         variables.update(ignore_compile_errors=ignore, prebuildtarget=pre, postbuildtarget=post)
@@ -92,6 +92,21 @@ rm -rf "$INSTALLROOT/tmp"
         with tarfile.open(logs / 'src/src-logs.tgz') as archive:
             self.assertEqual(archive.extractfile('./Test/Package/build.log').read(), b'compiler diagnostic\n')
         return result, calls, root
+
+    def test_optional_flags_are_disabled_when_empty_or_zero(self):
+        body = (ROOT / 'scram-project-build.file').read_text()
+        for name in ('NOLIBCHECKS', 'SAVEDEPS', 'RUNGLIMPSE'):
+            line = next(line.strip() for line in body.splitlines()
+                        if ('"$' + name + '"') in line)
+            condition = (line[3:] if line.startswith('if ') else line).split(' && {', 1)[0].split(' && \\', 1)[0]
+            condition = condition[:-6] if condition.endswith('; then') else condition
+            for value in ('', '0', '1', 'yes'):
+                with self.subTest(flag=name, value=value):
+                    result = subprocess.run(
+                        ['bash', '-c', 'if ' + condition + '; then echo enabled; else echo disabled; fi'],
+                        env={**os.environ, name: value}, capture_output=True, text=True, check=True)
+                    self.assertEqual(result.stdout.strip(),
+                                     'disabled' if value in ('', '0') else 'enabled')
 
     def test_failure_keeps_logs_and_returns_scram_status(self):
         result, calls, root = self.run_build(fail='release-build')

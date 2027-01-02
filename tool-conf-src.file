@@ -23,7 +23,7 @@ vectorized_packages="%(vectorized_packages)s"
 export PKG_VECTORIZATION="$package_vectorization"
 export GCC_DEFAULT_MICROARCH="" GCC_MICROARCH_TARGETS=""
 if [ -n "$package_vectorization" ] && [ "$package_vectorization" != "0" ] && [ "$package_vectorization" != "--" ] && [ -n "$vectorized_packages" ] && [ "$vectorized_packages" != "--" ]; then
-  export GCC_DEFAULT_MICROARCH="$default_microarch" GCC_MICROARCH_TARGETS="$package_vectorization"
+  export GCC_DEFAULT_MICROARCH="$selected_microarch" GCC_MICROARCH_TARGETS="$package_vectorization"
 fi
 # =============================================================================
 # tool-conf-src.file - SCRAM tool configuration generator for bits

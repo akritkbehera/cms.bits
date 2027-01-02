@@ -9,9 +9,6 @@ def getPackagesWithDefaults(virtual_packages, configDir, default_vars):
   from config_loader import ConfigLoader
 
   pkg_dir = dirname(__file__)
-  lto_env = ""
-  if "enable_lto" in default_vars:
-    lto_env = "CMS_BITS_ENABLE_LTO=" + quote(str(default_vars["enable_lto"])) + " "
   vectorization_env = "CMS_BITS_VECTORIZATION='{}' "
   if default_vars.get('vectorization_enabled'):
     from runpy import run_path
@@ -19,7 +16,10 @@ def getPackagesWithDefaults(virtual_packages, configDir, default_vars):
     vectorization_env = helper['command_config'](helper['load_config'](default_vars))
 
   cmssw_spec = ConfigLoader(pkg_dir).load_spec('cmssw')
-  ib_name = default_vars.get('cmssw_release') or cmssw_spec['variables']['cmssw_release']
+  ib_name = default_vars.get('cmssw_release')
+  if not ib_name:
+    raise ValueError("cmssw_release is required; select --defaults release::cmssw "
+                     "or another defaults profile that defines it")
   match = re.fullmatch(r'CMSSW_(\d+(?:_\d+)?)(_[A-Za-z][A-Za-z0-9_]*)', ib_name, re.IGNORECASE)
   if not match:
     raise ValueError("Invalid cmssw_release: %s" % ib_name)
@@ -32,7 +32,7 @@ def getPackagesWithDefaults(virtual_packages, configDir, default_vars):
       'version': version_override or cmssw_spec['version'],
       'pkgdir': configDir,
       'url': 'cmssw.sh',
-      'command': lto_env + vectorization_env + 'PYTHONPATH=%s %s %s' % (
+      'command': vectorization_env + 'PYTHONPATH=%s %s %s' % (
         quote(dirname(sys.argv[0])),
         quote(join(pkg_dir, 'package.py')),
         ' '.join(quote(arg) for arg in ('cmssw', ib_name, release_queue, branch, version_override)),
@@ -62,7 +62,7 @@ def getPackagesWithDefaults(virtual_packages, configDir, default_vars):
         "version": version,
         "pkgdir": configDir,
         "url": pkg_name + ".yaml",
-        "command": lto_env + 'PYTHONPATH=%s %s/package.py "%s"' % (
+        "command": 'PYTHONPATH=%s %s/package.py "%s"' % (
           dirname(sys.argv[0]), pkg_dir, pkg_name,
         ),
       }

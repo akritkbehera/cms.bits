@@ -9,11 +9,12 @@ def getPackagesWithDefaults(virtual_packages, configDir, default_vars):
   from os.path import dirname, join, exists
   from runpy import run_path
 
-  if not default_vars.get('vectorization_enabled'):
+  # Baseline wrappers exist independently of optional extra targets.
+  if not str(default_vars.get('default_microarch_name', '')).startswith('x86-64-'):
     return
   pkg_dir = dirname(__file__)
   helper = run_path(join(pkg_dir, 'vectorization_config.py'))
-  config = helper['load_config'](default_vars)
+  config = helper['load_config'](default_vars, baseline=True)
   if not config:
     return
   valid_targets = {name: '-march=' + name for name in config['supported_targets']}

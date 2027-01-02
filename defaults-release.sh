@@ -7,6 +7,10 @@ variables:
   default_microarch_name: "x86-64-v3"
   min_microarch_name: "x86-64-v2"
   vectorized_packages: ""
+  vectorization_supported_packages: "fastjet tensorflow tensorflow-xla-runtime OpenBlas rivet gbl lwtnn opencv pytorch ucx"
+  vectorization_enabled_packages: "fastjet OpenBLAS rivet gbl lwtnn opencv ucx tensorflow tensorflow-xla-runtime"
+  vectorization_supported_targets: "x86-64-v2 x86-64-v3 x86-64-v4"
+  vectorization_default_target: "%(override_microarch_name)s"
   lto_build_flags: ""
   without_rocm: ""
 env:

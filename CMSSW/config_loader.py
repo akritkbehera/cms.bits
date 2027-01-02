@@ -44,7 +44,8 @@ class ConfigLoader:
     """
     Loads and merges configuration from a layered directory structure.
 
-    The base layer comes from defaults-cmssw.sh at the repository root.
+    Shared build variables are resolved by Bits from the active defaults chain.
+    Base defaults are read here only when identifying source archives.
     """
 
     def __init__(self, pkg_dir):
@@ -195,8 +196,8 @@ class ConfigLoader:
         return self._load_yaml_file(path, recipe_header=True).get('variables', {})
 
     def load_config(self, queue=None):
-        """Load shared defaults and apply the optional release queue layer."""
-        base = {'variables': self.base_build_variables()}
+        """Load recipe-specific layers; Bits supplies shared defaults at resolution."""
+        base = {'variables': {}}
         if not queue:
             return self.resolve_variables(base)
 

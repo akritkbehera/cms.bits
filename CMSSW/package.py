@@ -95,6 +95,17 @@ def build_spec(yaml_file, body_file, override_file, package, version,
     if extra_vars:
         variables.update(extra_vars)
 
+    # Source URLs are expanded before Bits supplies the shared defaults.
+    # Materialize only their identity variables, not ordinary build settings.
+    import re
+    source_defaults = ConfigLoader(dirname(yaml_file)).base_build_variables()
+    pending = list(spec.get('sources', []))
+    while pending:
+        value = pending.pop()
+        for key in re.findall(r'%\(([A-Za-z][A-Za-z0-9_]*)\)s', str(value)):
+            if key not in variables and key in source_defaults:
+                variables[key] = source_defaults[key]
+                pending.append(variables[key])
     spec['variables'] = variables
 
     with open(body_file) as f:
@@ -162,7 +173,7 @@ elif pkg_type in ('coral', 'coral-tools'):
         override_file=None,
         package=pkg_type,
         version=version,
-        base_variables=loader.base_build_variables() if pkg_type == 'coral' else None,
+
     )
 
 else:
@@ -191,21 +202,6 @@ if pkg_type in ('cmssw', 'cmssw-tools'):
                     dependency = '%s_%s' % (tool.lower(), target)
                     if dependency not in spec['requires']:
                         spec['requires'].append(dependency)
-
-if pkg_type in ('cmssw', 'cmssw-tools', 'coral'):
-    from os import environ
-    for variable in ('enable_lto', 'lto_build_flags'):
-        key = 'CMS_BITS_' + variable.upper()
-        if key in environ:
-            spec['variables'][variable] = environ[key]
-
-# Compiler selection belongs to the CMSSW release, not the shared CORAL build.
-if pkg_type == 'cmssw':
-    from os import environ
-    for variable in ('scram_compiler', 'extra_tools', 'release_usercxxflags'):
-        key = 'CMS_BITS_' + variable.upper()
-        if key in environ:
-            spec['variables'][variable] = environ[key]
 
 # Output the recipe
 print(yamlDump(spec).strip())

@@ -9,14 +9,6 @@ def getPackagesWithDefaults(virtual_packages, configDir, default_vars):
   from config_loader import ConfigLoader
 
   pkg_dir = dirname(__file__)
-  lto_env = ""
-  for variable in ("enable_lto", "lto_build_flags"):
-    if variable in default_vars:
-      lto_env += "CMS_BITS_" + variable.upper() + "=" + quote(str(default_vars[variable])) + " "
-  cmssw_env = lto_env
-  for variable in ('scram_compiler', 'extra_tools', 'release_usercxxflags'):
-    if variable in default_vars:
-      cmssw_env += "CMS_BITS_" + variable.upper() + "=" + quote(str(default_vars[variable])) + " "
   vectorization_env = "CMS_BITS_VECTORIZATION='{}' "
   if default_vars.get('vectorization_enabled'):
     from runpy import run_path
@@ -40,7 +32,7 @@ def getPackagesWithDefaults(virtual_packages, configDir, default_vars):
       'version': version_override or cmssw_spec['version'],
       'pkgdir': configDir,
       'url': 'cmssw.sh',
-      'command': cmssw_env + vectorization_env + 'PYTHONPATH=%s %s %s' % (
+      'command': vectorization_env + 'PYTHONPATH=%s %s %s' % (
         quote(dirname(sys.argv[0])),
         quote(join(pkg_dir, 'package.py')),
         ' '.join(quote(arg) for arg in ('cmssw', ib_name, release_queue, branch, version_override)),
@@ -54,7 +46,7 @@ def getPackagesWithDefaults(virtual_packages, configDir, default_vars):
       "version": version,
       "pkgdir":  configDir,
       "url":     "cmssw-tools.sh",
-      "command": lto_env + vectorization_env + 'PYTHONPATH=%s %s/package.py "cmssw-tools" "%s"' % (
+      "command": vectorization_env + 'PYTHONPATH=%s %s/package.py "cmssw-tools" "%s"' % (
         dirname(sys.argv[0]), pkg_dir, release_queue,
       ),
     }
@@ -70,7 +62,7 @@ def getPackagesWithDefaults(virtual_packages, configDir, default_vars):
         "version": version,
         "pkgdir": configDir,
         "url": pkg_name + ".yaml",
-        "command": lto_env + 'PYTHONPATH=%s %s/package.py "%s"' % (
+        "command": 'PYTHONPATH=%s %s/package.py "%s"' % (
           dirname(sys.argv[0]), pkg_dir, pkg_name,
         ),
       }

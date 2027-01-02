@@ -128,7 +128,8 @@ SRCTREE="%(srctree)s"
 BOOTSTRAPFILE="%(bootstrapfile)s"
 SUBPACKAGE_DEBUG="%(subpackageDebug)s"
 PACKAGE_VECTORIZATION="%(package_vectorization)s"
-DEFAULT_MICROARCH_NAME="%(default_microarch_name)s"
+DEFAULT_MICROARCH_NAME="%(override_microarch_name)s"
+[ -n "$DEFAULT_MICROARCH_NAME" ] || DEFAULT_MICROARCH_NAME="%(default_microarch_name)s"
 USERCXXFLAGS="%(usercxxflags)s"
 
 # Derived — computed at runtime from environment

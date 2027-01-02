@@ -1,5 +1,7 @@
 package: herwig7
 version: 7.2.2
+variables:
+  herwig_configure_options: "--enable-shared --disable-static"
 sources:
  - https://s3.cern.ch/bitsrep/SOURCES/cache/2c/2cf82ee4573ba2e291cbba16b72cdef7/Herwig-%(version)s.tar.bz2
 patches: 
@@ -38,7 +40,7 @@ autoreconf -fiv
 
 CXX="$(which g++) -fPIC -std=c++%(cms_cxx_std)s"
 CC="$(which gcc)  -fPIC -std=c++%(cms_cxx_std)s"
-PLATF_CONF_OPTS="--enable-shared --disable-static"
+PLATF_CONF_OPTS="%(herwig_configure_options)s"
 FCFLAGS=""
 if [[ `gcc --version | head -1 | cut -d' ' -f3 | cut -d. -f1,2,3 | tr -d .` -gt 1000 ]] ; then FCFLAGS="-fallow-argument-mismatch" ; fi
 
